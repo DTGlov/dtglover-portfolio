@@ -1,0 +1,19 @@
+---
+import type { Motif } from "../data/projects";
+interface Props {
+  motif: Motif;
+}
+const { motif } = Astro.props;
+---
+
+<div class="project-ambient" aria-hidden="true" data-ambient={motif}>
+  {Array.from({ length: 12 }, (_, index) => (
+    <i style={`--n:${index}`}></i>
+  ))}
+  {motif === "health" && (
+    <svg class="ecg" viewBox="0 0 1200 120" preserveAspectRatio="none">
+      <path d="M0 60H380l20-40 28 90 26-70 18 20H700l20-36 26 84 24-60 14 12H1200"></path>
+    </svg>
+  )}
+  {motif === "travel" && <span class="ambient-plane">✈</span>}
+</div>

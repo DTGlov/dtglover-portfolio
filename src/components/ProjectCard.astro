@@ -1,0 +1,38 @@
+---
+import { Image } from "astro:assets";
+import type { Project } from "../data/projects";
+interface Props {
+  project: Project;
+}
+const { project } = Astro.props;
+---
+
+<a
+  class:list={["card", project.slug, project.cardSize, "reveal"]}
+  href={`/work/${project.slug}/`}
+  data-project-card
+  data-slug={project.slug}
+  data-color={project.theme.pa}
+  style={`--light-bgc:${project.theme.pb};--light-ic:${project.theme.pi};--light-ac:${project.theme.pa}`}
+  aria-label={`Open ${project.name} case study`}
+>
+  <span class="blob b1" aria-hidden="true"></span>
+  <span class="blob b2" aria-hidden="true"></span>
+  <span class="shine" aria-hidden="true"></span>
+  <div class="card-top">
+    <span class="eyebrow">{project.eyebrow}</span>
+    <h3>{project.name}</h3>
+    <p>{project.cardBlurb}</p>
+  </div>
+  <div class="card-meta">
+    {project.cardTags.map((tag, index) => (
+      <span class:list={["tag", { outline: index > 0 }]}>{tag}</span>
+    ))}
+    <span class="view">View</span>
+  </div>
+  <div class="card-shots" aria-hidden="true">
+    {project.cardScreenshots.map((shot) => (
+      <Image src={shot.src} alt="" width={168} height={355} loading="lazy" />
+    ))}
+  </div>
+</a>
