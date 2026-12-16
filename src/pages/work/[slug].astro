@@ -1,0 +1,29 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import CaseStudy from "../../components/CaseStudy.astro";
+import { projects, type Project } from "../../data/projects";
+
+export function getStaticPaths() {
+  return projects.map((project) => ({
+    params: { slug: project.slug },
+    props: { project },
+  }));
+}
+
+interface Props {
+  project: Project;
+}
+const { project } = Astro.props;
+---
+
+<Layout
+  title={
+    project.slug === "hubtel"
+      ? "Pay Small Small at Hubtel — David Glover"
+      : `${project.name} — David Glover`
+  }
+  description={project.metaDescription}
+  project={project.slug}
+>
+  <CaseStudy project={project} />
+</Layout>

@@ -1,314 +1,317 @@
 ---
+import { Image } from "astro:assets";
 import Layout from "../layouts/Layout.astro";
-import Icon from "../components/Icon.astro";
+import ProjectCard from "../components/ProjectCard.astro";
+import { projects } from "../data/projects";
+import galenSplash from "../assets/projects/galen/splash.png";
+import sikaHome from "../assets/projects/sika/settings.png";
+import tripmorSplash from "../assets/projects/tripmor/splash.png";
 ---
 
 <Layout>
-  <section class="hero" aria-labelledby="intro-heading">
-    <div class="hero-copy">
-      <p class="eyebrow intro-label">
-        <span class="availability-dot"></span> MOBILE PRODUCT ENGINEER · ACCRA,
-        GHANA
-      </p>
-      <h1 id="intro-heading">
-        Thoughtful apps.
-        <br />
-        Real-world impact.
-        <br />
-        <span class="blue">A little personality.</span>
-      </h1>
-      <p class="hero-description">
-        Hi, I’m David. I build mobile experiences at{" "}
-        <a href="https://hubtel.com">Hubtel</a> and bring my own ideas to life
-        with AI agents. From the first architectural decision to the details you
-        actually feel.
-      </p>
-      <div class="hero-actions">
-        <a class="button primary" href="#work">
-          Explore my work <Icon />
-        </a>
-        <a class="text-link" href="#about">
-          A little about me <Icon name="external" />
-        </a>
+  <div class="wrap">
+    <section class="home-hero" aria-labelledby="intro-heading">
+      <div>
+        <p class="pill-chip reveal">
+          <span class="live-dot"></span>Mobile product engineer · Accra
+        </p>
+        <h1 id="intro-heading" class="reveal">
+          <span>Apps</span> <span>with</span> <span>a</span>
+          <br />
+          <em>point</em> <em>of</em> <em>view.</em>
+        </h1>
+        <p class="home-lead reveal">
+          I’m David. I build mobile products at{" "}
+          <a href="https://hubtel.com">Hubtel</a>, and my own apps with AI
+          agents: money, health and travel, each with its own personality.
+        </p>
+        <div class="cta-row reveal">
+          <a class="btn" href="#work">
+            See today’s work →
+          </a>
+          <a class="btn ghost" href="#about">
+            About me
+          </a>
+        </div>
       </div>
-      <p class="open-note">
-        Open to remote opportunities & thoughtful collaborations
-      </p>
-    </div>
-    <div class="hero-art">
-      <div class="avatar-frame">
-        <span class="corner-note">THE PERSON BEHIND THE PIXELS</span>
-        <div class="avatar-space">
-          <img
-            src="/images/pixel-character.png"
-            alt="A friendly pixel-art developer with a laptop, representing David"
-            width="1024"
-            height="1024"
+      <div class="hero-phones" id="hero-phones">
+        <div class="toast" id="hero-toast" role="status" aria-live="polite">
+          <i></i>
+          <div>
+            <strong></strong>
+            <span></span>
+          </div>
+        </div>
+        <div class="phone a" data-depth="22">
+          <Image
+            src={galenSplash}
+            alt="Galen Pulse splash screen"
+            width={galenSplash.width}
+            height={galenSplash.height}
+            loading="eager"
             fetchpriority="high"
           />
         </div>
-        <div class="character-caption">
-          <span>David, in a few pixels.</span>
-          <span aria-hidden="true">✳</span>
+        <div class="phone b" data-depth="42">
+          <Image
+            src={sikaHome}
+            alt="Sika iOS home screen"
+            width={sikaHome.width}
+            height={sikaHome.height}
+            loading="eager"
+            fetchpriority="high"
+          />
+        </div>
+        <div class="phone c" data-depth="26">
+          <Image
+            src={tripmorSplash}
+            alt="Tripmor splash screen"
+            width={tripmorSplash.width}
+            height={tripmorSplash.height}
+            loading="eager"
+            fetchpriority="high"
+          />
         </div>
       </div>
-      <div class="art-footnote">
-        <span class="tiny-cross" aria-hidden="true">
-          +
-        </span>{" "}
-        Curious by nature. Builder by choice.
-      </div>
-    </div>
-  </section>
-  <div class="practice-strip">
-    <span>PRODUCTION EXPERIENCE. PRODUCT CURIOSITY.</span>
-    <div>
-      <span>Flutter & Dart</span>
-      <span>Web & native iOS</span>
-      <span>AI-assisted development</span>
-    </div>
-  </div>
-  <section
-    id="work"
-    class="section selected-work"
-    aria-labelledby="work-heading"
-  >
-    <div class="section-heading">
-      <div>
-        <p class="eyebrow">01 / SELECTED WORK</p>
-        <h2 id="work-heading">Built with intention.</h2>
-      </div>
-      <p>
-        Professional work and a personal project.
-        <br />
-        Two different ways of making things useful.
-      </p>
-    </div>
-    <div class="project-grid">
-      <a class="project-card" href="/work/hubtel/">
-        <div class="project-cover hubtel-cover">
-          <div class="cover-top">
-            <img
-              class="brand-logo hubtel-brand"
-              src="/images/brands/hubtel.png"
-              alt="Hubtel"
-              width="303"
-              height="192"
-              loading="lazy"
-            />
-            <span class="cover-status">PROFESSIONAL WORK</span>
-          </div>
-          <div class="hubtel-cover-title">
-            Everyday purchases.
-            <br />
-            <span>Smaller steps.</span>
-          </div>
-          <div class="payment-story" aria-hidden="true">
-            <div>
-              <span>01</span> Purchase
-            </div>
-            <i></i>
-            <div>
-              <span>02</span> Pay back
-            </div>
-            <i></i>
-            <div>
-              <span>03</span> Keep track
-            </div>
-          </div>
-          <div class="cover-bottom">
-            <span>PAY SMALL SMALL</span>
-            <span>Flutter / Mobile</span>
-          </div>
+    </section>
+
+    <section
+      id="work"
+      class="home-section work-section"
+      aria-labelledby="work-heading"
+    >
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow reveal" id="today-date">
+            Today · Selected work
+          </p>
+          <h2 class="reveal" id="work-heading">
+            Selected work.
+          </h2>
         </div>
-        <div class="project-meta">
-          <span>HUBTEL · MOBILE ENGINEERING</span>
-          <Icon name="external" />
-        </div>
-        <h3>Making everyday credit feel simpler.</h3>
-        <p>
-          The mobile implementation of Pay Small Small, alongside authentication
-          and account experiences in the Hubtel app.
+        <p class="reveal">
+          One professional product and three of my own. Open a card to step into
+          that app’s world.
         </p>
-        <div class="tags">
-          <span>Flutter</span>
-          <span>Fintech</span>
-          <span>Production</span>
-        </div>
-      </a>
-      <a class="project-card" href="/work/sika/">
-        <div class="project-cover sika-cover">
-          <div class="cover-top">
-            <span class="sika-brand">
-              <img
-                src="/images/brands/sika.svg"
-                alt=""
-                width="48"
-                height="48"
-                loading="lazy"
-              />
-              <span>Sika</span>
-            </span>
-            <span class="cover-status">PERSONAL PRODUCT</span>
-          </div>
-          <div class="sika-cover-title">
-            A little clarity.
-            <br />A little more <em>possibility.</em>
-          </div>
-          <div class="sika-chips" aria-hidden="true">
-            <span>Today’s spending</span>
-            <span>Tomorrow’s plans</span>
-            <span>Should I buy it?</span>
-          </div>
-          <div class="cover-bottom">
-            <span>YOUR MONEY, WITH A LITTLE MORE INTENTION</span>
-            <span>Web + iOS</span>
-          </div>
-        </div>
-        <div class="project-meta">
-          <span>SIKA · PRODUCT & AI-ASSISTED DEVELOPMENT</span>
-          <Icon name="external" />
-        </div>
-        <h3>A calmer relationship with money.</h3>
-        <p>
-          A personal finance app built with AI agents. Spending, goals,
-          recurring commitments, and decisions—all connected.
-        </p>
-        <div class="tags">
-          <span>Next.js</span>
-          <span>SwiftUI</span>
-          <span>Supabase</span>
-          <span>AI</span>
-        </div>
-      </a>
-    </div>
-  </section>
-  <section
-    id="about"
-    class="section about-section"
-    aria-labelledby="about-heading"
-  >
-    <div>
-      <p class="eyebrow">02 / A LITTLE ABOUT ME</p>
-      <h2 id="about-heading">
+      </div>
+      <div class="cards">
+        {projects.map((project) => (
+          <ProjectCard project={project} />
+        ))}
+      </div>
+    </section>
+
+    <section id="about" class="home-section" aria-labelledby="about-heading">
+      <h2 class="section-title reveal" id="about-heading">
         An engineer’s mindset.
         <br />A builder’s curiosity.
       </h2>
-      <div class="about-note">
-        <span aria-hidden="true">↳</span>
-        <p>
-          From studying physics
-          <br />
-          to building products people use.
-        </p>
+      <div class="bento">
+        <div class="bento-card me reveal">
+          <img
+            src="/images/pixel-character.png"
+            alt="Pixel avatar representing David"
+            width="1247"
+            height="1261"
+            loading="lazy"
+            id="avatar-parallax"
+          />
+          <h3>David Glover</h3>
+          <p>Mobile Product Engineer · Accra</p>
+        </div>
+        <div class="bento-card about-copy reveal">
+          <p>
+            I’m David Tawiah Glover. At Hubtel I work on the experiences people
+            use to access their accounts, manage payments and use Pay Small
+            Small.
+          </p>
+          <p>
+            I started in frontend and full-stack development. Today Flutter is
+            at the heart of my professional work, while my own projects take me
+            into web, native iOS and new ways of building with AI.
+          </p>
+        </div>
+        <div class="bento-card clock reveal">
+          <span class="eyebrow">Accra, Ghana</span>
+          <div id="clock-time">9:41</div>
+          <span class="eyebrow" id="clock-date">
+            GMT
+          </span>
+        </div>
+        <div class="bento-card stack reveal">
+          <span class="eyebrow">Stack</span>
+          <div class="chips">
+            <span>Flutter</span>
+            <span>SwiftUI</span>
+            <span>Next.js</span>
+            <span>Supabase</span>
+          </div>
+        </div>
+        <div class="bento-card now reveal">
+          <span class="eyebrow">Now building</span>
+          <ul>
+            <li style="--c:#b8891a">
+              Sika for iOS<span>In development</span>
+            </li>
+            <li style="--c:#0e9f90">
+              Galen Pulse<span>In development</span>
+            </li>
+            <li style="--c:#a8412f">
+              Tripmor<span>In development</span>
+            </li>
+          </ul>
+        </div>
       </div>
-    </div>
-    <div class="about-copy">
-      <p>
-        I’m David Tawiah Glover, a Mobile Product Engineer based in Accra. At
-        Hubtel, I work on the experiences people use to access their accounts,
-        manage payments, and use Pay Small Small.
-      </p>
-      <p>
-        My path started in frontend and full-stack development. Today, Flutter
-        is at the heart of my professional work, while my own projects take me
-        into web, native iOS, and new ways of building with AI.
-      </p>
-      <p>
-        I like understanding how things fit together—and making the result feel
-        simple for the person on the other side of the screen.
-      </p>
-      <a class="text-link" href="https://www.linkedin.com/in/dtglover/">
-        More of my story on LinkedIn <Icon name="external" />
-      </a>
-    </div>
-  </section>
-  <section class="section process-section" aria-labelledby="process-heading">
-    <div class="section-heading">
-      <div>
-        <p class="eyebrow">03 / HOW I BUILD</p>
-        <h2 id="process-heading">
-          Human judgment.
-          <br />
-          <span class="blue">AI in the workflow.</span>
+    </section>
+
+    <section id="how" class="home-section" aria-labelledby="process-heading">
+      <div class="two-column">
+        <div>
+          <h2 class="section-title reveal" id="process-heading">
+            Human judgment.
+            <br />
+            AI in the loop.
+          </h2>
+          <p class="process-lead reveal">
+            I work with Codex, ChatGPT and Cursor. The decisions, and the
+            responsibility, stay with me.
+          </p>
+          <div class="settings reveal">
+            <button
+              class="switch"
+              role="switch"
+              aria-checked="false"
+              id="calm-switch"
+            >
+              <i></i>Calm mode
+            </button>
+            <button
+              class="switch"
+              role="switch"
+              aria-checked="true"
+              id="cursor-switch"
+            >
+              <i></i>Custom cursor
+            </button>
+          </div>
+        </div>
+        <div
+          class="chat reveal"
+          id="process-chat"
+          aria-label="Conversation about my process"
+        >
+          <div class="chat-head">
+            <div>
+              <img
+                src="/images/pixel-character.png"
+                alt=""
+                width="1247"
+                height="1261"
+                loading="lazy"
+              />
+            </div>
+            <span class="eyebrow">David</span>
+          </div>
+          <div class="message incoming" data-message>
+            What are we building?
+          </div>
+          <div class="message outgoing" data-message>
+            Start with the person using it and the problem worth solving.
+          </div>
+          <div class="message outgoing" data-message>
+            Then I set the architecture, split the work and direct agents
+            through it.
+          </div>
+          <div class="message incoming" data-message>
+            So the AI writes it, you ship it?
+          </div>
+          <div class="message outgoing" data-message>
+            I question the result. Working code is the beginning.
+          </div>
+          <div class="typing" id="typing">
+            <i></i>
+            <i></i>
+            <i></i>
+          </div>
+          <button class="replay" id="replay-chat">
+            ↻ Replay
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="home-section" aria-labelledby="experience-heading">
+      <div class="two-column">
+        <h2 class="section-title reveal" id="experience-heading">
+          Along the way.
         </h2>
+        <div
+          class="notifications reveal"
+          id="notifications"
+          tabindex="0"
+          role="button"
+          aria-expanded="false"
+          aria-label="Experience as notifications. Hover, focus or press Enter to expand."
+        >
+          <div class="notification">
+            <span class="notification-icon" style="--c:#1f9d6b">
+              H
+            </span>
+            <div>
+              <strong>Hubtel</strong>
+              <span>Mobile Product Engineer</span>
+            </div>
+            <time>2022 — now</time>
+          </div>
+          <div class="notification">
+            <span class="notification-icon" style="--c:#4a37c9">
+              T
+            </span>
+            <div>
+              <strong>TheSidneySpace</strong>
+              <span>Co-founder · Head of Growth</span>
+            </div>
+            <time>2025 — now</time>
+          </div>
+          <div class="notification">
+            <span class="notification-icon" style="--c:#0a84ff">
+              E
+            </span>
+            <div>
+              <strong>Enyata</strong>
+              <span>Full Stack Intern → Frontend Engineer</span>
+            </div>
+            <time>2021 — 2022</time>
+          </div>
+          <div class="notification">
+            <span class="notification-icon" style="--c:#8e8e93">
+              I
+            </span>
+            <div>
+              <strong>Independent</strong>
+              <span>Freelance Full Stack Developer</span>
+            </div>
+            <time>2020 — 2022</time>
+          </div>
+        </div>
       </div>
-      <p>
-        I work with Codex, ChatGPT, and Cursor to take ideas from architecture
-        to implementation. The decisions—and responsibility—stay with me.
-      </p>
-    </div>
-    <div class="process-grid">
-      <article>
-        <span class="step-number">01</span>
-        <h3>Understand the product.</h3>
-        <p>
-          Start with the person using it, the problem worth solving, and the
-          rules the product needs to respect.
-        </p>
-      </article>
-      <article>
-        <span class="step-number">02</span>
-        <h3>Build with agents.</h3>
-        <p>
-          Set the architecture, break work into focused pieces, and direct
-          agents through implementation.
-        </p>
-      </article>
-      <article>
-        <span class="step-number">03</span>
-        <h3>Question the result.</h3>
-        <p>
-          Review the behaviour, revisit assumptions, and refine the details.
-          Working code is the beginning.
-        </p>
-      </article>
-    </div>
-    <a class="text-link" href="/work/sika/#agent-workflow">
-      See how this shaped Sika <Icon name="external" />
-    </a>
-  </section>
-  <section
-    class="section experience-section"
-    aria-labelledby="experience-heading"
+    </section>
+  </div>
+
+  <div
+    class="project-panel"
+    id="project-panel"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Project case study"
+    aria-hidden="true"
   >
-    <div>
-      <p class="eyebrow">04 / ALONG THE WAY</p>
-      <h2 id="experience-heading">
-        A few chapters
-        <br />
-        of the journey.
-      </h2>
-    </div>
-    <div class="experience-list">
-      <article>
-        <div>
-          <h3>Hubtel</h3>
-          <p>Mobile Product Engineer</p>
-        </div>
-        <span>2022 — Present</span>
-      </article>
-      <article>
-        <div>
-          <h3>TheSidneySpace</h3>
-          <p>Co-founder · Head of Growth</p>
-        </div>
-        <span>2025 — Present</span>
-      </article>
-      <article>
-        <div>
-          <h3>Enyata</h3>
-          <p>Full Stack Intern → Frontend Engineer</p>
-        </div>
-        <span>2021 — 2022</span>
-      </article>
-      <article>
-        <div>
-          <h3>Independent</h3>
-          <p>Freelance Full Stack Developer</p>
-        </div>
-        <span>2020 — 2022</span>
-      </article>
-    </div>
-  </section>
+    <button class="panel-close" type="button" aria-label="Close case study">
+      ✕
+    </button>
+    <div class="panel-scroll"></div>
+  </div>
+  <script>
+    import "../scripts/home.ts";
+  </script>
 </Layout>

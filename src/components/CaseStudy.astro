@@ -1,0 +1,222 @@
+---
+import { Image } from "astro:assets";
+import type { Project } from "../data/projects";
+import AmbientMotifs from "./AmbientMotifs.astro";
+
+interface Props {
+  project: Project;
+}
+const { project } = Astro.props;
+const rich = project.case.kind === "rich" ? project.case : null;
+const prose = project.case.kind === "prose" ? project.case : null;
+---
+
+<article
+  id="case-study"
+  class="case-study"
+  data-project={project.slug}
+  data-motif={project.motif}
+  style={`--light-pb:${project.theme.pb};--light-pi:${project.theme.pi};--light-pa:${project.theme.pa}`}
+>
+  <AmbientMotifs motif={project.motif} />
+  <div class="case-inner">
+    <a class="back-link" href="/#work">
+      ← Back to selected work
+    </a>
+    <section class="project-hero" aria-labelledby="project-title">
+      <div>
+        <p class="eyebrow">{project.eyebrow}</p>
+        <h1 id="project-title">{project.heroTitle}</h1>
+        <p class="project-lead">{project.heroLead}</p>
+        <div class="project-actions">
+          <a class="project-button" href="#case-sections">
+            Read the case study ↓
+          </a>
+          {project.slug === "sika" && (
+            <a
+              class="project-button outline"
+              href="https://sika-dlrl.vercel.app/"
+            >
+              Explore Sika ↗
+            </a>
+          )}
+          <span class="project-status">{project.statusLabel}</span>
+        </div>
+      </div>
+      <div
+        class="project-reel"
+        tabindex="0"
+        aria-label={`${project.name} screenshots. Scroll horizontally to see more.`}
+      >
+        {project.screenshots.map((shot) => (
+          <figure>
+            <div class:list={["reel-frame", { preview: shot.designPreview }]}>
+              <Image
+                src={shot.src}
+                alt={shot.alt}
+                width={shot.src.width}
+                height={shot.src.height}
+                loading="lazy"
+              />
+              <span class="image-label">
+                {shot.designPreview ? "Design preview" : "In the app"}
+              </span>
+            </div>
+            <figcaption>{shot.caption}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </section>
+
+    <dl class="project-facts">
+      {project.facts.map((fact) => (
+        <div>
+          <dt>{fact.label}</dt>
+          <dd>{fact.value}</dd>
+        </div>
+      ))}
+    </dl>
+    <div class="project-summary">
+      <h2>{project.summaryHeading}</h2>
+      <div>
+        {project.summary.map((paragraph) => (
+          <p>{paragraph}</p>
+        ))}
+      </div>
+    </div>
+
+    <div id="case-sections" class="case-sections">
+      {rich && (
+        <>
+          <section class="case-intro">
+            <p class="eyebrow">The problem</p>
+            <h2>{rich.problem.heading}</h2>
+            <div class="principle-grid three">
+              {rich.problem.items.map((item, index) => (
+                <article class="principle-card">
+                  <span>0{index + 1}</span>
+                  <h3>{item.title}</h3>
+                  <p>{item.text}</p>
+                </article>
+              ))}
+            </div>
+            <p class="case-answer">
+              <strong>What {project.name} does about it.</strong>{" "}
+              {rich.problem.answer}
+            </p>
+          </section>
+          <section class="case-block">
+            <p class="eyebrow">The app, up close</p>
+            <h2>What it does.</h2>
+            <div class="walkthrough">
+              {rich.walk.map((step, index) => (
+                <article class="walk-row">
+                  <div class="walk-images">
+                    {step.images.map((image) => (
+                      <div
+                        class:list={[
+                          "walk-frame",
+                          { real: !image.designPreview },
+                        ]}
+                      >
+                        <Image
+                          src={image.src}
+                          alt={image.alt}
+                          width={image.src.width}
+                          height={image.src.height}
+                          loading="lazy"
+                        />
+                        <span>
+                          {image.designPreview
+                            ? "Design preview"
+                            : "In the app"}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                  <div class="walk-copy">
+                    <span class="walk-number">0{index + 1}</span>
+                    <h3>{step.heading}</h3>
+                    <p>{step.text}</p>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </section>
+          <section class="case-block">
+            <p class="eyebrow">Decisions I made</p>
+            <h2>What it stands for.</h2>
+            <div class="principle-grid">
+              {rich.principles.map((item) => (
+                <article class="principle-card">
+                  <h3>{item.title}</h3>
+                  <p>{item.text}</p>
+                </article>
+              ))}
+            </div>
+          </section>
+          <section class="case-block">
+            <p class="eyebrow">How it’s built</p>
+            <h2>Mock first, then build.</h2>
+            <div class="built-grid">
+              <div>
+                {rich.built.map((paragraph) => (
+                  <p>{paragraph}</p>
+                ))}
+              </div>
+              <div class="stack-chips">
+                {rich.stack.map((item) => (
+                  <span>{item}</span>
+                ))}
+              </div>
+            </div>
+          </section>
+          <section class="case-block">
+            <div class="status-card">
+              <h2>{rich.status.heading}</h2>
+              <p>{rich.status.text}</p>
+            </div>
+            <p class="disclaimer">{rich.disclaimer}</p>
+          </section>
+        </>
+      )}
+      {prose &&
+        prose.sections.map((section) => (
+          <section class="prose-section" id={section.id}>
+            <p class="eyebrow">{section.eyebrow}</p>
+            <h2>{section.heading}</h2>
+            {section.paragraphs?.map((paragraph) => (
+              <p>{paragraph}</p>
+            ))}
+            {section.items && (
+              <ul>
+                {section.items.map((item) => (
+                  <li>
+                    <strong>{item.title}:</strong> {item.text}
+                  </li>
+                ))}
+              </ul>
+            )}
+            {section.callout && <blockquote>{section.callout}</blockquote>}
+            {section.cta && (
+              <a class="case-link" href={section.cta.href}>
+                {section.cta.label} ↗
+              </a>
+            )}
+          </section>
+        ))}
+    </div>
+
+    <a
+      class="next-project"
+      href={`/work/${project.next.slug}/`}
+      data-next-project
+    >
+      <span>
+        <small>Next project</small>
+        <strong>{project.next.label}</strong>
+      </span>
+      <span aria-hidden="true">→</span>
+    </a>
+  </div>
+</article>

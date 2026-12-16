@@ -1,0 +1,43 @@
+<a class="logo" href="/" aria-label="David Glover, home">
+  <svg width="40" height="40" viewBox="0 0 44 44" aria-hidden="true">
+    <rect width="44" height="44" rx="13" fill="#15130f"></rect>
+    {[
+      [7.6, 14],
+      [10.8, 14],
+      [14, 14],
+      [26.8, 14],
+      [30, 14],
+      [33.2, 14],
+      [7.6, 17.2],
+      [17.2, 17.2],
+      [23.6, 17.2],
+      [7.6, 20.4],
+      [17.2, 20.4],
+      [23.6, 20.4],
+      [30, 20.4],
+      [33.2, 20.4],
+      [7.6, 23.6],
+      [17.2, 23.6],
+      [23.6, 23.6],
+      [33.2, 23.6],
+      [7.6, 26.8],
+      [10.8, 26.8],
+      [14, 26.8],
+      [26.8, 26.8],
+      [30, 26.8],
+      [33.2, 26.8],
+    ].map(([x, y], index) => (
+      <rect
+        class:list={["px", { acc: index === 12 }]}
+        style={`--i:${index}`}
+        x={x}
+        y={y}
+        width="2.95"
+        height="2.95"
+        rx=".5"
+      />
+    ))}
+    <circle class="blink" cx="36" cy="9" r="1.6" fill="#ffbe2e"></circle>
+  </svg>
+  <span>David Glover</span>
+</a>
