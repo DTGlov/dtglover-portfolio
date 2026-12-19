@@ -14,41 +14,45 @@ const exact = new Date("2026-12-19T16:00:00Z");
 const after = new Date("2026-12-21T16:00:00Z");
 const first = episodes[0];
 
-test("all three episodes release in sequence using a fixed clock", () => {
-  assert.deepEqual(
-    episodes.map((item) => getReleaseState(item, before).kind),
-    ["scheduled", "scheduled", "scheduled"],
-  );
-  assert.deepEqual(
-    episodes.map((item) => getReleaseState(item, exact).kind),
-    ["watch", "scheduled", "scheduled"],
-  );
-  assert.deepEqual(
-    episodes.map((item) => getReleaseState(item, after).kind),
-    ["watch", "watch", "scheduled"],
-  );
-});
-test("Episode 3 unlocks only at its authorised instant", () => {
-  const third = episodes[2];
-  assert.equal(third.id, "FBR-003");
-  assert.equal(third.publishAt, "2026-12-25T16:00:00+00:00");
-  assert.equal(third.autoRelease, true);
-  assert.equal(third.verifiedPublic, false);
-  const scheduled = getReleaseState(
-    third,
-    new Date("2026-12-25T15:59:59.999Z"),
-  );
-  assert.equal(scheduled.kind, "scheduled");
-  assert.equal(scheduled.timedUrl, "https://youtu.be/_PLEcPhpsLk");
-  for (const now of ["2026-12-25T16:00:00Z", "2027-01-31T00:00:00Z"])
+test("all episodes release in sequence using a fixed clock", () => {
+  for (const episode of episodes) {
+    const now = new Date(episode.publishAt);
     assert.deepEqual(
-      episodes.map((item) => getReleaseState(item, new Date(now)).kind),
-      ["watch", "watch", "watch"],
+      episodes.map((item) => getReleaseState(item, now).kind),
+      episodes.map((item) =>
+        Date.parse(item.publishAt) <= now.getTime() ? "watch" : "scheduled",
+      ),
     );
+  }
+});
+test("every episode unlocks only at its authorised instant", () => {
+  const approved = [
+    ["FBR-001", "2026-12-19T16:00:00+00:00"],
+    ["FBR-002", "2026-12-20T16:00:00+00:00"],
+    ["FBR-003", "2026-12-25T16:00:00+00:00"],
+    ["FBR-004", "2026-12-28T16:00:00+00:00"],
+  ];
   assert.deepEqual(
-    third.shorts.map((short) => short.id),
-    ["FBR-003-S1", "FBR-003-S2", "FBR-003-S3", "FBR-003-S4"],
+    episodes.map((item) => [item.id, item.publishAt]),
+    approved,
   );
+  for (const episode of episodes) {
+    assert.equal(episode.autoRelease, true);
+    assert.equal(episode.verifiedPublic, false);
+    const at = Date.parse(episode.publishAt);
+    const scheduled = getReleaseState(episode, new Date(at - 1));
+    assert.equal(scheduled.kind, "scheduled");
+    assert.equal(scheduled.timedUrl, episode.youtubeUrl);
+    for (const now of [new Date(at), new Date("2027-01-31T00:00:00Z")])
+      assert.deepEqual(getReleaseState(episode, now), {
+        kind: "watch",
+        url: episode.youtubeUrl,
+      });
+    assert.deepEqual(
+      episode.shorts.map((short) => short.id),
+      Array.from({ length: 4 }, (_, i) => `${episode.id}-S${i + 1}`),
+    );
+  }
 });
 test("exact instant, after time and equivalent timezone offsets", () => {
   const equivalent = { ...first, publishAt: "2026-12-19T18:00:00+02:00" };
@@ -80,11 +84,14 @@ test("strict items require verification even after the date", () => {
 });
 test("Shorts without URLs never go live; a Short can go live independently later", () => {
   for (const item of episodes.flatMap((episode) => episode.shorts))
-    assert.notEqual(getReleaseState(item, after).kind, "watch");
+    if (!item.youtubeUrl)
+      assert.notEqual(getReleaseState(item, after).kind, "watch");
   const short = {
-    ...first.shorts[0],
+    ...first.shorts[1],
     youtubeUrl: "https://youtube.com/shorts/abcdefghijk",
     publishAt: "2026-12-22T16:00:00Z",
+    verifiedPublic: false,
+    autoRelease: false,
   };
   assert.equal(getReleaseState(short, after).kind, "scheduled");
   assert.equal(
@@ -189,11 +196,27 @@ test("Shorts carry their 16:00 GMT schedule but never unlock Watch without a URL
     "2026-12-29T16:00:00+00:00",
     "2027-01-02T16:00:00+00:00",
     "2027-01-06T16:00:00+00:00",
+    "2026-12-28T16:00:00+00:00",
+    "2026-12-30T16:00:00+00:00",
+    "2027-01-03T16:00:00+00:00",
+    "2027-01-05T16:00:00+00:00",
   ]);
   const afterAll = new Date("2027-01-31T00:00:00Z");
+  // Only FBR-001-S1 has been confirmed live (David, 19 Dec 2026).
+  const liveShorts = episodes
+    .flatMap((ep) => ep.shorts)
+    .filter((short) => short.youtubeUrl);
+  assert.deepEqual(
+    liveShorts.map((short) => [short.id, short.youtubeUrl]),
+    [["FBR-001-S1", "https://youtube.com/shorts/pGiQdkw6gCM"]],
+  );
+  assert.deepEqual(getReleaseState(liveShorts[0], before), {
+    kind: "watch",
+    url: "https://youtube.com/shorts/pGiQdkw6gCM",
+  });
   for (const ep of episodes) {
     for (const short of ep.shorts) {
-      assert.equal(short.youtubeUrl, null);
+      if (short.youtubeUrl) continue;
       assert.equal(short.autoRelease, false);
       assert.equal(getReleaseState(short, afterAll).timedUrl, undefined);
       assert.equal(getReleaseState(short, afterAll).kind, "scheduled");
@@ -248,18 +271,23 @@ test("velocity tilt is limited to six degrees and preserves the scissor vertices
   assert.equal(cutoutPolygon(0, 6).match(/var\(--mx\)/g).length, 9);
 });
 
-test("dist guard allows exactly the three approved episode URLs, never Shorts or other videos", () => {
+test("dist guard allows exactly the four approved episode URLs plus the confirmed live Short, nothing else", () => {
   const approved = [
     "https://youtu.be/9QhW_kqJn1k",
     "https://youtu.be/K3QxGHDY4yc",
     "https://youtu.be/_PLEcPhpsLk",
+    "https://youtu.be/rL4Hz8Kz8VA",
   ];
   assert.deepEqual(
     episodes.map((episode) => episode.youtubeUrl),
     approved,
   );
   assert.deepEqual(
-    inspectOutput(approved.join(" "), "faya-breach/index.html", episodes),
+    inspectOutput(
+      [...approved, "https://youtube.com/shorts/pGiQdkw6gCM"].join(" "),
+      "faya-breach/index.html",
+      episodes.flatMap((episode) => [episode, ...episode.shorts]),
+    ),
     [],
   );
   for (const youtubeUrl of [
@@ -282,4 +310,88 @@ test("dist guard allows exactly the three approved episode URLs, never Shorts or
       youtubeUrl,
     );
   }
+});
+
+const {
+  defaultCaseIndex,
+  rovingIndex,
+  progressThumb,
+  shouldShowArchive,
+  parseFilmHash,
+} = await import("../src/scripts/faya-board-math.ts");
+test("case board defaults to newest Watch, otherwise earliest upcoming", () => {
+  const cases = [
+    { key: "later", publishAt: "2027-01-02T16:00:00Z", released: false },
+    { key: "first", publishAt: "2026-12-19T16:00:00Z", released: false },
+    { key: "middle", publishAt: "2026-12-25T16:00:00Z", released: false },
+  ];
+  assert.equal(defaultCaseIndex(cases), 1);
+  assert.equal(
+    defaultCaseIndex(cases.map((item) => ({ ...item, released: true }))),
+    0,
+  );
+  assert.equal(
+    defaultCaseIndex(cases.map((item, i) => ({ ...item, released: i > 0 }))),
+    2,
+  );
+  assert.equal(defaultCaseIndex([]), -1);
+  assert.equal(
+    defaultCaseIndex([{ key: "undated", released: false }, ...cases]),
+    2,
+  );
+  assert.equal(defaultCaseIndex([{ key: "unknown", released: false }]), 0);
+  for (const now of [before, exact, after, new Date("2027-01-01T00:00:00Z")]) {
+    const views = episodes.map((item) => ({
+      key: item.id,
+      publishAt: item.publishAt,
+      released: getReleaseState(item, now).kind === "watch",
+    }));
+    assert.equal(
+      defaultCaseIndex(views),
+      Math.max(
+        0,
+        views.findLastIndex((item) => item.released),
+      ),
+    );
+  }
+});
+test("tab navigation wraps in both directions, Home/End jump, activation stays", () => {
+  assert.equal(rovingIndex(0, 4, "ArrowLeft"), 3);
+  assert.equal(rovingIndex(3, 4, "ArrowRight"), 0);
+  assert.equal(rovingIndex(1, 4, "ArrowRight"), 2);
+  assert.equal(rovingIndex(2, 4, "ArrowLeft"), 1);
+  assert.equal(rovingIndex(2, 4, "Home"), 0);
+  assert.equal(rovingIndex(0, 4, "End"), 3);
+  for (const key of ["Enter", " ", "Escape"])
+    assert.equal(rovingIndex(2, 4, key), 2);
+  assert.equal(rovingIndex(0, 1, "ArrowLeft"), 0);
+  assert.equal(rovingIndex(0, 0, "End"), -1);
+});
+test("progress thumb describes the viewport and clamps elastic overscroll", () => {
+  assert.deepEqual(progressThumb(0, 1000, 250), { start: 0, size: 0.25 });
+  assert.deepEqual(progressThumb(500, 1000, 250), { start: 0.5, size: 0.25 });
+  assert.deepEqual(progressThumb(900, 1000, 250), { start: 0.75, size: 0.25 });
+  assert.deepEqual(progressThumb(-20, 1000, 250), { start: 0, size: 0.25 });
+  assert.deepEqual(progressThumb(0, 200, 250), { start: 0, size: 1 });
+  assert.deepEqual(progressThumb(0, 0, 0), { start: 0, size: 1 });
+});
+test("archive appears only above eight episodes", () => {
+  for (const count of [0, 1, 4, 8])
+    assert.equal(shouldShowArchive(count), false);
+  for (const count of [9, 20, 100])
+    assert.equal(shouldShowArchive(count), true);
+});
+test("film hashes accept only known, correctly encoded keys", () => {
+  const keys = ["heist", "cash-out"];
+  assert.equal(parseFilmHash("#film-heist", keys), "heist");
+  assert.equal(parseFilmHash("#film-cash%2Dout", keys), "cash-out");
+  for (const hash of [
+    "",
+    "#featured",
+    "#film-missing",
+    "heist",
+    "#film-%ZZ",
+    "#film-heist/extra",
+  ])
+    assert.equal(parseFilmHash(hash, keys), null);
 });

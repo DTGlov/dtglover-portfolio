@@ -540,55 +540,9 @@ body.motion .faya-opening.js .faya-breach-word {
   font: 600 16px/1.5 var(--f-support);
   color: var(--f-info);
 }
-.faya-filmstrip-section {
-  border-top: 1px solid var(--f-edge-40);
-  padding-top: 48px;
-}
-.faya-filmstrip-section h2,
 .faya-shorts-heading h2 {
   font-size: clamp(36px, 5vw, 64px);
   margin-bottom: 12px;
-}
-.faya-filmstrip {
-  list-style: none;
-  padding: 0;
-  margin: 35px 0 65px;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
-  gap: 28px;
-}
-.faya-filmstrip li {
-  min-width: 0;
-}
-.faya-filmstrip a {
-  display: block;
-  height: 100%;
-  padding-bottom: 16px;
-  border-bottom: 3px solid transparent;
-}
-.faya-filmstrip a[aria-current] {
-  border-color: var(--f-red);
-}
-.faya-strip-frame {
-  position: relative;
-  padding: 15px 0;
-  margin-bottom: 20px;
-  background:
-    repeating-linear-gradient(90deg, var(--f-edge) 0 9px, transparent 9px 22px)
-      top left / 100% 7px repeat-x,
-    repeating-linear-gradient(90deg, var(--f-edge) 0 9px, transparent 9px 22px)
-      bottom left / 100% 7px repeat-x;
-}
-.faya-strip-frame img {
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
-}
-.faya-filmstrip .faya-label {
-  color: var(--f-info);
-}
-.faya-filmstrip p {
-  margin-top: 10px;
-  max-width: 46ch;
 }
 .faya-shorts-heading {
   display: flex;
@@ -760,12 +714,13 @@ body.motion .faya-opening.js .faya-breach-word {
   .faya-opening.js .faya-poster-copy h1 {
     font-size: clamp(80px, 23vw, 145px);
   }
+  .faya-slate,
   .faya-opening.js .faya-slate {
     position: relative;
     right: auto;
     margin: 0 24px;
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .faya-slate a {
     min-width: 0;
@@ -784,16 +739,6 @@ body.motion .faya-opening.js .faya-breach-word {
   .faya-content {
     padding-top: 60px;
     padding-bottom: 60px;
-  }
-  .faya-filmstrip {
-    gap: 16px;
-  }
-  .faya-filmstrip .faya-label {
-    font-size: 13px;
-    letter-spacing: 0.03em;
-  }
-  .faya-filmstrip p {
-    font-size: 16px;
   }
   .faya-shorts-heading {
     align-items: flex-end;
@@ -992,7 +937,7 @@ body.motion .faya-opening.js .faya-breach-word {
 [data-comic-spread] .faya-film-copy,
 [data-comic-spread] .faya-shorts-heading,
 [data-comic-spread] .faya-shorts li,
-[data-comic-spread] .faya-filmstrip li,
+[data-comic-spread] .faya-board,
 [data-comic-spread] .faya-content :is(h2, p),
 [data-comic-spread] > .faya-back,
 [data-comic-spread] .faya-creator-copy {
@@ -1006,10 +951,6 @@ body.motion .faya-opening.js .faya-breach-word {
   position: relative;
   z-index: 3;
   background-color: var(--f-surface);
-}
-[data-comic-spread] .faya-filmstrip .faya-label {
-  display: inline-block;
-  background: var(--f-surface);
 }
 .faya-creator .faya-creator-copy {
   background: var(--f-text);
@@ -1031,5 +972,248 @@ body.motion .faya-opening.js .faya-breach-word {
 @media (prefers-reduced-motion: reduce) {
   .faya .faya-comic {
     transition: opacity 150ms ease-out !important;
+  }
+}
+
+/* Without enhancement the very same panels remain the original stacked cards. */
+.faya-board-chrome {
+  display: none;
+}
+.faya-board {
+  min-width: 0;
+  scroll-margin-top: 24px;
+}
+.board-ready .faya-board-chrome {
+  display: block;
+}
+.board-ready .faya-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+.board-ready .faya-film {
+  grid-area: 1 / 1;
+  min-width: 0;
+  margin-bottom: 0;
+  padding-bottom: 24px;
+  visibility: hidden;
+  pointer-events: none;
+  background: var(--f-surface);
+}
+.board-ready .faya-film.is-selected,
+.board-ready .faya-film.is-outgoing {
+  visibility: visible;
+}
+.board-ready .faya-film.is-selected {
+  pointer-events: auto;
+  z-index: 2;
+}
+.board-ready .faya-film.is-outgoing {
+  z-index: 3;
+}
+.board-ready .faya-film-cover {
+  clip-path: polygon(0 0, 100% 0, 92% 100%, 0 100%);
+}
+.board-ready .faya-film-cover img {
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+.board-ready .faya-release-slot {
+  min-height: 80px;
+}
+.faya-board-chrome {
+  margin: 24px 0 64px;
+}
+.faya-rail-shell {
+  position: relative;
+  isolation: isolate;
+}
+.faya-case-rail {
+  position: relative;
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: 10px;
+  padding: 16px 10px 12px;
+  margin: 0;
+  min-width: 0;
+}
+.faya-case-rail::-webkit-scrollbar {
+  display: none;
+}
+.faya .faya-case-tab {
+  flex: 0 0 calc((100% - 60px) / 3.6);
+  min-width: 0;
+  min-height: 44px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+  text-align: left;
+  border: 1px solid var(--f-edge-40);
+  border-bottom: 4px solid var(--f-edge-40);
+  color: var(--f-text);
+  background: var(--f-surface);
+  scroll-snap-align: start;
+  transition: transform 350ms cubic-bezier(0.2, 1.5, 0.4, 1);
+}
+.faya-case-tab[aria-selected="true"] {
+  transform: translateY(-6px);
+  border-color: var(--f-red);
+}
+.faya-case-tab img {
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  pointer-events: none;
+}
+.faya-case-number {
+  font: 900 32px/1 var(--f-display);
+}
+.faya-case-title {
+  font: 700 16px/1.25 var(--f-support);
+}
+.faya-case-status {
+  font: 700 13px/1.4 var(--f-evidence);
+  color: var(--f-info);
+  margin-top: auto;
+}
+.faya-rail-shell::before,
+.faya-rail-shell::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 36px;
+  z-index: 4;
+  pointer-events: none;
+  opacity: 0;
+}
+.faya-rail-shell::before {
+  left: 0;
+  background: linear-gradient(90deg, var(--f-surface), transparent);
+}
+.faya-rail-shell::after {
+  right: 0;
+  background: linear-gradient(270deg, var(--f-surface), transparent);
+}
+[data-more-start="true"] .faya-rail-shell::before,
+[data-more-end="true"] .faya-rail-shell::after {
+  opacity: 1;
+}
+.faya .faya-board .faya-rail-arrow {
+  position: absolute;
+  z-index: 6;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--f-edge);
+  border-radius: 50%;
+  color: var(--f-text);
+  background: var(--f-surface);
+  font-size: 22px;
+  opacity: 0;
+  pointer-events: none;
+}
+.faya-rail-arrow[data-rail-prev] {
+  left: -12px;
+}
+.faya-rail-arrow[data-rail-next] {
+  right: -12px;
+}
+.faya [data-more-start="true"] [data-rail-prev],
+.faya [data-more-end="true"] [data-rail-next] {
+  opacity: 1;
+  pointer-events: auto;
+}
+.faya .faya-case-tab:focus-visible {
+  z-index: 5;
+}
+.faya-rail-meta {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 10px;
+  font: 14px/1.5 var(--f-evidence);
+}
+.faya-rail-progress {
+  flex: 1;
+  height: 2px;
+  background: var(--f-edge-40);
+  overflow: hidden;
+}
+.faya-rail-progress > div {
+  height: 100%;
+  background: var(--f-red);
+  transform-origin: left;
+}
+.faya-swipe-label {
+  display: none;
+}
+.faya-board:not([data-overflow="true"]) .faya-rail-progress {
+  visibility: hidden;
+}
+.faya-case-rail.is-dragging,
+.faya-case-rail.is-nudging {
+  scroll-snap-type: none;
+}
+.archive-open .faya-case-rail {
+  flex-wrap: wrap;
+  overflow: visible;
+}
+.archive-open .faya-case-tab {
+  flex-basis: calc((100% - 60px) / 4);
+}
+@media (pointer: fine) {
+  .faya .faya-case-rail,
+  .faya .faya-case-tab {
+    cursor: grab;
+    user-select: none;
+  }
+  .faya .is-dragging,
+  .faya .is-dragging .faya-case-tab {
+    cursor: grabbing;
+  }
+  .faya-board:not(.board-calm) .faya-case-tab:hover {
+    transform: translateY(-6px) rotate(-2deg);
+  }
+}
+@media (pointer: coarse) {
+  [data-overflow="true"]:not([data-scrolled="true"]) .faya-swipe-label {
+    display: inline;
+  }
+  .faya-board:not(.board-calm) .faya-case-tab:active {
+    transform: scale(0.97);
+  }
+}
+.board-calm .faya-case-tab {
+  transform: none;
+  transition: none;
+}
+@media (max-width: 700px) {
+  .faya-case-rail {
+    gap: 12px;
+  }
+  .faya .faya-case-tab {
+    flex-basis: calc((100% - 24px) / 2.6);
+    padding: 7px;
+  }
+  .archive-open .faya-case-tab {
+    flex-basis: calc((100% - 12px) / 2);
+  }
+  .faya-rail-meta {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .faya-swipe-label {
+    flex-basis: 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .faya .faya-case-tab {
+    transform: none !important;
   }
 }

@@ -1,4 +1,4 @@
-export {};
+import { initCaseBoard } from "./faya-board";
 // Progressive enhancement only: the server supplies safe release states and artwork.
 const reduce = matchMedia("(prefers-reduced-motion: reduce)");
 const calm = () => reduce.matches || document.body.classList.contains("calm");
@@ -259,7 +259,6 @@ wireSelection(
   "selectChapter",
   "chapter",
 );
-wireSelection("[data-select-film]", "[data-shorts]", "selectFilm", "shorts");
 document.querySelector(".faya-opening")?.classList.add("js");
 
 // One timer for all timed releases. Re-arm long waits and refresh sleeping tabs.
@@ -308,10 +307,12 @@ const refreshReleases = () => {
     delete element.dataset.releaseAt;
     delete element.dataset.watchUrl;
   });
+  document.dispatchEvent(new Event("faya:releases"));
   if (Number.isFinite(next))
     releaseTimer = setTimeout(refreshReleases, Math.min(next, 2147483647));
 };
 refreshReleases();
+initCaseBoard();
 document.addEventListener("visibilitychange", refreshReleases);
 window.addEventListener("pageshow", refreshReleases);
 
@@ -351,11 +352,7 @@ if (reelButton) {
     .forEach((reel) =>
       reel.addEventListener("scroll", syncReelButton, { passive: true }),
     );
-  document
-    .querySelectorAll("[data-select-film]")
-    .forEach((control) =>
-      control.addEventListener("click", () => setTimeout(syncReelButton)),
-    );
+  document.addEventListener("faya:selection", syncReelButton);
   window.addEventListener("resize", syncReelButton);
   syncReelButton();
 }

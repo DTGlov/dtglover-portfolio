@@ -41,29 +41,34 @@ Edit `src/data/faya-breach.ts`. Each episode and Short has its own HTTPS YouTube
 
 ### Timed release
 
-David authorised automatic release for the three episodes: Bangladesh Bank on **19 December 2026 at 16:00 GMT**, Maersk on **20 December 2026 at 16:00 GMT**, and the dark web takeover on **25 December 2026 at 16:00 GMT**. Their `autoRelease: true` setting makes the build clock render Watch once due. In an already-built page, a small client timer creates the Watch link at the specified instant, including after a sleeping tab resumes. It uses the visitor's device clock and makes no network request to verify YouTube availability. The scheduled URLs are intentionally present in data attributes for these authorised items.
+David authorised automatic release for the four episodes: Bangladesh Bank on **19 December 2026 at 16:00 GMT**, Maersk on **20 December 2026 at 16:00 GMT**, the dark web takeover on **25 December 2026 at 16:00 GMT**, and the ATM cash-out on **28 December 2026 at 16:00 GMT**. Their `autoRelease: true` setting makes the build clock render Watch once due. In an already-built page, a small client timer creates the Watch link at the specified instant, including after a sleeping tab resumes. It uses the visitor's device clock and makes no network request to verify YouTube availability. The scheduled URLs are intentionally present in data attributes for these authorised items.
 
-Without JavaScript, visitors see Coming soon until the next rebuild after release. To add a release later, enter a direct `https://youtu.be/…`, `https://www.youtube.com/watch?v=…` or YouTube Shorts URL and an ISO time with a timezone (for example `2026-12-22T16:00:00+00:00`), explicitly enable `autoRelease` if desired, and rebuild. Items without this opt-in continue to require `verifiedPublic`. The twelve Shorts have their schedule (19 Dec 2026 to 6 Jan 2027, 16:00 GMT) but no URLs yet, and remain Coming soon even after their dates. Publishing a Short later requires David’s URL approval, updating the guard’s explicit allowlist, and opting into timed release or marking it verified public.
+Without JavaScript, visitors see Coming soon until the next rebuild after release. To add a release later, enter a direct `https://youtu.be/…`, `https://www.youtube.com/watch?v=…` or YouTube Shorts URL and an ISO time with a timezone (for example `2026-12-22T16:00:00+00:00`), explicitly enable `autoRelease` if desired, and rebuild. Items without this opt-in continue to require `verifiedPublic`. All Shorts have their schedule (19 Dec 2026 to 6 Jan 2027, 16:00 GMT). FBR-001-S1 is live (`https://youtube.com/shorts/pGiQdkw6gCM`, no tracking query); the others have no URLs yet and remain Coming soon even after their dates. Publishing a Short later requires David’s URL approval, updating the guard’s explicit allowlist, and opting into timed release or marking it verified public.
 
-All dates below are at **16:00 GMT**. Only the three films have authorised URLs and automatic release enabled.
+All dates below are at **16:00 GMT**. Only the four films have authorised URLs and automatic release enabled.
 
-| ID | Title | Date |
-| --- | --- | --- |
-| FBR-001 | How Hackers Stole $81 Million from Bangladesh Bank | 2026-12-19 |
-| FBR-001-S1 | $81 Million Moved. Why Was the Printer Silent? | 2026-12-19 |
-| FBR-001-S2 | Five Payments Went Through. Why Did $20 Million Come Back? | 2026-12-22 |
-| FBR-001-S3 | The Bank Called New York. Why Didn’t Anyone Answer? | 2026-12-25 |
-| FBR-001-S4 | The Evidence Was Supposed to Disappear at 6 AM | 2026-12-29 |
-| FBR-002 | The Cyberattack That Cost Maersk Up to $300 Million | 2026-12-20 |
-| FBR-002-S1 | How Do You Lose 7,500 Containers in Plain Sight? | 2026-12-22 |
-| FBR-002-S2 | How a Power Cut Saved a Copy of Maersk’s Directory | 2026-12-25 |
-| FBR-002-S3 | Why Maersk Shipped Windows by Courier | 2026-12-28 |
-| FBR-002-S4 | A $300 Demand. A $250–300 Million Hit. | 2026-12-30 |
-| FBR-003 | How Police Secretly Took Over the Dark Web | 2026-12-25 |
-| FBR-003-S1 | Your Drugs Never Arrived. Who Do You Complain To? | 2026-12-26 |
-| FBR-003-S2 | He Got a Promotion. One Question Made Him Quit. | 2026-12-29 |
-| FBR-003-S3 | Why Did Police Keep a Dark Web Market Open? | 2027-01-02 |
-| FBR-003-S4 | “Please Don’t Send the Cops.” He Was Talking to Them. | 2027-01-06 |
+| ID         | Title                                                       | Date       |
+| ---------- | ----------------------------------------------------------- | ---------- |
+| FBR-001    | How Hackers Stole $81 Million from Bangladesh Bank          | 2026-12-19 |
+| FBR-001-S1 | $81 Million Moved. Why Was the Printer Silent?              | 2026-12-19 |
+| FBR-001-S2 | Five Payments Went Through. Why Did $20 Million Come Back?  | 2026-12-22 |
+| FBR-001-S3 | The Bank Called New York. Why Didn’t Anyone Answer?         | 2026-12-25 |
+| FBR-001-S4 | The Evidence Was Supposed to Disappear at 6 AM              | 2026-12-29 |
+| FBR-002    | The Cyberattack That Cost Maersk Up to $300 Million         | 2026-12-20 |
+| FBR-002-S1 | How Do You Lose 7,500 Containers in Plain Sight?            | 2026-12-22 |
+| FBR-002-S2 | How a Power Cut Saved a Copy of Maersk’s Directory          | 2026-12-25 |
+| FBR-002-S3 | Why Maersk Shipped Windows by Courier                       | 2026-12-28 |
+| FBR-002-S4 | A $300 Demand. A $250–300 Million Hit.                      | 2026-12-30 |
+| FBR-003    | How Police Secretly Took Over the Dark Web                  | 2026-12-25 |
+| FBR-003-S1 | Your Drugs Never Arrived. Who Do You Complain To?           | 2026-12-26 |
+| FBR-003-S2 | He Got a Promotion. One Question Made Him Quit.             | 2026-12-29 |
+| FBR-003-S3 | Why Did Police Keep a Dark Web Market Open?                 | 2027-01-02 |
+| FBR-003-S4 | “Please Don’t Send the Cops.” He Was Talking to Them.       | 2027-01-06 |
+| FBR-004    | How Hackers Stole $40 Million From ATMs in Under 24 Hours   | 2026-12-28 |
+| FBR-004-S1 | Why Did His Backpack Keep Getting Heavier?                  | 2026-12-28 |
+| FBR-004-S2 | Why Did the ATMs Keep Saying Yes?                           | 2026-12-30 |
+| FBR-004-S3 | How Many Account Numbers Did It Take to Steal $2.4 Million? | 2027-01-03 |
+| FBR-004-S4 | Who Took the Photo of $800,000 in Cash?                     | 2027-01-05 |
 
 Use Node 22, then run:
 
@@ -75,4 +80,4 @@ npm run build # includes the output privacy guard
 rg -n '/Volumes/|file://|faya-breach-local' dist
 ```
 
-The guard accepts exactly the three authorised episode URLs and rejects other YouTube URLs, private paths and AppleDouble filenames. Do not import the raw catalogue into client code. `publicEpisodes()` supplies render-safe views. All three chapters and their public art are included in production; Episode 3 was approved by David for the public site. Asset provenance and display crops are recorded in `src/assets/faya-breach/SOURCES.md`.
+The guard accepts exactly the four authorised episode URLs and rejects other YouTube URLs, private paths and AppleDouble filenames. Do not import the raw catalogue into client code. `publicEpisodes()` supplies render-safe views. All four chapters and their public art are included in production; Episodes 3 and 4 were approved by David for the public site. Asset provenance and display crops are recorded in `src/assets/faya-breach/SOURCES.md`.

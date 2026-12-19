@@ -12,6 +12,9 @@ const authorisedEpisodeUrls = new Set([
   "https://youtu.be/9QhW_kqJn1k",
   "https://youtu.be/K3QxGHDY4yc",
   "https://youtu.be/_PLEcPhpsLk",
+  "https://youtu.be/rL4Hz8Kz8VA",
+  // Shorts, added once each is confirmed public.
+  "https://youtube.com/shorts/pGiQdkw6gCM",
 ]);
 
 export function inspectOutput(text, filename, items) {
