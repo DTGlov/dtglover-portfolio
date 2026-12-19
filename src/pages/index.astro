@@ -1,6 +1,7 @@
 ---
 import { Image } from "astro:assets";
 import Layout from "../layouts/Layout.astro";
+import FayaBreachFeature from "../components/FayaBreachFeature.astro";
 import ProjectCard from "../components/ProjectCard.astro";
 import { projects } from "../data/projects";
 import galenSplash from "../assets/projects/galen/splash.png";
@@ -23,7 +24,9 @@ import tripmorSplash from "../assets/projects/tripmor/splash.png";
         <p class="home-lead reveal">
           I’m David. I build mobile products at{" "}
           <a href="https://hubtel.com">Hubtel</a>, and my own apps with AI
-          agents: money, health and travel, each with its own personality.
+          agents: money, health and travel, each with its own personality. I
+          also make <a href="/faya-breach/">Faya Breach</a>, an illustrated
+          documentary series about cybercrime and heists.
         </p>
         <div class="cta-row reveal">
           <a class="btn" href="#work">
@@ -100,7 +103,9 @@ import tripmorSplash from "../assets/projects/tripmor/splash.png";
         ))}
       </div>
     </section>
-
+  </div>
+  <FayaBreachFeature />
+  <div class="wrap">
     <section id="about" class="home-section" aria-labelledby="about-heading">
       <h2 class="section-title reveal" id="about-heading">
         An engineer’s mindset.
@@ -129,6 +134,11 @@ import tripmorSplash from "../assets/projects/tripmor/splash.png";
             I started in frontend and full-stack development. Today Flutter is
             at the heart of my professional work, while my own projects take me
             into web, native iOS and new ways of building with AI.
+          </p>
+          <p>
+            I created Faya Breach to tell the human stories behind cybercrime. I
+            turn court records, interviews and reporting into illustrated films,
+            one scene at a time.
           </p>
         </div>
         <div class="bento-card clock reveal">

@@ -6,12 +6,16 @@ interface Props {
   title?: string;
   description?: string;
   project?: string;
+  image?: string;
 }
 const {
   title = "David Glover — Mobile Product Engineer",
   description = "Mobile Product Engineer at Hubtel. Building thoughtful mobile and web products with Flutter, SwiftUI, and AI agents. Based in Accra, open to remote roles.",
   project,
+  image,
 } = Astro.props;
+const shareImage =
+  image && (Astro.site ? new URL(image, Astro.site).href : image);
 ---
 
 <!doctype html>
@@ -38,6 +42,13 @@ const {
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
+    {shareImage && (
+      <>
+        <meta property="og:image" content={shareImage} />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:image" content={shareImage} />
+      </>
+    )}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link
       rel="preload"

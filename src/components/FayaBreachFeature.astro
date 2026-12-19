@@ -1,0 +1,29 @@
+---
+import Scene from "./faya/Scene.astro";
+import { scenes } from "../data/faya-art";
+import "../styles/faya.css";
+---
+
+<section class="faya faya-feature" aria-labelledby="faya-feature-title">
+  <div class="faya-feature-inner">
+    <Scene scene={scenes[0]} />
+    <div class="faya-feature-copy">
+      <p class="faya-label">YouTube / Faya Breach</p>
+      <h2 id="faya-feature-title">
+        What did <br />
+        the printer <br />
+        <em>know?</em>
+      </h2>
+      <p>
+        A bank official went to collect the overnight payment records. The
+        printer tray was empty.
+      </p>
+      <a class="faya-action" href="/faya-breach/">
+        Explore the series →
+      </a>
+    </div>
+  </div>
+</section>
+<script>
+  import "../scripts/faya-breach";
+</script>

@@ -1,0 +1,241 @@
+---
+import { Image } from "astro:assets";
+import Layout from "../layouts/Layout.astro";
+import ComicPage from "../components/faya/ComicPage.astro";
+import Scene from "../components/faya/Scene.astro";
+import ReleaseLink from "../components/faya/ReleaseLink.astro";
+import { scenes, episodeArt } from "../data/faya-art";
+import { publicEpisodes, channelUrl } from "../data/faya-breach";
+import "../styles/faya.css";
+const films = publicEpisodes();
+---
+
+<Layout
+  title="Faya Breach — Illustrated documentaries by David Glover"
+  description="True stories of cybercrime, heists and the people who uncovered them. An illustrated documentary series by David Glover."
+  image="/og/faya-breach.jpg"
+>
+  <div class="faya faya-page" data-comic-spread>
+    <ComicPage />
+    <a class="faya-back" href="/">
+      ← Back to portfolio
+    </a>
+    <section class="faya-opening" aria-labelledby="faya-title">
+      <div class="faya-chapters">
+        {scenes.map((scene, index) => (
+          <div
+            class="faya-chapter"
+            id={`scene-${scene.key}`}
+            data-chapter={scene.key}
+          >
+            <Scene scene={scene} priority={index === 0} />
+          </div>
+        ))}
+      </div>
+      <div class="faya-poster-copy">
+        <p class="faya-label">An illustrated documentary series</p>
+        <h1 id="faya-title" aria-label="Faya Breach">
+          <span class="faya-word" aria-hidden="true">
+            {"FAYA".split("").map((letter, index) => (
+              <span aria-hidden="true" style={`--letter:${index}`}>
+                {letter}
+              </span>
+            ))}
+          </span>
+          <span class="faya-breach-word">Breach</span>
+        </h1>
+        <p>
+          True stories of cybercrime, heists and the people who uncovered them.
+        </p>
+        <a class="faya-action" href="#featured">
+          Watch the current film <span aria-hidden="true">↓</span>
+        </a>
+      </div>
+      <nav class="faya-slate" aria-label="Choose a scene">
+        {scenes.map((scene, index) => (
+          <a
+            href={`#scene-${scene.key}`}
+            data-select-chapter={scene.key}
+            aria-current={index === 0 ? "true" : undefined}
+          >
+            <span>{scene.number}</span> {scene.label}
+          </a>
+        ))}
+      </nav>
+    </section>
+    <div class="faya-content">
+      <p class="faya-label faya-section-label">
+        The films / Follow the evidence
+      </p>
+      {films.map((film, index) => (
+        <article
+          class="faya-film"
+          id={index === 0 ? "featured" : `film-${film.id}`}
+        >
+          <div class="faya-film-cover">
+            {film.release.kind === "watch" ? (
+              <a
+                href={film.release.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Watch ${film.title} on YouTube`}
+              >
+                <Image
+                  src={episodeArt[index].cover}
+                  alt={
+                    episodeArt[index].coverAlt ??
+                    `Illustrated cover for ${film.title}`
+                  }
+                  widths={[480, 800, 1280]}
+                  sizes="(max-width: 700px) 100vw, 55vw"
+                  loading="lazy"
+                />
+              </a>
+            ) : (
+              <Image
+                src={episodeArt[index].cover}
+                alt={
+                  episodeArt[index].coverAlt ??
+                  `Illustrated cover for ${film.title}`
+                }
+                widths={[480, 800, 1280]}
+                sizes="(max-width: 700px) 100vw, 55vw"
+                loading="lazy"
+              />
+            )}
+          </div>
+          <div class="faya-film-copy">
+            <p class="faya-label">
+              Film {film.number} / {episodeArt[index].label}
+            </p>
+            <h2>{film.title}</h2>
+            <p>{film.hook}</p>
+            <ReleaseLink release={film.release} />
+          </div>
+        </article>
+      ))}
+      <section class="faya-filmstrip-section" aria-labelledby="filmstrip-title">
+        <h2 id="filmstrip-title">Every story leaves a trace.</h2>
+        <p>Select a film to explore its Shorts.</p>
+        <ol class="faya-filmstrip">
+          {scenes.map((scene, index) => (
+            <li>
+              <a
+                href={`#shorts-${scene.key}`}
+                data-select-film={scene.key}
+                aria-current={index === 0 ? "true" : undefined}
+              >
+                <div class="faya-strip-frame">
+                  <Image
+                    src={scene.base}
+                    alt={scene.baseAlt}
+                    widths={[480, 800]}
+                    sizes="(max-width: 700px) 80vw, 40vw"
+                    loading="lazy"
+                  />
+                </div>
+                <span class="faya-label">
+                  {scene.number} / {scene.label}
+                </span>
+                <p>{films[index].hook}</p>
+              </a>
+            </li>
+          ))}
+        </ol>
+      </section>
+      <section class="faya-shorts-section" aria-labelledby="shorts-title">
+        <div class="faya-shorts-heading">
+          <h2 id="shorts-title">A closer look.</h2>
+          <button
+            class="faya-scroll-hint"
+            type="button"
+            data-reel-scroll
+            hidden
+          >
+            Scroll the reel →
+          </button>
+        </div>
+        {films.map((film, index) => (
+          <div
+            class="faya-short-group"
+            id={`shorts-${scenes[index].key}`}
+            data-shorts={scenes[index].key}
+          >
+            <p class="faya-label">
+              {film.number} / {film.title}
+            </p>
+            <ol class="faya-shorts">
+              {film.shorts.map((short, shortIndex) => (
+                <li>
+                  {short.release.kind === "watch" ? (
+                    <a
+                      href={short.release.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`Watch ${short.title} on YouTube`}
+                    >
+                      <Image
+                        src={episodeArt[index].shorts[shortIndex]}
+                        alt={
+                          episodeArt[index].shortAlts?.[shortIndex] ??
+                          `Short cover: ${short.title}`
+                        }
+                        widths={[180, 360]}
+                        sizes="180px"
+                        loading="lazy"
+                      />
+                    </a>
+                  ) : (
+                    <Image
+                      src={episodeArt[index].shorts[shortIndex]}
+                      alt={
+                        episodeArt[index].shortAlts?.[shortIndex] ??
+                        `Short cover: ${short.title}`
+                      }
+                      widths={[180, 360]}
+                      sizes="180px"
+                      loading="lazy"
+                    />
+                  )}
+                  <h3>{short.title}</h3>
+                  <ReleaseLink release={short.release} />
+                </li>
+              ))}
+            </ol>
+          </div>
+        ))}
+      </section>
+    </div>
+    <section class="faya-creator" aria-labelledby="creator-title">
+      <div class="faya-creator-copy">
+        <p class="faya-label">Behind the frames</p>
+        <h2 id="creator-title">One scene at a time.</h2>
+        <p>
+          I created Faya Breach to tell the human stories behind cybercrime. I
+          turn court records, interviews and reporting into illustrated films,
+          one scene at a time.
+        </p>
+        <p class="faya-signature">
+          David Glover <span>/ Creator, Faya Breach</span>
+        </p>
+        {channelUrl && (
+          <a
+            class="faya-action"
+            href={channelUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Visit the YouTube channel ↗
+          </a>
+        )}
+        <a class="faya-back" href="/">
+          ← Back to portfolio
+        </a>
+      </div>
+    </section>
+  </div>
+  <script>
+    import "../scripts/faya-breach";
+    import "../scripts/faya-cutouts";
+  </script>
+</Layout>

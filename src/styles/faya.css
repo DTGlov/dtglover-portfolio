@@ -1,0 +1,1035 @@
+/* Ink and paper are fixed brand colours (used on the art itself). The section's
+   surfaces, text, lines and small accents follow the portfolio theme tokens below. */
+.faya {
+  --f-ink: #09131d;
+  --f-paper: #fff4dc;
+  --f-red: #ff492f;
+  --f-blue: #87c4d5;
+  --f-surface: var(--f-ink);
+  --f-text: var(--f-paper);
+  --f-edge: var(--f-paper);
+  --f-edge-40: #fff4dc40;
+  --f-edge-60: #fff4dc60;
+  --f-info: var(--f-blue);
+  --f-red-text: var(--f-red);
+  --f-display:
+    Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif-condensed,
+    sans-serif;
+  --f-support: "DIN Condensed", Bahnschrift, "Arial Narrow", sans-serif;
+  --f-evidence: "Courier New", Courier, monospace;
+  background: var(--f-surface);
+  color: var(--f-text);
+  isolation: isolate;
+  position: relative;
+}
+html[data-theme="light"] .faya {
+  --f-surface: var(--f-paper);
+  --f-text: var(--f-ink);
+  --f-edge: var(--f-ink);
+  --f-edge-40: #09131d40;
+  --f-edge-60: #09131d66;
+  --f-info: #1e6a85;
+  --f-red-text: #c42b14;
+}
+body.cursor-enabled .faya {
+  cursor: auto;
+}
+body.cursor-enabled .faya a,
+body.cursor-enabled .faya button {
+  cursor: pointer;
+}
+body:has(.faya:hover) #cursor-dot {
+  visibility: hidden;
+}
+.faya [hidden] {
+  display: none !important;
+}
+.faya :focus-visible {
+  outline: 3px solid var(--f-red);
+  outline-offset: 5px;
+  border-radius: 0;
+}
+.faya p {
+  font-size: 16px;
+  line-height: 1.6;
+}
+.faya figure {
+  margin: 0;
+}
+.faya img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.faya h1,
+.faya h2 {
+  font-family: var(--f-display);
+  font-weight: 900;
+  letter-spacing: -0.025em;
+  text-transform: uppercase;
+}
+.faya .faya-label {
+  font: bold 14px/1.5 var(--f-evidence);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.faya-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 48px;
+  padding: 12px 0;
+  border: 0;
+  border-bottom: 2px solid var(--f-red);
+  background: transparent;
+  font: 650 16px/1.4 var(--sans);
+  text-align: left;
+}
+.faya-action:hover {
+  color: var(--f-info);
+}
+.faya-back {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  font-size: 16px;
+  border-bottom: 1px solid currentColor;
+}
+.faya-page > .faya-back {
+  margin: 14px clamp(20px, 4vw, 64px);
+}
+
+/* The home feature cuts through the normal column, with a red edge and inset rule. */
+.faya-feature {
+  margin: 100px 0 -35px;
+  padding: 95px 0 100px;
+  clip-path: polygon(0 5%, 100% 0, 100% 95%, 0 100%);
+}
+.faya-feature::before,
+.faya-feature::after {
+  content: "";
+  position: absolute;
+  left: -1%;
+  width: 102%;
+  pointer-events: none;
+  transform: rotate(-2.3deg);
+  transform-origin: left;
+  z-index: 4;
+}
+.faya-feature::before {
+  top: 5%;
+  height: 6px;
+  background: var(--f-red);
+  box-shadow: 0 12px 0 -2px var(--f-edge);
+}
+.faya-feature::after {
+  bottom: 0;
+  height: 1px;
+  background: var(--f-edge);
+}
+.faya-feature-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 62fr) minmax(0, 38fr);
+  max-width: 1800px;
+  margin: auto;
+  align-items: center;
+}
+.faya-feature-copy {
+  padding: 26px clamp(24px, 4vw, 64px) 26px 30px;
+  position: relative;
+  z-index: 3;
+}
+.faya-feature-copy h2 {
+  font-size: clamp(56px, 7.7vw, 128px);
+  line-height: 0.91;
+  margin: 24px 0;
+}
+.faya-feature-copy h2 em {
+  color: var(--f-red);
+  font-style: normal;
+}
+.faya-feature-copy > p:not(.faya-label) {
+  max-width: 32ch;
+}
+.faya-feature-copy > .faya-action {
+  margin-top: 24px;
+}
+
+/* Without JS, each pair remains readable with its own caption. */
+.faya-scene {
+  position: relative;
+  min-width: 0;
+}
+.faya-art {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  position: relative;
+  touch-action: pan-y;
+  overflow: hidden;
+}
+.faya-art figure {
+  min-width: 0;
+  position: relative;
+}
+.faya-art figcaption {
+  padding: 16px;
+  font: bold 16px/1.4 var(--f-evidence);
+}
+.faya-focus-shade,
+.faya-hotspot,
+.faya-wedge-edge,
+.faya-evidence-tag,
+.faya-scene-controls {
+  display: none;
+}
+.faya-inset {
+  width: 28%;
+  margin: 20px 0 20px auto !important;
+  border-left: 5px solid var(--f-red);
+  clip-path: polygon(8% 0, 100% 0, 92% 100%, 0 100%);
+}
+.faya-macro {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  max-width: 37%;
+  border-top: 2px solid var(--f-paper);
+  border-left: 4px solid var(--f-red);
+}
+.faya-local {
+  background: var(--f-paper);
+  color: var(--f-ink);
+  padding: 8px 16px;
+}
+
+/* The base never moves. Only the evidence aperture tracks the pointer. */
+.faya-scene.js .faya-art {
+  display: block;
+  height: clamp(430px, 47vw, 720px);
+  --rx: 0.58;
+  --ry: 0.57;
+  --wedge: polygon(
+    calc(var(--rx) * 100% + (var(--ry) - 0.5) * 12% - 7%) 0,
+    calc(var(--rx) * 100% + (var(--ry) - 0.5) * 12% + 24%) 0,
+    calc(var(--rx) * 100% - (var(--ry) - 0.5) * 12% + 2%) 100%,
+    calc(var(--rx) * 100% - (var(--ry) - 0.5) * 12% - 29%) 100%
+  );
+}
+.faya-scene.js .faya-art > figure {
+  position: absolute;
+  inset: 0;
+}
+.faya-scene.js .faya-art > figure > img:not(.faya-macro) {
+  height: 100%;
+  object-fit: cover;
+  object-position: 46% center;
+}
+.faya-scene.js .faya-art figcaption {
+  display: none;
+}
+.faya-scene.js .faya-evidence {
+  clip-path: var(--wedge);
+  opacity: 0;
+  transition: opacity 220ms ease;
+  z-index: 2;
+}
+.faya-scene.js.is-open .faya-evidence {
+  opacity: 1;
+}
+.faya-scene.js .faya-focus-shade {
+  display: block;
+  position: absolute;
+  inset: 0;
+  background: rgba(9, 19, 29, 0.28);
+  opacity: 0;
+  transition: opacity 220ms;
+  z-index: 1;
+}
+.faya-scene.js.is-open .faya-focus-shade {
+  opacity: 1;
+}
+.faya-scene.js .faya-wedge-edge {
+  display: block;
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  opacity: 0;
+  pointer-events: none;
+  background: var(--f-paper);
+  clip-path: polygon(
+    calc(var(--rx) * 100% + (var(--ry) - 0.5) * 12% - 7%) 0,
+    calc(var(--rx) * 100% + (var(--ry) - 0.5) * 12% - 7% + 1px) 0,
+    calc(var(--rx) * 100% - (var(--ry) - 0.5) * 12% - 29% + 1px) 100%,
+    calc(var(--rx) * 100% - (var(--ry) - 0.5) * 12% - 29%) 100%
+  );
+}
+.faya-scene.js.is-open .faya-wedge-edge {
+  opacity: 1;
+}
+.faya-scene.js .faya-evidence::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--f-red);
+  clip-path: polygon(
+    calc(var(--rx) * 100% + (var(--ry) - 0.5) * 12% + 24% - 4px) 0,
+    calc(var(--rx) * 100% + (var(--ry) - 0.5) * 12% + 24%) 0,
+    calc(var(--rx) * 100% - (var(--ry) - 0.5) * 12% + 2%) 100%,
+    calc(var(--rx) * 100% - (var(--ry) - 0.5) * 12% + 2% - 4px) 100%
+  );
+}
+.faya-scene.js .faya-hotspot {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  left: var(--hot-x);
+  top: var(--hot-y);
+  transform: translate(-50%, -50%);
+  z-index: 5;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 2px solid var(--f-red);
+  border-radius: 50%;
+  background: var(--f-ink);
+  color: var(--f-paper);
+  font: 28px/1 var(--f-evidence);
+  box-shadow: 0 0 0 6px #09131d40;
+}
+.faya-scene.js .faya-hotspot[aria-pressed="true"] {
+  background: var(--f-red);
+  color: var(--f-ink);
+}
+.faya-scene.js .faya-evidence-tag {
+  display: block;
+  position: absolute;
+  left: 24px;
+  bottom: 24px;
+  z-index: 5;
+  padding: 12px 16px;
+  max-width: calc(100% - 48px);
+  border-left: 4px solid var(--f-red);
+  background: var(--f-ink);
+  color: var(--f-paper);
+  font: bold 16px/1.4 var(--f-evidence);
+  transform: translateY(calc((var(--ry) - 0.5) * 8px));
+}
+.faya-scene.js .faya-scene-controls {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 12px 24px;
+}
+.faya-interaction-hint {
+  font: bold 14px/1.5 var(--f-evidence);
+  color: var(--f-info);
+}
+.faya-scene.js .faya-inset {
+  position: absolute;
+  right: -4%;
+  bottom: 85px;
+  z-index: 4;
+  width: 30%;
+  margin: 0 !important;
+}
+.faya-scene[data-scene="cyberattack"].js .faya-inset {
+  opacity: 0;
+}
+.faya-scene[data-scene="cyberattack"].js.is-open .faya-inset {
+  opacity: 1;
+}
+.faya-scene.is-static .faya-evidence,
+.faya-scene.is-static .faya-focus-shade {
+  transition: none;
+}
+.faya-scene.is-static.is-open .faya-evidence {
+  clip-path: none;
+}
+.faya-scene.is-static .faya-wedge-edge,
+.faya-scene.is-static .faya-evidence::after {
+  display: none;
+}
+.faya-scene.is-static .faya-evidence-tag {
+  transform: none;
+}
+
+/* The opening poster: art to the left, typography in unbroken ink to the right. */
+.faya-opening {
+  position: relative;
+  padding-bottom: 24px;
+}
+.faya-poster-copy {
+  padding: 40px clamp(20px, 4vw, 64px);
+}
+.faya-poster-copy h1 {
+  font-size: clamp(90px, 13.5vw, 216px);
+  line-height: 0.82;
+  margin: 25px 0 30px;
+}
+.faya-word,
+.faya-breach-word {
+  display: block;
+}
+.faya-breach-word {
+  color: var(--f-red);
+}
+.faya-poster-copy > p:not(.faya-label) {
+  max-width: 29ch;
+  font-size: 18px;
+}
+.faya-poster-copy > .faya-action {
+  margin-top: 24px;
+}
+.faya-opening.js {
+  min-height: min(100svh, 920px);
+  display: grid;
+  grid-template-columns: minmax(0, 62fr) minmax(0, 38fr);
+  align-items: center;
+}
+.faya-opening.js .faya-chapters {
+  grid-column: 1;
+  grid-row: 1;
+  align-self: stretch;
+}
+.faya-opening.js .faya-chapter,
+.faya-opening.js .faya-scene {
+  height: 100%;
+}
+.faya-opening.js .faya-scene .faya-art {
+  height: 100%;
+  min-height: 640px;
+  clip-path: polygon(0 0, 100% 0, 90% 100%, 0 100%);
+}
+.faya-opening.js .faya-scene-controls {
+  position: absolute;
+  left: 0;
+  bottom: 80px;
+  z-index: 6;
+  background: var(--f-ink);
+  color: var(--f-paper);
+}
+.faya-opening.js .faya-evidence-tag {
+  bottom: 160px;
+}
+.faya-opening.js .faya-inset {
+  bottom: 240px;
+  right: 4%;
+  width: 25%;
+}
+.faya-opening.js .faya-poster-copy {
+  grid-column: 2;
+  grid-row: 1;
+  padding: 50px 24px 130px 0;
+  z-index: 7;
+}
+.faya-opening.js .faya-poster-copy h1 {
+  font-size: clamp(76px, 10.5vw, 170px);
+}
+.faya-slate {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0;
+  border-top: 6px solid var(--f-edge);
+  background: var(--f-surface);
+  margin: 20px;
+}
+.faya-opening.js .faya-slate {
+  position: absolute;
+  bottom: 0;
+  right: clamp(20px, 4vw, 64px);
+  z-index: 8;
+  margin: 0;
+}
+.faya-slate a {
+  min-height: 58px;
+  padding: 15px 20px;
+  font: bold 15px/1.5 var(--f-evidence);
+  text-transform: uppercase;
+  border: 1px solid var(--f-edge-40);
+}
+.faya-slate a span {
+  color: var(--f-red-text);
+  margin-right: 8px;
+}
+.faya-slate a[aria-current] {
+  background: var(--f-text);
+  color: var(--f-surface);
+}
+.faya-slate a[aria-current] span {
+  color: var(--f-red);
+}
+.faya-slate small {
+  display: block;
+  font-size: 13px;
+}
+body.motion .faya-opening.js .faya-word > span {
+  display: inline-block;
+  animation: faya-letter 700ms steps(1, end) both;
+  animation-delay: calc(var(--letter) * 70ms - 500ms);
+}
+body.motion .faya-opening.js .faya-breach-word {
+  animation: faya-cut 700ms steps(5, end) both;
+}
+@keyframes faya-letter {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes faya-cut {
+  from {
+    clip-path: polygon(0 0, 0 0, 0 100%, 0 100%);
+  }
+  to {
+    clip-path: polygon(0 0, 130% 0, 100% 100%, 0 100%);
+  }
+}
+
+.faya-content {
+  max-width: 1440px;
+  padding: 100px clamp(20px, 5vw, 80px);
+  margin: auto;
+}
+.faya-section-label {
+  color: var(--f-info);
+  margin-bottom: 40px;
+}
+.faya-film {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: clamp(24px, 5vw, 80px);
+  align-items: center;
+  margin-bottom: 90px;
+  scroll-margin-top: 24px;
+}
+.faya-film-cover {
+  border-bottom: 6px solid var(--f-red);
+}
+.faya-film-copy h2 {
+  font-size: clamp(36px, 4vw, 64px);
+  line-height: 1;
+  margin: 18px 0;
+}
+.faya-film-copy > p:not(.faya-label) {
+  max-width: 42ch;
+}
+.faya-release-slot {
+  margin-top: 24px;
+}
+.faya-release {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+.faya-status {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  border: 1px solid var(--f-edge-60);
+  padding: 8px 12px;
+  font: bold 14px/1.4 var(--f-evidence);
+  text-transform: uppercase;
+}
+.faya-release time {
+  font: 600 16px/1.5 var(--f-support);
+  color: var(--f-info);
+}
+.faya-filmstrip-section {
+  border-top: 1px solid var(--f-edge-40);
+  padding-top: 48px;
+}
+.faya-filmstrip-section h2,
+.faya-shorts-heading h2 {
+  font-size: clamp(36px, 5vw, 64px);
+  margin-bottom: 12px;
+}
+.faya-filmstrip {
+  list-style: none;
+  padding: 0;
+  margin: 35px 0 65px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 28px;
+}
+.faya-filmstrip li {
+  min-width: 0;
+}
+.faya-filmstrip a {
+  display: block;
+  height: 100%;
+  padding-bottom: 16px;
+  border-bottom: 3px solid transparent;
+}
+.faya-filmstrip a[aria-current] {
+  border-color: var(--f-red);
+}
+.faya-strip-frame {
+  position: relative;
+  padding: 15px 0;
+  margin-bottom: 20px;
+  background:
+    repeating-linear-gradient(90deg, var(--f-edge) 0 9px, transparent 9px 22px)
+      top left / 100% 7px repeat-x,
+    repeating-linear-gradient(90deg, var(--f-edge) 0 9px, transparent 9px 22px)
+      bottom left / 100% 7px repeat-x;
+}
+.faya-strip-frame img {
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+.faya-filmstrip .faya-label {
+  color: var(--f-info);
+}
+.faya-filmstrip p {
+  margin-top: 10px;
+  max-width: 46ch;
+}
+.faya-shorts-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+.faya-scroll-hint {
+  font: bold 14px/1.5 var(--f-evidence);
+  color: var(--f-info);
+  min-height: 44px;
+  padding: 8px 14px;
+  background: transparent;
+  border: 1px solid color-mix(in srgb, var(--f-info) 40%, transparent);
+  cursor: pointer;
+}
+.faya-scroll-hint[hidden] {
+  display: none;
+}
+.faya-scroll-hint:hover {
+  border-color: var(--f-info);
+}
+.faya-scroll-hint:focus-visible {
+  outline: 3px solid var(--f-red);
+  outline-offset: 3px;
+}
+.faya-short-group > .faya-label {
+  margin: 20px 0;
+}
+.faya-shorts {
+  display: flex;
+  gap: 24px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding: 8px 6px 28px;
+  margin: 0 -6px;
+  list-style: none;
+  scrollbar-color: var(--f-red) var(--f-surface);
+}
+.faya-shorts li {
+  flex: 0 0 180px;
+  scroll-snap-align: start;
+}
+.faya-shorts img {
+  aspect-ratio: 9 / 16;
+  object-fit: cover;
+}
+.faya-shorts h3 {
+  margin-top: 18px;
+  font: 650 16px/1.4 var(--sans);
+  letter-spacing: 0;
+}
+.faya-shorts .faya-release-slot {
+  margin-top: 14px;
+}
+.faya-shorts .faya-action {
+  font-size: 16px;
+}
+.faya-creator {
+  padding: 75px clamp(20px, 5vw, 80px);
+  background: var(--f-text);
+  color: var(--f-surface);
+}
+.faya-creator > div {
+  max-width: 850px;
+  margin: auto;
+}
+.faya-creator h2 {
+  font-size: clamp(48px, 6vw, 84px);
+  margin: 20px 0;
+}
+.faya-creator p:not(.faya-label) {
+  font-size: 18px;
+  max-width: 62ch;
+}
+.faya-signature {
+  margin: 30px 0;
+  font-weight: 700;
+}
+.faya-signature span {
+  font-weight: 400;
+}
+.faya-creator .faya-back {
+  display: table;
+  margin-top: 36px;
+}
+@media (max-width: 1000px) and (min-width: 701px) {
+  .faya-feature-copy {
+    padding-left: 20px;
+  }
+  .faya-feature-copy h2 {
+    font-size: 64px;
+  }
+  .faya-opening.js .faya-poster-copy h1 {
+    font-size: 9.8vw;
+  }
+  .faya-opening.js .faya-poster-copy > .faya-label {
+    font-size: 13px;
+  }
+  .faya-opening.js .faya-scene .faya-art {
+    min-height: 700px;
+  }
+  .faya-slate a {
+    padding-inline: 14px;
+  }
+}
+@media (max-width: 700px) {
+  .faya-feature {
+    margin-top: 60px;
+    padding: 60px 0 85px;
+    clip-path: polygon(0 2%, 100% 0, 100% 98%, 0 100%);
+  }
+  .faya-feature::before {
+    top: 2%;
+  }
+  .faya-feature-inner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .faya-feature-copy {
+    padding: 36px 24px 0;
+  }
+  .faya-feature-copy h2 {
+    font-size: clamp(64px, 16vw, 100px);
+  }
+  .faya-feature-copy h2 br {
+    display: none;
+  }
+  .faya-feature-copy h2 em::before {
+    content: " ";
+  }
+  .faya-scene.js .faya-art {
+    height: 440px;
+  }
+  .faya-scene.js .faya-art > figure > img:not(.faya-macro) {
+    object-position: 44% center;
+  }
+  .faya-scene.js .faya-inset {
+    right: 12px;
+    bottom: 110px;
+    width: 34%;
+  }
+  .faya-interaction-hint {
+    max-width: 13ch;
+  }
+  .faya-opening.js {
+    display: block;
+    min-height: 0;
+  }
+  .faya-opening.js .faya-scene .faya-art {
+    height: 440px;
+    min-height: 0;
+    clip-path: polygon(0 0, 100% 0, 100% 94%, 0 100%);
+  }
+  .faya-opening.js .faya-scene-controls {
+    position: relative;
+    bottom: auto;
+  }
+  .faya-opening.js .faya-evidence-tag {
+    bottom: 45px;
+  }
+  .faya-opening.js .faya-inset {
+    right: 12px;
+    bottom: 130px;
+    width: 34%;
+  }
+  .faya-opening.js .faya-poster-copy {
+    padding: 40px 24px;
+  }
+  .faya-opening.js .faya-poster-copy h1 {
+    font-size: clamp(80px, 23vw, 145px);
+  }
+  .faya-opening.js .faya-slate {
+    position: relative;
+    right: auto;
+    margin: 0 24px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .faya-slate a {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    padding: 12px 8px;
+    font-size: 12px;
+  }
+  .faya-slate a span {
+    display: block;
+    font-size: 18px;
+  }
+  .faya-film {
+    grid-template-columns: minmax(0, 1fr);
+    margin-bottom: 60px;
+  }
+  .faya-content {
+    padding-top: 60px;
+    padding-bottom: 60px;
+  }
+  .faya-filmstrip {
+    gap: 16px;
+  }
+  .faya-filmstrip .faya-label {
+    font-size: 13px;
+    letter-spacing: 0.03em;
+  }
+  .faya-filmstrip p {
+    font-size: 16px;
+  }
+  .faya-shorts-heading {
+    align-items: flex-end;
+  }
+  .faya-scroll-hint {
+    max-width: 12ch;
+    text-align: left;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .faya *,
+  .faya *::before,
+  .faya *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+@media (max-width: 700px) {
+  .faya-scene[data-scene="cyberattack"].js .faya-base > img {
+    object-position: 74% center;
+  }
+}
+@media (pointer: coarse) {
+  .faya-scene.js.is-open .faya-evidence {
+    clip-path: none;
+  }
+  .faya-scene.js .faya-wedge-edge,
+  .faya-scene.js .faya-evidence::after {
+    display: none;
+  }
+}
+
+/* The opening's controls sit on a fixed ink strip, so their hint keeps the light blue. */
+.faya-opening.js .faya-scene-controls .faya-interaction-hint {
+  color: var(--f-blue);
+}
+
+/* Keep the home inset inside the art so it never touches the copy column. */
+.faya-feature .faya-scene.js .faya-inset {
+  right: 1%;
+}
+
+.faya-feature .faya-feature-copy,
+.faya-feature .faya-scene-controls {
+  background: var(--f-surface);
+}
+
+/* One inert spread; only the scissor aperture moves, never the artwork. */
+[data-comic-spread] {
+  overflow: hidden;
+}
+.faya-comic {
+  display: none;
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+  --mx: 50%;
+  --my: 50%;
+  --window: clamp(340px, 32vw, 420px);
+  --snip: 0.6;
+  --growth: 1;
+  --radius: calc(var(--window) / 2 * var(--snip) * var(--growth));
+  opacity: 0;
+  transition:
+    opacity 100ms ease-out,
+    --snip 120ms ease-out,
+    --growth 300ms ease-out;
+}
+@property --snip {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0.6;
+}
+@property --growth {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 1;
+}
+.comic-ready > .faya-comic {
+  display: block;
+}
+.comic-open > .faya-comic {
+  opacity: 1;
+  --snip: 1;
+}
+.comic-dwell > .faya-comic {
+  --growth: 1.4;
+}
+.faya-comic::before,
+.faya-comic::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  clip-path: var(--cut);
+  transform-origin: var(--mx) var(--my);
+}
+.faya-comic::before {
+  background: var(--f-edge);
+  transform: translate(2px, 3px) scale(1.045);
+}
+.faya-comic::after {
+  background: var(--f-surface);
+  transform: scale(1.03);
+}
+.faya-comic-ink {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  clip-path: var(--cut);
+  display: grid;
+  grid-template-rows: repeat(var(--comic-pages), minmax(0, 1fr));
+  background: var(--f-surface);
+}
+.faya-comic-page {
+  position: relative;
+  min-height: 0;
+  min-width: 0;
+}
+.faya-comic-panels {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: 1.35fr 0.65fr 1fr;
+  grid-template-rows: 1fr 1.15fr;
+  gap: 12px;
+  padding: 12px;
+}
+.faya-comic-page:nth-child(even) .faya-comic-panels {
+  grid-template-columns: 1fr 0.65fr 1.35fr;
+}
+.faya-comic-panel {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  border: 4px solid var(--f-edge);
+  box-shadow: 4px 4px 0 var(--f-text);
+}
+.faya-comic-panel:first-child {
+  grid-column: span 2;
+}
+.faya-comic-panel:nth-child(3) {
+  transform: rotate(-2deg);
+}
+.faya-comic-panel:last-child {
+  transform: rotate(1deg);
+}
+.faya-comic-panel:last-child::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 64px;
+  height: 48px;
+  background: radial-gradient(var(--f-text) 1px, transparent 1.5px) 0 0 / 5px
+    5px;
+}
+.faya .faya-comic-panel img {
+  height: 100%;
+  object-fit: cover;
+}
+.faya-comic-panel figcaption {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  max-width: calc(100% - 16px);
+  padding: 5px 8px;
+  border: 2px solid var(--f-edge);
+  background: var(--f-surface);
+  color: var(--f-text);
+  font: bold 13px/1.3 var(--f-evidence);
+}
+/* Keep full-page clipping through fade-out; switching modes never shrinks it. */
+.comic-unmasked > .faya-comic,
+.comic-full > .faya-comic,
+.comic-calm > .faya-comic {
+  transition: opacity 150ms ease-out;
+}
+.comic-full > .faya-comic {
+  opacity: 1;
+}
+.comic-unmasked > .faya-comic .faya-comic-ink {
+  clip-path: none;
+}
+.comic-unmasked > .faya-comic::before,
+.comic-unmasked > .faya-comic::after {
+  display: none;
+}
+/* Positioned surfaces escape the unpositioned content containers and sit above art.
+   Do not change the opening stage's internal wedge/control stacking. */
+[data-comic-spread] .faya-opening,
+[data-comic-spread] .faya-film-cover,
+[data-comic-spread] .faya-film-copy,
+[data-comic-spread] .faya-shorts-heading,
+[data-comic-spread] .faya-shorts li,
+[data-comic-spread] .faya-filmstrip li,
+[data-comic-spread] .faya-content :is(h2, p),
+[data-comic-spread] > .faya-back,
+[data-comic-spread] .faya-creator-copy {
+  position: relative;
+  z-index: 2;
+  background-color: var(--f-surface);
+}
+[data-comic-spread]
+  .faya-content
+  :is(a, button, [role="button"], summary, input, select, textarea, label) {
+  position: relative;
+  z-index: 3;
+  background-color: var(--f-surface);
+}
+[data-comic-spread] .faya-filmstrip .faya-label {
+  display: inline-block;
+  background: var(--f-surface);
+}
+.faya-creator .faya-creator-copy {
+  background: var(--f-text);
+  width: fit-content;
+  max-width: 100%;
+  margin-left: max(0px, calc((100% - 850px) / 2));
+  padding: 8px 16px 8px 0;
+}
+@media (max-width: 700px) {
+  .faya-comic-panels,
+  .faya-comic-page:nth-child(even) .faya-comic-panels {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: repeat(5, minmax(0, 1fr));
+  }
+  .faya-comic-panel:first-child {
+    grid-column: auto;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .faya .faya-comic {
+    transition: opacity 150ms ease-out !important;
+  }
+}

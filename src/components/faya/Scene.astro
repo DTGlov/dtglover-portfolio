@@ -1,0 +1,87 @@
+---
+import { Image } from "astro:assets";
+import type { Scene } from "../../data/faya-art";
+interface Props {
+  scene: Scene;
+  priority?: boolean;
+}
+const { scene, priority = false } = Astro.props;
+---
+
+<div
+  class="faya-scene"
+  data-scene={scene.key}
+  data-hot-x={scene.hotspot[0]}
+  data-hot-y={scene.hotspot[1]}
+  data-before={scene.before}
+  data-after={scene.after}
+  style={`--hot-x:${scene.hotspot[0] * 100}%;--hot-y:${scene.hotspot[1] * 100}%;`}
+>
+  <div class="faya-art" data-art>
+    <figure class="faya-base">
+      <Image
+        src={scene.base}
+        alt={scene.baseAlt}
+        widths={[480, 800, 1200, 1672]}
+        sizes="(max-width: 700px) 100vw, 65vw"
+        loading={priority ? "eager" : "lazy"}
+        fetchpriority={priority ? "high" : "auto"}
+      />
+      <figcaption>{scene.before}</figcaption>
+    </figure>
+    <div class="faya-focus-shade" aria-hidden="true"></div>
+    <figure class="faya-evidence">
+      <Image
+        src={scene.clue}
+        alt={scene.clueAlt}
+        widths={[480, 800, 1200, 1672]}
+        sizes="(max-width: 700px) 100vw, 65vw"
+        loading="lazy"
+      />
+      {scene.macro && (
+        <Image
+          class="faya-macro"
+          src={scene.macro}
+          alt={scene.macroAlt ?? ""}
+          widths={[320, 640]}
+          sizes="30vw"
+          loading="lazy"
+        />
+      )}
+      <figcaption>{scene.after}</figcaption>
+    </figure>
+    <div class="faya-wedge-edge" aria-hidden="true"></div>
+    <button
+      class="faya-hotspot"
+      type="button"
+      aria-label={`Reveal clue: ${scene.label}`}
+      aria-pressed="false"
+      data-pin
+    >
+      +
+    </button>
+    <div class="faya-evidence-tag" aria-live="polite" aria-atomic="true">
+      {scene.before}
+    </div>
+  </div>
+  <figure class="faya-inset">
+    <Image
+      src={scene.inset}
+      alt={scene.insetAlt}
+      widths={[320, 640]}
+      sizes="(max-width: 700px) 36vw, 20vw"
+      loading="lazy"
+    />
+  </figure>
+  <div class="faya-scene-controls">
+    <button
+      class="faya-action faya-reveal-button"
+      type="button"
+      aria-pressed="false"
+      data-pin
+    >
+      Reveal clue <span aria-hidden="true">＋</span>
+    </button>
+    <span class="faya-interaction-hint">Look closer. Tap to hold.</span>
+  </div>
+</div>

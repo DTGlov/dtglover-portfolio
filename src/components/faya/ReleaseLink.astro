@@ -1,0 +1,36 @@
+---
+import type { ReleaseState } from "../../data/faya-breach";
+interface Props {
+  release: ReleaseState;
+}
+const { release } = Astro.props;
+const timed = release.kind === "scheduled" && release.timedUrl;
+---
+
+<div
+  class="faya-release-slot"
+  data-release-at={
+    timed && release.kind === "scheduled" ? release.datetime : undefined
+  }
+  data-watch-url={timed || undefined}
+  aria-live="polite"
+  aria-atomic="true"
+>
+  {release.kind === "watch" ? (
+    <a
+      class="faya-action"
+      href={release.url}
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      Watch on YouTube ↗
+    </a>
+  ) : (
+    <div class="faya-release">
+      <span class="faya-status">Coming soon</span>
+      {release.kind === "scheduled" && (
+        <time datetime={release.datetime}>{release.label}</time>
+      )}
+    </div>
+  )}
+</div>
