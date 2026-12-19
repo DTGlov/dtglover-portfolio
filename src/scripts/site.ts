@@ -78,6 +78,7 @@ window.addEventListener("pointermove", (event) => {
   root.style.setProperty("--mouse-x", `${event.clientX}px`);
   root.style.setProperty("--mouse-y", `${event.clientY}px`);
   if (!cursorDot || !customCursor || calm || !finePointer.matches) return;
+  cursorDot.style.visibility = event.target instanceof Element && event.target.closest(".faya") ? "hidden" : "";
   cursorDot.style.transform = `translate(${event.clientX}px,${event.clientY}px)`;
   const target = event.target instanceof Element ? event.target.closest<HTMLElement>("[data-project-card]") : null;
   cursorDot.classList.toggle("big", Boolean(target));

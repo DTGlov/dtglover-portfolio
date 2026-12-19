@@ -1,0 +1,184 @@
+// Server/build data only. Client code must never import this catalogue.
+export interface ReleaseItem {
+  id: string;
+  title: string;
+  status: "scheduled" | "public" | "in-production";
+  youtubeUrl: string | null;
+  publishAt: string | null;
+  verifiedPublic: boolean;
+  autoRelease: boolean;
+}
+export interface Episode extends ReleaseItem {
+  number: string;
+  hook: string;
+  shorts: ReleaseItem[];
+}
+export type ReleaseState =
+  | { kind: "coming-soon" }
+  | { kind: "scheduled"; datetime: string; label: string; timedUrl?: string }
+  | { kind: "watch"; url: string };
+
+export function directYoutubeUrl(value: string | null): string | null {
+  if (!value) return null;
+  try {
+    const url = new URL(value);
+    if (url.protocol !== "https:" || url.username || url.password || url.port)
+      return null;
+    const id =
+      url.hostname === "youtu.be"
+        ? url.pathname.slice(1)
+        : ["youtube.com", "www.youtube.com"].includes(url.hostname)
+          ? url.pathname === "/watch"
+            ? url.searchParams.get("v")
+            : /^\/shorts\/[^/]+$/.test(url.pathname)
+              ? url.pathname.split("/")[2]
+              : null
+          : null;
+    return id && /^[\w-]{11}$/.test(id) ? url.href : null;
+  } catch {
+    return null;
+  }
+}
+export function validPublishAt(value: string | null): value is string {
+  if (
+    !value ||
+    !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/.test(
+      value,
+    )
+  )
+    return false;
+  return Number.isFinite(Date.parse(value));
+}
+// Only explicit autoRelease items may use the clock. No network or browser state.
+export function getReleaseState(item: ReleaseItem, now: Date): ReleaseState {
+  const url = directYoutubeUrl(item.youtubeUrl);
+  if (item.youtubeUrl && !url) return { kind: "coming-soon" };
+  if (
+    url &&
+    (item.verifiedPublic ||
+      (item.autoRelease &&
+        validPublishAt(item.publishAt) &&
+        now.getTime() >= Date.parse(item.publishAt)))
+  )
+    return { kind: "watch", url };
+  if (validPublishAt(item.publishAt))
+    return {
+      kind: "scheduled",
+      datetime: item.publishAt,
+      label:
+        new Intl.DateTimeFormat("en-GB", {
+          timeZone: "Africa/Accra",
+          weekday: "short",
+          day: "numeric",
+          month: "short",
+          hour: "2-digit",
+          minute: "2-digit",
+          hour12: false,
+        })
+          .format(new Date(item.publishAt))
+          .replace(/^(\w+), /, "$1 ") + " GMT",
+      ...(item.autoRelease && url ? { timedUrl: url } : {}),
+    };
+  return { kind: "coming-soon" };
+}
+export function releaseView(item: ReleaseItem, now: Date) {
+  return {
+    id: item.id,
+    title: item.title,
+    release: getReleaseState(item, now),
+  };
+}
+const shorts = (
+  prefix: string,
+  items: [title: string, releaseDate: string][],
+): ReleaseItem[] =>
+  items.map(([title, releaseDate], index) => ({
+    id: `${prefix}-S${index + 1}`,
+    title,
+    status: "scheduled",
+    youtubeUrl: null,
+    publishAt: `${releaseDate}T16:00:00+00:00`,
+    verifiedPublic: false,
+    autoRelease: false,
+  }));
+export const channelUrl: string | null = null;
+export const episodes: Episode[] = [
+  {
+    id: "FBR-001",
+    number: "01",
+    title: "How Hackers Stole $81 Million from Bangladesh Bank",
+    hook: "A bank official went to collect the overnight payment records. The printer tray was empty.",
+    status: "scheduled",
+    youtubeUrl: "https://youtu.be/9QhW_kqJn1k",
+    publishAt: "2026-12-19T16:00:00+00:00",
+    verifiedPublic: false,
+    autoRelease: true,
+    shorts: shorts("FBR-001", [
+      ["$81 Million Moved. Why Was the Printer Silent?", "2026-12-19"],
+      [
+        "Five Payments Went Through. Why Did $20 Million Come Back?",
+        "2026-12-22",
+      ],
+      ["The Bank Called New York. Why Didn’t Anyone Answer?", "2026-12-25"],
+      ["The Evidence Was Supposed to Disappear at 6 AM", "2026-12-29"],
+    ]),
+  },
+  {
+    id: "FBR-002",
+    number: "02",
+    title: "The Cyberattack That Cost Maersk Up to $300 Million",
+    hook: "The containers were right in front of them. The system that said where to send them was gone.",
+    status: "scheduled",
+    youtubeUrl: "https://youtu.be/K3QxGHDY4yc",
+    publishAt: "2026-12-20T16:00:00+00:00",
+    verifiedPublic: false,
+    autoRelease: true,
+    shorts: shorts("FBR-002", [
+      ["How Do You Lose 7,500 Containers in Plain Sight?", "2026-12-22"],
+      ["How a Power Cut Saved a Copy of Maersk’s Directory", "2026-12-25"],
+      ["Why Maersk Shipped Windows by Courier", "2026-12-28"],
+      ["A $300 Demand. A $250–300 Million Hit.", "2026-12-30"],
+    ]),
+  },
+  {
+    id: "FBR-003",
+    number: "03",
+    title: "How Police Secretly Took Over the Dark Web",
+    hook: "When AlphaBay disappeared, customers moved to Hansa. Customer support answered. Who was on the other side of the screen?",
+    status: "scheduled",
+    youtubeUrl: "https://youtu.be/_PLEcPhpsLk",
+    publishAt: "2026-12-25T16:00:00+00:00",
+    verifiedPublic: false,
+    autoRelease: true,
+    shorts: shorts("FBR-003", [
+      ["Your Drugs Never Arrived. Who Do You Complain To?", "2026-12-26"],
+      ["He Got a Promotion. One Question Made Him Quit.", "2026-12-29"],
+      ["Why Did Police Keep a Dark Web Market Open?", "2027-01-02"],
+      ["“Please Don’t Send the Cops.” He Was Talking to Them.", "2027-01-06"],
+    ]),
+  },
+];
+export function releaseWarnings(items: ReleaseItem[]): string[] {
+  return items.flatMap((item) => [
+    ...(item.youtubeUrl && !directYoutubeUrl(item.youtubeUrl)
+      ? [`${item.id}: invalid YouTube URL; showing Coming soon.`]
+      : []),
+    ...(item.publishAt && !validPublishAt(item.publishAt)
+      ? [`${item.id}: publishAt must be an offset-aware ISO timestamp.`]
+      : []),
+  ]);
+}
+export function publicEpisodes(now: Date = new Date()) {
+  const included = episodes.filter((item) => item.status !== "in-production");
+  releaseWarnings(included.flatMap((item) => [item, ...item.shorts])).forEach(
+    (warning) => console.warn(`[Faya Breach] ${warning}`),
+  );
+  return included.map((item) => ({
+    ...releaseView(item, now),
+    number: item.number,
+    hook: item.hook,
+    shorts: item.shorts
+      .filter((short) => short.status !== "in-production")
+      .map((short) => releaseView(short, now)),
+  }));
+}

@@ -1,0 +1,80 @@
+---
+import { Image } from "astro:assets";
+import { scenes } from "../../data/faya-art";
+import { cutoutPolygon } from "../../scripts/faya-cutout-math";
+import key from "../../assets/faya-breach/ep01/key.webp";
+import phone from "../../assets/faya-breach/ep01/phone.webp";
+import reading from "../../assets/faya-breach/ep01/reading.webp";
+import server from "../../assets/faya-breach/ep01/server.webp";
+import shock from "../../assets/faya-breach/ep01/shock.webp";
+import hand from "../../assets/faya-breach/ep02/hand.webp";
+import pass from "../../assets/faya-breach/ep02/pass.webp";
+import ship from "../../assets/faya-breach/ep02/ship.webp";
+import yard from "../../assets/faya-breach/ep02/yard.webp";
+import desk from "../../assets/faya-breach/ep03/desk.webp";
+import securityKey from "../../assets/faya-breach/ep03/key.webp";
+import night from "../../assets/faya-breach/ep03/night.webp";
+// All 22 public plates, interleaved so neighbouring panels tell different stories.
+const plates = [
+  scenes[0].base,
+  scenes[1].base,
+  scenes[2].base,
+  scenes[0].clue,
+  scenes[1].clue,
+  scenes[2].clue,
+  scenes[0].inset,
+  scenes[1].inset,
+  scenes[2].inset,
+  key,
+  scenes[1].macro!,
+  desk,
+  phone,
+  hand,
+  securityKey,
+  reading,
+  pass,
+  night,
+  server,
+  ship,
+  shock,
+  yard,
+];
+const captions = [
+  "FRIDAY. NOTHING.",
+  "A CONTAINER MOVES.",
+  "WHO IS ANSWERING?",
+  "35 INSTRUCTIONS.",
+  "FOLLOW THE EVIDENCE.",
+  "LOOK CLOSER.",
+];
+---
+
+<div
+  class="faya-comic"
+  aria-hidden="true"
+  style={`--cut:${cutoutPolygon(0)};--comic-pages:${captions.length}`}
+>
+  <div class="faya-comic-ink">
+    {captions.map((caption, page) => (
+      <div class="faya-comic-page" data-comic-page>
+        <!-- Templates prevent even native lazy-loading's distant prefetch. -->
+        <template>
+          <div class="faya-comic-panels">
+            {Array.from({ length: 5 }, (_, panel) => (
+              <figure class="faya-comic-panel">
+                <Image
+                  src={plates[(page * 5 + panel) % plates.length]}
+                  alt=""
+                  width={800}
+                  loading="lazy"
+                  decoding="async"
+                />
+                {panel === 0 && <figcaption>{caption}</figcaption>}
+              </figure>
+            ))}
+          </div>
+        </template>
+      </div>
+    ))}
+  </div>
+</div>

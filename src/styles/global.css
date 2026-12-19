@@ -1927,3 +1927,8 @@ body.calm .message {
     padding-bottom: 50px;
   }
 }
+
+@media (max-width: 520px) {
+  .nav { gap: 14px; }
+  .nav .nav-key { min-height: 44px; display: inline-flex; align-items: center; font-size: 14px; }
+}

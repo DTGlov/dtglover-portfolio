@@ -1,0 +1,51 @@
+# Faya Breach asset map
+
+Copied from David's SSD on 2026-12-19 with his permission. Originals are untouched on the SSD. Nothing here is a file URL, production record, audio or episode master.
+
+Episode 3 art is approved by David for the public portfolio. Earlier clearance notes for Episodes 1–2 remain YouTube-specific. No assets are local-preview-only anymore.
+
+## Public candidates (`src/assets/faya-breach/`)
+
+| Source | Copy | Size | Crop / conversion | Use | SHA-256 of source (first 12) |
+|---|---|---|---|---|---|
+| …/07_EPISODES/FBR-001_BANGLADESH_BANK/Cinematic_v03/Art/shock.png | faya-breach/ep01/shock.webp | 1672x941 | full frame, no crop; PNG→WebP q94 | comic page backdrop (Faya Breach page cutout reveal) | 940cc42786de |
+| …/07_EPISODES/FBR-001_BANGLADESH_BANK/Cinematic_v03/Art/eyes.png | faya-breach/ep01/eyes.webp | 1672x941 | full frame, no crop; PNG→WebP q94 | hero/chapter 01 resting plate: eyes behind glasses | ac44902983a2 |
+| …/07_EPISODES/FBR-001_BANGLADESH_BANK/Cinematic_v03/Art/tray.png | faya-breach/ep01/tray.webp | 1672x941 | full frame, no crop; PNG→WebP q94 | chapter 01: empty tray (inset) | d5b08ba45634 |
+| …/07_EPISODES/FBR-001_BANGLADESH_BANK/Cinematic_v03/Art/paper.png | faya-breach/ep01/paper.webp | 1672x941 | full frame, no crop; PNG→WebP q94 | chapter 01 reveal: full printout | df91ab51ceb1 |
+| …/07_EPISODES/FBR-002_MAERSK/Independent_Art_v04/Art/lift.png | faya-breach/ep02/lift.webp | 1672x941 | full frame, no crop; PNG→WebP q94 | chapter 02 resting plate: container above lorry | 49da95749ab4 |
+| …/07_EPISODES/FBR-002_MAERSK/Independent_Art_v04/Art/latch.png | faya-breach/ep02/latch.webp | 1672x941 | full frame, no crop; PNG→WebP q94 | chapter 02: container latch hotspot | bac30c1d80da |
+| …/07_EPISODES/FBR-002_MAERSK/Independent_Art_v04/Art/worker.png | faya-breach/ep02/worker.webp | 1672x941 | full frame, no crop; PNG→WebP q94 | chapter 02 reveal: worker close-up | 473cab2db9b5 |
+| …/07_EPISODES/FBR-002_MAERSK/Independent_Art_v04/Art/dark.png | faya-breach/ep02/dark.webp | 1672x941 | full frame, no crop; PNG→WebP q94 | chapter 02 reveal: dark server room | 49189b4d4395 |
+| …/07_EPISODES/FBR-001_BANGLADESH_BANK/Publishing/YouTube_Release_v02/01_Episode/81M_GONE.jpg | faya-breach/ep01/thumbnail.jpg | 1280x720 | none, JPEG copied unchanged | Episode 1 Watch thumbnail (lettered; no text over it) | 8620cb04e922 |
+| …/07_EPISODES/FBR-001_BANGLADESH_BANK/Publishing/YouTube_Release_v02/02_Short_1/01_The_Silent_Printer_v02_Cover.jpg | faya-breach/ep01/shorts/short-1.jpg | 1080x1920 | none, JPEG copied unchanged | Episode 1 Short 1 cover | 4ec664a2478e |
+| …/07_EPISODES/FBR-001_BANGLADESH_BANK/Publishing/YouTube_Release_v02/03_Short_2/02_One_Payment_Came_Back_v02_Cover.jpg | faya-breach/ep01/shorts/short-2.jpg | 1080x1920 | none, JPEG copied unchanged | Episode 1 Short 2 cover | eaa2b73c5916 |
+| …/07_EPISODES/FBR-001_BANGLADESH_BANK/Publishing/YouTube_Release_v02/04_Short_3/03_No_Answer_v02_Cover.jpg | faya-breach/ep01/shorts/short-3.jpg | 1080x1920 | none, JPEG copied unchanged | Episode 1 Short 3 cover | 3311caa5c76d |
+| …/07_EPISODES/FBR-001_BANGLADESH_BANK/Publishing/YouTube_Release_v02/05_Short_4/04_The_6_AM_Clue_v02_Cover.jpg | faya-breach/ep01/shorts/short-4.jpg | 1080x1920 | none, JPEG copied unchanged | Episode 1 Short 4 cover | 587a68f47854 |
+| …/07_EPISODES/FBR-002_MAERSK/Publishing/YouTube_Release_v01/01_Episode/300_DEMAND_300M_HIT.jpg | faya-breach/ep02/thumbnail.jpg | 1280x720 | none, JPEG copied unchanged | Episode 2 Watch thumbnail (lettered; no text over it) | 096971579f51 |
+| …/07_EPISODES/FBR-002_MAERSK/Publishing/YouTube_Release_v01/02_Short_1/Cover.jpg | faya-breach/ep02/shorts/short-1.jpg | 1080x1920 | none, JPEG copied unchanged | Episode 2 Short 1 cover | db9faf2a4757 |
+| …/07_EPISODES/FBR-002_MAERSK/Publishing/YouTube_Release_v01/03_Short_2/Cover.jpg | faya-breach/ep02/shorts/short-2.jpg | 1080x1920 | none, JPEG copied unchanged | Episode 2 Short 2 cover | 1796b277d308 |
+| …/07_EPISODES/FBR-002_MAERSK/Publishing/YouTube_Release_v01/04_Short_3/Cover.jpg | faya-breach/ep02/shorts/short-3.jpg | 1080x1920 | none, JPEG copied unchanged | Episode 2 Short 3 cover | addf323bff8d |
+| …/07_EPISODES/FBR-002_MAERSK/Publishing/YouTube_Release_v01/05_Short_4/Cover.jpg | faya-breach/ep02/shorts/short-4.jpg | 1080x1920 | none, JPEG copied unchanged | Episode 2 Short 4 cover | 8c14a34da7c2 |
+| …/07_EPISODES/FBR-001_BANGLADESH_BANK/Cinematic_v03/Art/phone.png | faya-breach/ep01/phone.webp | 1672x941 | full frame, no crop; PNG→WebP q94 | comic page backdrop (Faya Breach page cutout reveal) | c7175f6c100a |
+| …/07_EPISODES/FBR-001_BANGLADESH_BANK/Cinematic_v03/Art/server.png | faya-breach/ep01/server.webp | 1672x941 | full frame, no crop; PNG→WebP q94 | comic page backdrop (Faya Breach page cutout reveal) | 8d6241113009 |
+| …/07_EPISODES/FBR-001_BANGLADESH_BANK/Cinematic_v03/Art/key.png | faya-breach/ep01/key.webp | 1672x941 | full frame, no crop; PNG→WebP q94 | comic page backdrop (Faya Breach page cutout reveal) | 638948557a3e |
+| …/07_EPISODES/FBR-001_BANGLADESH_BANK/Cinematic_v03/Art/reading.png | faya-breach/ep01/reading.webp | 1672x941 | full frame, no crop; PNG→WebP q94 | comic page backdrop (Faya Breach page cutout reveal) | 26d0adfc29e6 |
+| …/07_EPISODES/FBR-002_MAERSK/Independent_Art_v04/Art/ship.png | faya-breach/ep02/ship.webp | 1672x941 | full frame, no crop; PNG→WebP q94 | comic page backdrop (Faya Breach page cutout reveal) | 7a24d636d7c9 |
+| …/07_EPISODES/FBR-002_MAERSK/Independent_Art_v04/Art/pass.png | faya-breach/ep02/pass.webp | 1672x941 | full frame, no crop; PNG→WebP q94 | comic page backdrop (Faya Breach page cutout reveal) | 68de0cbe570a |
+| …/07_EPISODES/FBR-002_MAERSK/Independent_Art_v04/Art/hand.png | faya-breach/ep02/hand.webp | 1672x941 | full frame, no crop; PNG→WebP q94 | comic page backdrop (Faya Breach page cutout reveal) | d7fd63f2328e |
+| …/07_EPISODES/FBR-002_MAERSK/Independent_Art_v04/Art/yard.png | faya-breach/ep02/yard.webp | 1672x941 | full frame, no crop; PNG→WebP q94 | comic page backdrop (Faya Breach page cutout reveal) | 4c68900c24de |
+| …/FBR-003_OPERATION_BAYONET/Opening_v01/Art/desk.png | faya-breach/ep03/desk.webp | 1672x941 | full frame; PNG→WebP q94 | Episode 3 scene art, approved for public portfolio by David (25 Dec 2026 release) | 2d5270953950 |
+| …/FBR-003_OPERATION_BAYONET/Opening_v01/Art/glass.png | faya-breach/ep03/glass.webp | 1672x941 | full frame; PNG→WebP q94 | Episode 3 scene art, approved for public portfolio by David (25 Dec 2026 release) | 30d3cf96476b |
+| …/FBR-003_OPERATION_BAYONET/Opening_v01/Art/key.png | faya-breach/ep03/key.webp | 1672x941 | full frame; PNG→WebP q94 | Episode 3 scene art, approved for public portfolio by David (25 Dec 2026 release) | 7d69a803b3f6 |
+| …/FBR-003_OPERATION_BAYONET/Opening_v01/Art/night.png | faya-breach/ep03/night.webp | 1672x941 | full frame; PNG→WebP q94 | Episode 3 scene art, approved for public portfolio by David (25 Dec 2026 release) | 511ad53bc73f |
+| …/FBR-003_OPERATION_BAYONET/Opening_v01/Art/officer.png | faya-breach/ep03/officer.webp | 1672x941 | full frame; PNG→WebP q94 | Episode 3 scene art, approved for public portfolio by David (25 Dec 2026 release) | 66c65f042cd6 |
+| …/FBR-003_OPERATION_BAYONET/Opening_v01/Art/room.png | faya-breach/ep03/room.webp | 1672x941 | full frame; PNG→WebP q94 | Episode 3 scene art, approved for public portfolio by David (25 Dec 2026 release) | dc6a1c58827d |
+| …/Publishing/YouTube_Release_v01/01_Episode/FBR-003_Customer_Support_Final.jpg | faya-breach/ep03/thumbnail.jpg | 1672x941 | unchanged | Episode 3 cover | 9df16657404b |
+| …/YouTube_Release_v01/02_Short_1/01_Missing_Parcel_Cover.png | faya-breach/ep03/shorts/short-1.jpg | 1080x1920 | PNG→JPEG q92 | Episode 3 Short 1 cover | 373f27e26b5a |
+| …/YouTube_Release_v01/03_Short_2/02_The_Promotion_Cover.png | faya-breach/ep03/shorts/short-2.jpg | 1080x1920 | PNG→JPEG q92 | Episode 3 Short 2 cover | 7e81ec927f03 |
+| …/YouTube_Release_v01/04_Short_3/03_The_Eightfold_Surge_Cover.png | faya-breach/ep03/shorts/short-3.jpg | 1080x1920 | PNG→JPEG q92 | Episode 3 Short 3 cover | 6c893ed487cf |
+| …/YouTube_Release_v01/05_Short_4/04_The_Applicant_Cover.png | faya-breach/ep03/shorts/short-4.jpg | 1080x1920 | PNG→JPEG q92 | Episode 3 Short 4 cover | 78db9047fc01 |
+
+## Website framing
+
+No additional image files or destructive crops were created during implementation. The eyes and paper plates use CSS `object-fit: cover` (44% horizontal focus on phones, 46% on desktop); the port uses fixed framing without transforms and a 74% horizontal phone crop to keep the container latch in view. Hotspots are projected from source coordinates into the responsive crops. Tray and worker are slanted insets; latch is a macro inside the reveal. Thumbnails and Shorts preserve their original aspect ratios. The supplied `public/og/faya-breach.jpg` is the 1200×630 public-art share image; it is used only on the series page.
