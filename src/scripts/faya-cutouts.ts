@@ -9,7 +9,7 @@ if (page) {
   const calm = () =>
     reduced.matches || document.body.classList.contains("calm");
   const excluded =
-    "a, button, [role=button], summary, input, select, textarea, label, .faya-film-cover, .faya-shorts li, .faya-filmstrip li, .faya-opening, .faya-scene";
+    "a, button, [role=button], summary, input, select, textarea, label, .faya-film-cover, .faya-shorts li, .faya-board, .faya-opening, .faya-scene";
   const blocked = (target: Element | null) => !!target?.closest(excluded);
   let pointerKnown = false;
   let hover = false,
@@ -114,6 +114,30 @@ if (page) {
   page
     .querySelectorAll("[data-comic-page]")
     .forEach((slot) => nearby.observe(slot));
+  // Match the spread to the live page height, including the expanded archive.
+  const slots = Array.from(
+    page.querySelectorAll<HTMLElement>("[data-comic-page]"),
+  );
+  const blueprints = slots.map((slot) => slot.cloneNode(true) as HTMLElement);
+  const sizeSpread = () => {
+    const count = Math.max(
+      1,
+      Math.ceil(page.getBoundingClientRect().height / 1000),
+    );
+    while (slots.length < count) {
+      const slot = blueprints[slots.length % blueprints.length].cloneNode(
+        true,
+      ) as HTMLElement;
+      layer.querySelector(".faya-comic-ink")!.append(slot);
+      slots.push(slot);
+      nearby.observe(slot);
+    }
+    slots.forEach((slot, index) => {
+      slot.hidden = index >= count;
+    });
+    layer.style.setProperty("--comic-pages", String(count));
+  };
+  sizeSpread();
   page.classList.add("comic-ready");
   const pointer = (event: PointerEvent) => {
     if (event.pointerType === "touch") return;
@@ -228,6 +252,7 @@ if (page) {
     { passive: true },
   );
   const resize = new ResizeObserver(() => {
+    sizeSpread();
     if (hover) {
       position();
       sync();

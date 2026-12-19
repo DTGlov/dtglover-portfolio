@@ -90,16 +90,17 @@ export function releaseView(item: ReleaseItem, now: Date) {
 }
 const shorts = (
   prefix: string,
-  items: [title: string, releaseDate: string][],
+  items: [title: string, releaseDate: string, liveUrl?: string][],
 ): ReleaseItem[] =>
-  items.map(([title, releaseDate], index) => ({
+  items.map(([title, releaseDate, liveUrl], index) => ({
     id: `${prefix}-S${index + 1}`,
     title,
     status: "scheduled",
-    youtubeUrl: null,
+    // A URL is only supplied once David confirms the Short is public.
+    youtubeUrl: liveUrl ?? null,
     publishAt: `${releaseDate}T16:00:00+00:00`,
-    verifiedPublic: false,
-    autoRelease: false,
+    verifiedPublic: Boolean(liveUrl),
+    autoRelease: Boolean(liveUrl),
   }));
 export const channelUrl: string | null = null;
 export const episodes: Episode[] = [
@@ -114,7 +115,11 @@ export const episodes: Episode[] = [
     verifiedPublic: false,
     autoRelease: true,
     shorts: shorts("FBR-001", [
-      ["$81 Million Moved. Why Was the Printer Silent?", "2026-12-19"],
+      [
+        "$81 Million Moved. Why Was the Printer Silent?",
+        "2026-12-19",
+        "https://youtube.com/shorts/pGiQdkw6gCM",
+      ],
       [
         "Five Payments Went Through. Why Did $20 Million Come Back?",
         "2026-12-22",
@@ -157,6 +162,26 @@ export const episodes: Episode[] = [
       ["“Please Don’t Send the Cops.” He Was Talking to Them.", "2027-01-06"],
     ]),
   },
+  {
+    id: "FBR-004",
+    number: "04",
+    title: "How Hackers Stole $40 Million From ATMs in Under 24 Hours",
+    hook: "At 4:31 p.m., a man in a dark cap stops at an ATM on Broadway. By 5:28, something about his backpack has changed.",
+    status: "scheduled",
+    youtubeUrl: "https://youtu.be/rL4Hz8Kz8VA",
+    publishAt: "2026-12-28T16:00:00+00:00",
+    verifiedPublic: false,
+    autoRelease: true,
+    shorts: shorts("FBR-004", [
+      ["Why Did His Backpack Keep Getting Heavier?", "2026-12-28"],
+      ["Why Did the ATMs Keep Saying Yes?", "2026-12-30"],
+      [
+        "How Many Account Numbers Did It Take to Steal $2.4 Million?",
+        "2027-01-03",
+      ],
+      ["Who Took the Photo of $800,000 in Cash?", "2027-01-05"],
+    ]),
+  },
 ];
 export function releaseWarnings(items: ReleaseItem[]): string[] {
   return items.flatMap((item) => [
@@ -176,6 +201,7 @@ export function publicEpisodes(now: Date = new Date()) {
   return included.map((item) => ({
     ...releaseView(item, now),
     number: item.number,
+    publishAt: item.publishAt,
     hook: item.hook,
     shorts: item.shorts
       .filter((short) => short.status !== "in-production")

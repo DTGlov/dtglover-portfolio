@@ -24,6 +24,15 @@ import s31 from "../assets/faya-breach/ep03/shorts/short-1.jpg";
 import s32 from "../assets/faya-breach/ep03/shorts/short-2.jpg";
 import s33 from "../assets/faya-breach/ep03/shorts/short-3.jpg";
 import s34 from "../assets/faya-breach/ep03/shorts/short-4.jpg";
+import first from "../assets/faya-breach/ep04/first.webp";
+import second from "../assets/faya-breach/ep04/second.webp";
+import slot from "../assets/faya-breach/ep04/slot.webp";
+import last from "../assets/faya-breach/ep04/last.webp";
+import cover4 from "../assets/faya-breach/ep04/thumbnail.jpg";
+import s41 from "../assets/faya-breach/ep04/shorts/short-1.jpg";
+import s42 from "../assets/faya-breach/ep04/shorts/short-2.jpg";
+import s43 from "../assets/faya-breach/ep04/shorts/short-3.jpg";
+import s44 from "../assets/faya-breach/ep04/shorts/short-4.jpg";
 export interface Scene {
   key: string;
   number: string;
@@ -34,6 +43,8 @@ export interface Scene {
   clueAlt: string;
   inset: ImageMetadata;
   insetAlt: string;
+  strip?: ImageMetadata;
+  stripAlt?: string;
   macro?: ImageMetadata;
   macroAlt?: string;
   before: string;
@@ -86,6 +97,24 @@ export const scenes: Scene[] = [
     after: "Look behind the screen.",
     hotspot: [0.52, 0.48],
   },
+  {
+    key: "cash-out",
+    number: "04",
+    label: "The cash-out",
+    base: first,
+    baseAlt: "A man in a dark cap and a flat backpack stands at a daytime ATM.",
+    clue: second,
+    clueAlt:
+      "The same man at dusk; the backpack is fuller and the ATM screen glows turquoise.",
+    inset: slot,
+    insetAlt: "A stack of twenty-dollar notes in an ATM tray.",
+    strip: last,
+    stripAlt:
+      "A man with a bulging black backpack leans towards an ATM at night.",
+    before: "Watch the bag.",
+    after: "What changed?",
+    hotspot: [0.36, 0.62],
+  },
 ];
 export const episodeArt = [
   { label: "The heist", cover: cover1, shorts: [s11, s12, s13, s14] },
@@ -93,13 +122,27 @@ export const episodeArt = [
   {
     label: "The takeover",
     cover: cover3,
-    coverAlt: "Illustrated cover: a police officer wearing a headset at a screen beside the words Customer support?",
+    coverAlt:
+      "Illustrated cover: a police officer wearing a headset at a screen beside the words Customer support?",
     shorts: [s31, s32, s33, s34],
     shortAlts: [
       "Illustrated cover: a parcel on a conveyor belt and an empty doorstep. Missing drugs, who do you call?",
       "Illustrated cover: a man’s glasses reflect a screen above a security key on a desk. He got a promotion, then he quit.",
       "Illustrated cover: officers at computers and stacks of paperwork. New members ×8, who was watching?",
       "Illustrated cover: a man wearing headphones above an apartment intercom. Don’t send the cops; he was talking to them.",
+    ],
+  },
+  {
+    label: "The cash-out",
+    cover: cover4,
+    coverAlt:
+      "Illustrated cover: a man at an ATM with cash in his backpack beside the words Watch the bag.",
+    shorts: [s41, s42, s43, s44],
+    shortAlts: [
+      "Illustrated cover: a backpack at an ATM. Watch the bag, what changed?",
+      "Illustrated cover: a twenty-dollar note. The ATM said yes, who approved it?",
+      "Illustrated cover: stacks of cash. $2.4 million, how many account numbers?",
+      "Illustrated cover: cash in a suitcase on a phone. The $800,000 photo, who took it?",
     ],
   },
 ];

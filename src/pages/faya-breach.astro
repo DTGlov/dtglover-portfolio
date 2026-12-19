@@ -7,7 +7,18 @@ import ReleaseLink from "../components/faya/ReleaseLink.astro";
 import { scenes, episodeArt } from "../data/faya-art";
 import { publicEpisodes, channelUrl } from "../data/faya-breach";
 import "../styles/faya.css";
+import {
+  defaultCaseIndex,
+  shouldShowArchive,
+} from "../scripts/faya-board-math";
 const films = publicEpisodes();
+const initialCase = defaultCaseIndex(
+  films.map((film, index) => ({
+    key: scenes[index].key,
+    released: film.release.kind === "watch",
+    publishAt: film.publishAt,
+  })),
+);
 ---
 
 <Layout
@@ -67,81 +78,141 @@ const films = publicEpisodes();
       <p class="faya-label faya-section-label">
         The films / Follow the evidence
       </p>
-      {films.map((film, index) => (
-        <article
-          class="faya-film"
-          id={index === 0 ? "featured" : `film-${film.id}`}
-        >
-          <div class="faya-film-cover">
-            {film.release.kind === "watch" ? (
-              <a
-                href={film.release.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`Watch ${film.title} on YouTube`}
-              >
-                <Image
-                  src={episodeArt[index].cover}
-                  alt={
-                    episodeArt[index].coverAlt ??
-                    `Illustrated cover for ${film.title}`
-                  }
-                  widths={[480, 800, 1280]}
-                  sizes="(max-width: 700px) 100vw, 55vw"
-                  loading="lazy"
-                />
-              </a>
-            ) : (
-              <Image
-                src={episodeArt[index].cover}
-                alt={
-                  episodeArt[index].coverAlt ??
-                  `Illustrated cover for ${film.title}`
-                }
-                widths={[480, 800, 1280]}
-                sizes="(max-width: 700px) 100vw, 55vw"
-                loading="lazy"
-              />
-            )}
-          </div>
-          <div class="faya-film-copy">
-            <p class="faya-label">
-              Film {film.number} / {episodeArt[index].label}
-            </p>
-            <h2>{film.title}</h2>
-            <p>{film.hook}</p>
-            <ReleaseLink release={film.release} />
-          </div>
-        </article>
-      ))}
-      <section class="faya-filmstrip-section" aria-labelledby="filmstrip-title">
-        <h2 id="filmstrip-title">Every story leaves a trace.</h2>
-        <p>Select a film to explore its Shorts.</p>
-        <ol class="faya-filmstrip">
-          {scenes.map((scene, index) => (
-            <li>
-              <a
-                href={`#shorts-${scene.key}`}
-                data-select-film={scene.key}
-                aria-current={index === 0 ? "true" : undefined}
-              >
-                <div class="faya-strip-frame">
+      <section
+        class="faya-board"
+        id="featured"
+        data-case-board
+        data-initial-case={initialCase}
+        aria-label="The case board"
+      >
+        <div class="faya-stage">
+          {films.map((film, index) => (
+            <article
+              class="faya-film"
+              id={`film-${scenes[index].key}`}
+              data-case-panel={scenes[index].key}
+              data-publish-at={film.publishAt}
+              data-default-selected={index === initialCase ? "true" : undefined}
+            >
+              <div class="faya-film-cover">
+                {film.release.kind === "watch" ? (
+                  <a
+                    href={film.release.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Watch ${film.title} on YouTube`}
+                  >
+                    <Image
+                      src={episodeArt[index].cover}
+                      alt={
+                        episodeArt[index].coverAlt ??
+                        `Illustrated cover for ${film.title}`
+                      }
+                      widths={[480, 800, 1280]}
+                      sizes="(max-width: 700px) 100vw, 55vw"
+                      loading="lazy"
+                    />
+                  </a>
+                ) : (
                   <Image
-                    src={scene.base}
-                    alt={scene.baseAlt}
-                    widths={[480, 800]}
-                    sizes="(max-width: 700px) 80vw, 40vw"
+                    src={episodeArt[index].cover}
+                    alt={
+                      episodeArt[index].coverAlt ??
+                      `Illustrated cover for ${film.title}`
+                    }
+                    widths={[480, 800, 1280]}
+                    sizes="(max-width: 700px) 100vw, 55vw"
                     loading="lazy"
                   />
-                </div>
-                <span class="faya-label">
-                  {scene.number} / {scene.label}
-                </span>
-                <p>{films[index].hook}</p>
-              </a>
-            </li>
+                )}
+              </div>
+              <div class="faya-film-copy">
+                <p class="faya-label">
+                  Film {film.number} / {episodeArt[index].label}
+                </p>
+                <h2>{film.title}</h2>
+                <p>{film.hook}</p>
+                <ReleaseLink release={film.release} />
+              </div>
+            </article>
           ))}
-        </ol>
+        </div>
+        <div class="faya-board-chrome">
+          <div class="faya-rail-shell">
+            <div
+              class="faya-case-rail"
+              role="tablist"
+              aria-label="Choose an episode"
+              aria-orientation="horizontal"
+            >
+              {films.map((film, index) => (
+                <button
+                  type="button"
+                  class="faya-case-tab"
+                  id={`case-tab-${scenes[index].key}`}
+                  role="tab"
+                  aria-controls={`film-${scenes[index].key}`}
+                  aria-selected={index === initialCase ? "true" : "false"}
+                  tabindex={index === initialCase ? 0 : -1}
+                  data-select-film={scenes[index].key}
+                >
+                  <span class="faya-case-number">{film.number}</span>
+                  <Image
+                    src={episodeArt[index].cover}
+                    alt=""
+                    widths={[180, 360]}
+                    sizes="(max-width: 700px) 40vw, 25vw"
+                    loading="lazy"
+                  />
+                  <span class="faya-case-title">{episodeArt[index].label}</span>
+                  <span class="faya-case-status">
+                    {film.release.kind === "watch"
+                      ? "Watch now"
+                      : "Coming soon"}
+                  </span>
+                </button>
+              ))}
+            </div>
+            <button
+              type="button"
+              class="faya-rail-arrow"
+              data-rail-prev
+              aria-label="Previous episodes"
+              tabindex="-1"
+            >
+              ←
+            </button>
+            <button
+              type="button"
+              class="faya-rail-arrow"
+              data-rail-next
+              aria-label="Next episodes"
+              tabindex="-1"
+            >
+              →
+            </button>
+          </div>
+          <div class="faya-rail-meta">
+            <span data-case-counter>
+              {String(initialCase + 1).padStart(2, "0")} /{" "}
+              {String(films.length).padStart(2, "0")}
+            </span>
+            <div class="faya-rail-progress" aria-hidden="true">
+              <div data-rail-thumb></div>
+            </div>
+            <span class="faya-swipe-label">Swipe for more →</span>
+          </div>
+          {shouldShowArchive(films.length) && (
+            <button
+              type="button"
+              class="faya-scroll-hint"
+              data-case-archive
+              aria-expanded="false"
+            >
+              Show all {films.length} cases
+            </button>
+          )}
+        </div>
       </section>
       <section class="faya-shorts-section" aria-labelledby="shorts-title">
         <div class="faya-shorts-heading">

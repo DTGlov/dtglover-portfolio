@@ -45,6 +45,17 @@ Episode 3 art is approved by David for the public portfolio. Earlier clearance n
 | …/YouTube_Release_v01/03_Short_2/02_The_Promotion_Cover.png | faya-breach/ep03/shorts/short-2.jpg | 1080x1920 | PNG→JPEG q92 | Episode 3 Short 2 cover | 7e81ec927f03 |
 | …/YouTube_Release_v01/04_Short_3/03_The_Eightfold_Surge_Cover.png | faya-breach/ep03/shorts/short-3.jpg | 1080x1920 | PNG→JPEG q92 | Episode 3 Short 3 cover | 6c893ed487cf |
 | …/YouTube_Release_v01/05_Short_4/04_The_Applicant_Cover.png | faya-breach/ep03/shorts/short-4.jpg | 1080x1920 | PNG→JPEG q92 | Episode 3 Short 4 cover | 78db9047fc01 |
+| …/FBR-004_ATM_HEIST/Opening_v01/Art/eyes.png | faya-breach/ep04/eyes.webp | 1672x941 | full frame; PNG→WebP q94 | Episode 4 scene art, approved for public portfolio by David (28 Dec 2026 release) | 355178bc3b0d |
+| …/FBR-004_ATM_HEIST/Opening_v01/Art/first.png | faya-breach/ep04/first.webp | 1672x941 | full frame; PNG→WebP q94 | Episode 4 scene art, approved for public portfolio by David (28 Dec 2026 release) | c6accac78043 |
+| …/FBR-004_ATM_HEIST/Opening_v01/Art/last.png | faya-breach/ep04/last.webp | 1672x941 | full frame; PNG→WebP q94 | Episode 4 scene art, approved for public portfolio by David (28 Dec 2026 release) | 8b60f06e14e9 |
+| …/FBR-004_ATM_HEIST/Opening_v01/Art/second.png | faya-breach/ep04/second.webp | 1672x941 | full frame; PNG→WebP q94 | Episode 4 scene art, approved for public portfolio by David (28 Dec 2026 release) | ddde9b30f9e4 |
+| …/FBR-004_ATM_HEIST/Opening_v01/Art/slot.png | faya-breach/ep04/slot.webp | 1672x941 | full frame; PNG→WebP q94 | Episode 4 scene art, approved for public portfolio by David (28 Dec 2026 release) | 8ff6d19887d4 |
+| …/FBR-004_ATM_HEIST/Opening_v01/Art/street.png | faya-breach/ep04/street.webp | 1672x941 | full frame; PNG→WebP q94 | Episode 4 scene art, approved for public portfolio by David (28 Dec 2026 release) | 435f0aaf3989 |
+| …/YouTube_Release_v01/01_Episode/FBR-004_Watch_The_Bag_Final.jpg | faya-breach/ep04/thumbnail.jpg | 1672x941 | unchanged | Episode 4 cover | e199fe93400a |
+| …/YouTube_Release_v01/02_Short_1/01_The_Backpack_Cover.png | faya-breach/ep04/shorts/short-1.jpg | 1080x1920 | PNG→JPEG q92 | Episode 4 Short 1 cover | 56f2f1158e8d |
+| …/YouTube_Release_v01/03_Short_2/02_The_ATM_Said_Yes_Cover.png | faya-breach/ep04/shorts/short-2.jpg | 1080x1920 | PNG→JPEG q92 | Episode 4 Short 2 cover | ba4d51186757 |
+| …/YouTube_Release_v01/04_Short_3/03_One_Account_Number_Cover.png | faya-breach/ep04/shorts/short-3.jpg | 1080x1920 | PNG→JPEG q92 | Episode 4 Short 3 cover | b13a6fbc4d33 |
+| …/YouTube_Release_v01/05_Short_4/04_The_800000_Photo_Cover.png | faya-breach/ep04/shorts/short-4.jpg | 1080x1920 | PNG→JPEG q92 | Episode 4 Short 4 cover | 74e587375184 |
 
 ## Website framing
 
