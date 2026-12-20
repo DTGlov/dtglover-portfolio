@@ -1,3 +1,4 @@
+import { initCaseWall } from "./faya-casewall";
 import {
   defaultCaseIndex,
   parseFilmHash,
@@ -22,6 +23,7 @@ export function initCaseBoard() {
   const thumb = board.querySelector<HTMLElement>("[data-rail-thumb]")!;
   const counter = board.querySelector<HTMLElement>("[data-case-counter]")!;
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  const wide = matchMedia("(min-width: 1100px)");
   const fine = matchMedia("(pointer: fine)");
   const calm = () =>
     reduced.matches || document.body.classList.contains("calm");
@@ -77,7 +79,7 @@ export function initCaseBoard() {
     if (!frame) frame = requestAnimationFrame(syncRail);
   };
   const center = (index: number, instant = false) => {
-    if (expanded) return;
+    if (expanded || wide.matches) return;
     const tab = tabs[index];
     rail.scrollTo({
       left: tab.offsetLeft - (rail.clientWidth - tab.offsetWidth) / 2,
@@ -143,26 +145,44 @@ export function initCaseBoard() {
       const stamp = incoming.querySelector<HTMLElement>(
         ".faya-status, .faya-release-slot .faya-action",
       );
-      if (stamp)
+      if (stamp && (!wide.matches || fine.matches))
         animations.push(
           stamp.animate(
             [
-              { transform: "scale(1.8) rotate(-7deg)", opacity: 0 },
+              {
+                transform: wide.matches
+                  ? "scale(2.2) rotate(-3deg)"
+                  : "scale(1.8) rotate(-7deg)",
+                opacity: 0,
+              },
               { transform: "scale(1) rotate(0deg)", opacity: 1 },
             ],
             {
               delay: 640,
-              duration: 350,
-              easing: "cubic-bezier(.2,.8,.2,1)",
+              duration: wide.matches ? 450 : 350,
+              easing: wide.matches
+                ? "cubic-bezier(.2,1.5,.4,1)"
+                : "cubic-bezier(.2,.8,.2,1)",
               fill: "backwards",
             },
           ),
         );
     }
+    wall.sync(index, animate || previous < 0);
     if (scroll) center(index, !animate);
     scheduleRail();
     document.dispatchEvent(new Event("faya:selection"));
   };
+  const wall = initCaseWall({
+    root: board,
+    wide,
+    calm,
+    select: (index) => {
+      explicit = true;
+      userIntent();
+      choose(index, true);
+    },
+  });
   const defaultIndex = () =>
     defaultCaseIndex(
       panels.map((panel, index) => ({
@@ -173,17 +193,24 @@ export function initCaseBoard() {
     );
   const syncReleases = () => {
     panels.forEach((panel, index) => {
-      tabs[index].querySelector(".faya-case-status")!.textContent =
-        panel.querySelector(".faya-release-slot a")
-          ? "Watch now"
-          : "Coming soon";
+      const status = panel.querySelector(".faya-release-slot a")
+        ? "Watch now"
+        : "Coming soon";
+      tabs[index].querySelector(".faya-case-status")!.textContent = status;
+      wall.cards[index].querySelector(".faya-case-status")!.textContent =
+        status;
+      wall.cards[index].querySelector("[data-wall-status]")!.textContent =
+        status === "Watch now" ? "ON FILE" : "PENDING";
     });
     if (!explicit && defaultIndex() !== selected)
       choose(defaultIndex(), false, false);
   };
   panels.forEach((panel, index) => {
     panel.setAttribute("role", "tabpanel");
-    panel.setAttribute("aria-labelledby", tabs[index].id);
+    panel.setAttribute(
+      "aria-labelledby",
+      (wide.matches ? wall.cards : tabs)[index].id,
+    );
     panel.tabIndex = 0;
   });
   board.classList.add("board-ready");
@@ -372,5 +399,33 @@ export function initCaseBoard() {
     );
     observer.observe(rail);
   }
+  wide.addEventListener("change", () => {
+    const focusedPicker =
+      [
+        ...tabs,
+        ...wall.cards,
+        prev,
+        next,
+        ...(archive ? [archive] : []),
+      ].includes(document.activeElement as HTMLButtonElement) ||
+      !!(document.activeElement as Element | null)?.closest(
+        "[data-wall-switch]",
+      );
+    cancelSwap();
+    stopNudge();
+    wall.settle();
+    panels.forEach((panel, i) =>
+      panel.setAttribute(
+        "aria-labelledby",
+        (wide.matches ? wall.cards : tabs)[i].id,
+      ),
+    );
+    if (focusedPicker)
+      (wide.matches ? wall.cards : tabs)[selected]?.focus({
+        preventScroll: true,
+      });
+    if (!wide.matches) center(selected, true);
+    scheduleRail();
+  });
   syncRail();
 }

@@ -106,6 +106,11 @@ if (page) {
         if (!entry.isIntersecting) continue;
         const template = entry.target.querySelector("template");
         template?.replaceWith(template.content.cloneNode(true));
+        // The layer is clipped to the cursor window, so native lazy-loading would
+        // never see these plates as visible: load them once their slot is near.
+        entry.target
+          .querySelectorAll("img")
+          .forEach((img) => (img.loading = "eager"));
         nearby.unobserve(entry.target);
       }
     },

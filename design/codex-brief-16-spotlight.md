@@ -1,0 +1,24 @@
+# Codex brief 16: taller board, dimmer cases, and a true spotlight on the tapped case
+
+Branch `feat/case-board`. Same guardrails as briefs 14 and 15 (read `AGENTS.md`; no commits, no git state changes, no deploy, no new dependencies, libraries or fonts; Node 22 via `PATH=/Users/David/.nvm/versions/node/v22.23.4/bin:$PATH`; do not touch the SSD; below 1100px nothing changes; Claude verifies in a browser). Edit only the wide case board (`faya-casewall.ts`, `faya-board-math.ts`, `.faya-wall-*` CSS, wall markup, tests, README section).
+
+David loves the noir board and asked for three adjustments.
+
+## 1. Taller board
+Increase the board's height by roughly **20 to 25%** for every row count (2-row and 3-row, and keep equal height for equal rows). Spend the extra height on **vertical breathing room**: more space between rows, more headroom above row 1 (for the light beam, below), and keep the bottom inset from brief 15 so the scaled selected card still sits at least 14px inside the board's inner edge. Do not enlarge the cards much (at most +1 point of card width if everything still fits at 1100px). Target at 1440px wide: about 600px for 2 rows and about 760px for 3 rows (use the same `cqw`/clamp approach as now). Re-run and update the geometry tests: scaled bottom-row card inside the board, no collisions with neighbours or the label strip.
+
+## 2. Dim the cases a bit more
+At rest, every case that is not selected should be visibly dimmer than today (roughly 15 to 25% darker than the current look), so the board feels moodier and the selected case pops. **Constraint:** the typed caption (`01 THE HEIST`, `ON FILE`/`PENDING`) must still reach **>= 4.5:1** contrast on the dimmest card in the worst place on the board (currently 4.63:1, so there is almost no headroom: do not reduce caption contrast). Achieve the extra dimming by darkening the **cover photo area** (for example `filter: brightness(.5) saturate(.85)` on the photo, with a `0.5s` transition) and the cork and frame, while the paper caption strip keeps (or regains) enough luminance contrast, for example keep the caption strip out of the overlay or give the paper a slightly lighter tone and the text a darker ink where the overlay applies. State the new worst-case caption ratio in your report. Hover (fine pointer) should still brighten the hovered card back to about 85 to 90% (feels like picking it up).
+
+## 3. A spotlight on the individual tapped case (the headline change)
+Replace the "wide lamp pool" idea with a real **spotlight on one card**:
+- When a case is selected (click, tap, keyboard, hash), a **stage-light beam** drops from the top of the board onto that card: a soft-edged trapezoid cone (CSS `clip-path` polygon plus a vertical gradient from warm cream `rgba(255,230,180,.30)` at the top to about `.10` at the card, and a feathered edge via an extra blurred layer or `mask-image`), plus a tighter bright elliptical **pool** exactly on the card (about the card's size plus 25%), with a faint warm halo ring. Beam apex = top edge of the board at the card's x (use `--lx`; keep the registered `@property` so it can slide).
+- **Everything outside the beam and pool is dark** (the dim from item 2), while the selected card itself is at 100% brightness (cover brightness 1.06, slightly more saturation) with the paper caption fully legible.
+- **Spotlight sequence on tap (motion allowed):** a short bright "click" (the beam flashes to about 1.4x for ~120ms), the beam sweeps from the previous card's x to the new one over ~0.6 to 0.9s (`cubic-bezier(.3,.8,.2,1)`), the card lifts and straightens as now, and the marker circle draws. When a different **board** loads, the spotlight "powers on" with the existing flicker, centred on the board's selected card. On first paint the default case is already spotlit (no animation needed).
+- Selecting via board tabs or the hash keeps the beam on the selected card; if the selected case is not on the visible board, the beam fades out (no orphan beam), and returns when it is.
+- **Calm and reduced motion:** the same final spotlit state, instantly (no sweep, no flash, no breathing, no flicker). Keep the slow breathing in the standard mode, but very subtle (about 3 to 5% opacity).
+- The beam and pool are decorative: `aria-hidden`, `pointer-events: none`, never above the pins or the label strip incorrectly (z-order: beam and pool below the pins and strings glow, above cork and cards' dim; check that clicking cards through them works), clipped to the board (no leaking outside the frame).
+- Strings: hot strings stay bright; non-hot strings are dimmed with the rest.
+
+## Verification you must run
+`npm run format:astro`, `npm run check` (0 errors), `npm run test:faya`, `npm run build` (guard passes). Report changed files, the new board heights at 1440px, and the worst-case caption contrast ratio.

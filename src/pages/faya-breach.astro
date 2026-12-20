@@ -8,10 +8,18 @@ import { scenes, episodeArt } from "../data/faya-art";
 import { publicEpisodes, channelUrl } from "../data/faya-breach";
 import "../styles/faya.css";
 import {
+  boardIndex,
+  boardRows,
+  chunkBoards,
+  slotGeometry,
+  stringPairs,
+  CARD_WIDTH,
+  BOARD_BOTTOM_INSET,
   defaultCaseIndex,
   shouldShowArchive,
 } from "../scripts/faya-board-math";
 const films = publicEpisodes();
+const caseBoards = chunkBoards(films.map((film, index) => ({ film, index })));
 const initialCase = defaultCaseIndex(
   films.map((film, index) => ({
     key: scenes[index].key,
@@ -136,6 +144,140 @@ const initialCase = defaultCaseIndex(
               </div>
             </article>
           ))}
+        </div>
+        <div class="faya-case-wall" data-case-wall>
+          {caseBoards.length > 1 && (
+            <div class="faya-wall-tabs" aria-label="Case boards">
+              {caseBoards.map((cases, b) => (
+                <button
+                  type="button"
+                  data-wall-switch={b}
+                  aria-pressed={
+                    b === boardIndex(initialCase) ? "true" : "false"
+                  }
+                  aria-controls={`case-wall-${b}`}
+                  aria-label={`Cases ${b * 12 + 1} to ${b * 12 + cases.length}`}
+                >
+                  {String(b * 12 + 1).padStart(2, "0")}–
+                  {String(b * 12 + cases.length).padStart(2, "0")}
+                </button>
+              ))}
+            </div>
+          )}
+          <span
+            class="faya-wall-announcement"
+            data-wall-live
+            aria-live="polite"
+            aria-atomic="true"
+          ></span>
+          <div class="faya-wall-stage" data-wall-stage>
+            {caseBoards.map((cases, b) => (
+              <div
+                class="faya-wall-board spotlight-instant"
+                id={`case-wall-${b}`}
+                data-wall-board={b}
+                hidden={b !== boardIndex(initialCase)}
+                role="tablist"
+                aria-label={`Cases ${b * 12 + 1} to ${b * 12 + cases.length}`}
+                style={`--board-rows:${boardRows(cases.length)};--board-bottom-inset:calc(${BOARD_BOTTOM_INSET}px + 6cqw)`}
+              >
+                <span class="faya-wall-label" aria-hidden="true">
+                  CASE FILES {String(b * 12 + 1).padStart(2, "0")}–
+                  {String(b * 12 + cases.length).padStart(2, "0")}
+                </span>
+                <svg class="faya-wall-string" aria-hidden="true">
+                  {stringPairs(cases.length).map((pair) => (
+                    <g data-string-from={pair.from} data-string-to={pair.to}>
+                      <path class="yarn-shadow" />
+                      <path class="yarn-glow" />
+                      <path class="yarn-base" />
+                      <path class="yarn-twist" />
+                      <path class="yarn-comet" />
+                    </g>
+                  ))}
+                </svg>
+                <span class="faya-wall-lamp" aria-hidden="true"></span>
+                {cases.map((_, slot) => {
+                  const geometry = slotGeometry(slot, cases.length);
+                  return (
+                    <span
+                      class="faya-wall-pin"
+                      data-wall-pin={b * 12 + slot}
+                      aria-hidden="true"
+                      style={`left:${geometry.left + CARD_WIDTH / 2}%;top:calc(${(geometry.top * boardRows(cases.length)) / 90} * var(--board-row-pitch) + 9px)`}
+                    ></span>
+                  );
+                })}
+                {cases.map(({ film, index }, slot) => {
+                  const geometry = slotGeometry(slot, cases.length);
+                  return (
+                    <button
+                      type="button"
+                      class="faya-wall-card"
+                      id={`wall-tab-${scenes[index].key}`}
+                      role="tab"
+                      aria-controls={`film-${scenes[index].key}`}
+                      aria-selected={index === initialCase ? "true" : "false"}
+                      tabindex={index === initialCase ? 0 : -1}
+                      data-wall-case={index}
+                      style={`left:${geometry.left}%;top:calc(${(geometry.top * boardRows(cases.length)) / 90} * var(--board-row-pitch));--card-rotation:${geometry.rotation}deg`}
+                    >
+                      {slot % 3 === 2 && (
+                        <span class="faya-wall-tape" aria-hidden="true"></span>
+                      )}
+                      <span class="faya-wall-photo">
+                        <Image
+                          src={episodeArt[index].cover}
+                          alt=""
+                          widths={[240, 480]}
+                          sizes="(min-width: 1100px) 21vw, 240px"
+                          loading="lazy"
+                        />
+                        <span
+                          class="faya-wall-lamp faya-wall-pool"
+                          aria-hidden="true"
+                        ></span>
+                        <span class="faya-wall-number" aria-hidden="true">
+                          {film.number}
+                          <svg
+                            class="faya-wall-marker"
+                            viewBox="0 0 72 50"
+                            aria-hidden="true"
+                          >
+                            <path
+                              d="M10 30 C4 12 40 2 58 14 C70 24 52 46 28 44 C10 42 2 28 14 18"
+                              pathLength="1"
+                            />
+                          </svg>
+                        </span>
+                      </span>
+                      <span class="faya-wall-caption">
+                        <span class="faya-wall-title">
+                          {film.number} {episodeArt[index].label}
+                        </span>
+                        <span data-wall-status aria-hidden="true">
+                          {film.release.kind === "watch"
+                            ? "ON FILE"
+                            : "PENDING"}
+                        </span>
+                      </span>
+                      <span class="faya-case-status faya-wall-announcement">
+                        {film.release.kind === "watch"
+                          ? "Watch now"
+                          : "Coming soon"}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            ))}
+            <span class="faya-wall-tray" aria-hidden="true">
+              <span class="faya-wall-chalk"></span>
+              <span class="faya-wall-chalk"></span>
+              <span class="faya-wall-chalk"></span>
+              <span class="faya-wall-eraser"></span>
+            </span>
+          </div>
         </div>
         <div class="faya-board-chrome">
           <div class="faya-rail-shell">

@@ -427,3 +427,302 @@ test("film hashes accept only known, correctly encoded keys", () => {
   ])
     assert.equal(parseFilmHash(hash, keys), null);
 });
+
+const {
+  chunkBoards,
+  boardIndex,
+  boardRows,
+  boardHeightFactor,
+  slotGeometry,
+  snakeOrder,
+  pinPoint,
+  stringSegments,
+  hotSegments,
+  boardKeyStep,
+  CARD_WIDTH,
+  CARD_SCALE,
+  BOARD_BOTTOM_INSET,
+  boardInnerHeight,
+  cardHeight,
+  slotTop,
+} = await import("../src/scripts/faya-board-math.ts");
+test("wide boards chunk without losing or reordering cases", () => {
+  for (const [count, lengths] of [
+    [7, [7]],
+    [12, [12]],
+    [13, [12, 1]],
+    [24, [12, 12]],
+    [50, [12, 12, 12, 12, 2]],
+  ]) {
+    const cases = Array.from({ length: count }, (_, i) => i);
+    const boards = chunkBoards(cases);
+    assert.deepEqual(
+      boards.map((b) => b.length),
+      lengths,
+    );
+    assert.deepEqual(boards.flat(), cases);
+    cases.forEach((i) => assert.equal(boards[boardIndex(i)][i % 12], i));
+  }
+  assert.deepEqual(chunkBoards([]), []);
+  assert.equal(boardIndex(-1), -1);
+});
+test("wide slot geometry uses fixed offsets and fills one, two or three rows", () => {
+  for (const n of [0, 1, 4]) {
+    assert.equal(boardRows(n), 1);
+    assert.equal(boardHeightFactor(n), 1 / 3);
+  }
+  for (const n of [5, 7, 8]) {
+    assert.equal(boardRows(n), 2);
+    assert.equal(boardHeightFactor(n), 2 / 3);
+  }
+  for (const n of [9, 12]) {
+    assert.equal(boardRows(n), 3);
+    assert.equal(boardHeightFactor(n), 1);
+  }
+  assert.deepEqual(slotGeometry(0, 12), { left: 3, top: 7, rotation: -3 });
+  assert.deepEqual(slotGeometry(5, 12), {
+    left: 28,
+    top: 39.5,
+    rotation: -2.5,
+  });
+  assert.deepEqual(slotGeometry(11, 12), {
+    left: 75.5,
+    top: 68,
+    rotation: 1.5,
+  });
+  assert.equal(slotGeometry(5, 7).top, 59.25);
+  for (let slot = 0; slot < 12; slot++) {
+    const geometry = slotGeometry(slot, 12);
+    assert.ok(geometry.left >= 0 && geometry.left + CARD_WIDTH < 100);
+    assert.deepEqual(pinPoint(slot, 12), {
+      x: geometry.left + CARD_WIDTH / 2,
+      y: geometry.top,
+    });
+  }
+});
+test("string follows occupied snake slots, and highlights adjacent segments only", () => {
+  assert.deepEqual(snakeOrder(7), [0, 1, 2, 3, 6, 5, 4]);
+  assert.deepEqual(snakeOrder(12), [0, 1, 2, 3, 7, 6, 5, 4, 8, 9, 10, 11]);
+  assert.deepEqual(stringSegments(0), []);
+  assert.deepEqual(stringSegments(1), []);
+  assert.deepEqual(hotSegments(7, 0), [0]);
+  assert.deepEqual(hotSegments(7, 3), [2, 3]);
+  assert.deepEqual(hotSegments(7, 4), [5]);
+  assert.deepEqual(hotSegments(7, 10), []);
+  for (const n of [1, 7, 12]) {
+    const segments = stringSegments(n),
+      order = snakeOrder(n);
+    assert.equal(segments.length, n - 1);
+    segments.forEach((segment, i) => {
+      assert.equal(segment.from, order[i]);
+      assert.equal(segment.to, order[i + 1]);
+      const start = pinPoint(segment.from, n),
+        end = pinPoint(segment.to, n);
+      assert.ok(segment.d.startsWith(`M ${start.x} ${start.y} Q `));
+      assert.ok(segment.d.endsWith(` ${end.x} ${end.y}`));
+    });
+  }
+});
+test("wide keyboard clamps arrows and crosses boards, with board-local Home/End", () => {
+  for (const [index, count, key, expected] of [
+    [0, 7, "ArrowLeft", 0],
+    [6, 7, "ArrowRight", 6],
+    [1, 7, "ArrowDown", 5],
+    [3, 7, "ArrowDown", 6],
+    [6, 7, "ArrowUp", 2],
+    [1, 7, "ArrowUp", 0],
+    [11, 24, "ArrowRight", 12],
+    [12, 24, "ArrowLeft", 11],
+    [9, 24, "ArrowDown", 13],
+    [13, 24, "ArrowUp", 9],
+    [17, 24, "Home", 12],
+    [17, 24, "End", 23],
+    [12, 13, "End", 12],
+    [3, 7, "End", 6],
+    [0, 0, "Home", -1],
+    [1, 7, "Enter", 1],
+  ])
+    assert.equal(boardKeyStep(index, count, key), expected);
+});
+
+const { stringPairs, hotPairs, pixelPinPoint, lampCentre } =
+  await import("../src/scripts/faya-board-math.ts");
+test("noir web keeps the snake and adds only occupied cross-ties", () => {
+  const expectedTies = new Map([
+    [1, []],
+    [3, []],
+    [
+      7,
+      [
+        [0, 5],
+        [3, 6],
+      ],
+    ],
+    [
+      12,
+      [
+        [0, 5],
+        [2, 7],
+        [5, 10],
+        [3, 6],
+        [8, 11],
+      ],
+    ],
+  ]);
+  for (const [count, ties] of expectedTies) {
+    const chain = stringSegments(count).map(({ from, to }) => ({ from, to }));
+    const pairs = stringPairs(count);
+    assert.deepEqual(pairs, [
+      ...chain,
+      ...ties.map(([from, to]) => ({ from, to })),
+    ]);
+    assert.ok(pairs.every(({ from, to }) => from < count && to < count));
+    for (let selected = 0; selected < count; selected++) {
+      assert.deepEqual(
+        hotPairs(count, selected),
+        pairs.filter(({ from, to }) => from === selected || to === selected),
+      );
+    }
+    assert.deepEqual(hotPairs(count, -1), []);
+    assert.deepEqual(hotPairs(count, count), []);
+  }
+  assert.deepEqual(stringPairs(0), []);
+});
+test("pixel pins retain their origin and the lamp follows the card centre", () => {
+  for (const count of [1, 3, 7, 12]) {
+    for (const [width, height] of [
+      [1000, 500],
+      [1280, 720],
+    ]) {
+      for (let slot = 0; slot < count; slot++) {
+        const geometry = slotGeometry(slot, count);
+        const point = pixelPinPoint(slot, count, width, height);
+        assert.deepEqual(point, {
+          x: ((geometry.left + CARD_WIDTH / 2) * width) / 100,
+          y: slotTop(slot, count, height, width) + 9,
+        });
+        assert.deepEqual(lampCentre(slot, count, width, height), {
+          x: (point.x / width) * 100,
+          y:
+            ((slotTop(slot, count, height, width) +
+              9 +
+              (cardHeight((width * CARD_WIDTH) / 100) / 2 - 9) * CARD_SCALE) /
+              height) *
+            100,
+        });
+      }
+    }
+  }
+  assert.deepEqual(pixelPinPoint(0, 12, 1000, 500), {
+    x: 135,
+    y: slotTop(0, 12, 500, 1000) + 9,
+  });
+  assert.deepEqual(lampCentre(0, 12, 1000, 500), {
+    x: 13.5,
+    y:
+      ((slotTop(0, 12, 500, 1000) +
+        9 +
+        (cardHeight(210) / 2 - 9) * CARD_SCALE) /
+        500) *
+      100,
+  });
+  assert.deepEqual(lampCentre(0, 12, 0, 0), { x: 50, y: 50 });
+});
+
+test("selected cards and their shadows stay inside the board and clear of neighbours", () => {
+  assert.equal(BOARD_BOTTOM_INSET, 61);
+  // The content has 5vw side padding, capped at 80px, and a 10px board frame.
+  for (const viewport of [1100, 1280, 1440, 1920, 2560]) {
+    const container =
+      Math.min(viewport, 1440) - 2 * Math.min(viewport * 0.05, 80);
+    const width = container - 20;
+    for (let count = 1; count <= 12; count++) {
+      const height = boardInnerHeight(container, count);
+      assert.equal(height, boardInnerHeight(container, boardRows(count) * 4));
+      const w = (width * CARD_WIDTH) / 100,
+        h = cardHeight(w);
+      const bounds = (slot, selected) => {
+        const g = slotGeometry(slot, count);
+        const angle = selected ? 0 : (g.rotation * Math.PI) / 180;
+        const scale = selected ? CARD_SCALE : 1;
+        const cx = ((g.left + CARD_WIDTH / 2) * width) / 100;
+        const cy = slotTop(slot, count, height, width) + 9;
+        const points = [-w / 2, w / 2].flatMap((x) =>
+          [-9, h - 9].map((y) => ({
+            x: cx + scale * (x * Math.cos(angle) - y * Math.sin(angle)),
+            y: cy + scale * (x * Math.sin(angle) + y * Math.cos(angle)),
+          })),
+        );
+        return {
+          left: Math.min(...points.map((p) => p.x)),
+          right: Math.max(...points.map((p) => p.x)),
+          top: Math.min(...points.map((p) => p.y)),
+          bottom: Math.max(...points.map((p) => p.y)),
+        };
+      };
+      for (let selected = 0; selected < count; selected++) {
+        const box = bounds(selected, true);
+        // Include the ordinary shadow: 14px offset plus 1.5 times its 22px blur,
+        // scaled with the card. The decorative glow may feather into the frame.
+        const inset = height - box.bottom - CARD_SCALE * (14 + 1.5 * 22);
+        assert.ok(
+          inset >= 14 - 1e-9,
+          `${viewport}px / ${count} cases / slot ${selected}: ${inset}px`,
+        );
+        assert.ok(
+          box.top >= 40,
+          `Selected card clears the chalk label: ${box.top}`,
+        );
+        assert.ok(box.left >= 0 && box.right <= width);
+        for (let other = 0; other < count; other++) {
+          if (other === selected) continue;
+          const neighbour = bounds(other, false);
+          assert.ok(
+            box.right < neighbour.left ||
+              box.left > neighbour.right ||
+              box.bottom < neighbour.top ||
+              box.top > neighbour.bottom,
+            `${viewport}px / ${count} cases: ${selected} overlaps ${other}`,
+          );
+        }
+      }
+    }
+  }
+});
+
+test("captions retain contrast on dim covers and throughout lamp animation", () => {
+  const luminance = (rgb) =>
+    rgb
+      .map((c) => c / 255)
+      .map((c) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4))
+      .reduce((sum, c, i) => sum + c * [0.2126, 0.7152, 0.0722][i], 0);
+  // Brightness filters affect images only; the pool is inside the photo and
+  // the slate lamp is beneath every opaque card. Neither covers the caption.
+  const contrast =
+    (luminance([238, 230, 210]) + 0.05) / (luminance([33, 26, 20]) + 0.05);
+  assert.ok(contrast >= 4.5);
+  console.log(`Worst-case caption contrast: ${contrast.toFixed(2)}:1`);
+});
+
+test("board height grows only when episodes require another row", () => {
+  for (const container of [990, 1152, 1296, 1280]) {
+    const heights = [1, 4, 5, 8, 9, 12].map(
+      (count) => boardInnerHeight(container, count) + 20,
+    );
+    assert.equal(heights[0], heights[1]);
+    assert.equal(heights[2], heights[3]);
+    assert.equal(heights[4], heights[5]);
+    assert.ok(heights[0] < heights[2] && heights[2] < heights[4]);
+  }
+  for (const [count, expected] of [
+    [1, 409.2],
+    [5, 679.64],
+    [9, 950.08],
+  ]) {
+    assert.equal(
+      Number((boardInnerHeight(1296, count) + 20).toFixed(2)),
+      expected,
+    );
+  }
+  assert.equal(boardRows(13), 3);
+});
