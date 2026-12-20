@@ -728,6 +728,9 @@ body.motion .faya-opening.js .faya-breach-word {
     padding: 12px 8px;
     font-size: 12px;
   }
+  .faya-slate a:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
   .faya-slate a span {
     display: block;
     font-size: 18px;
@@ -883,6 +886,9 @@ body.motion .faya-opening.js .faya-breach-word {
 .faya-comic-panel:first-child {
   grid-column: span 2;
 }
+.faya-comic-panels[data-panel-count="4"] .faya-comic-panel:last-child {
+  grid-column: span 2;
+}
 .faya-comic-panel:nth-child(3) {
   transform: rotate(-2deg);
 }
@@ -963,9 +969,10 @@ body.motion .faya-opening.js .faya-breach-word {
   .faya-comic-panels,
   .faya-comic-page:nth-child(even) .faya-comic-panels {
     grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: repeat(5, minmax(0, 1fr));
+    grid-template-rows: repeat(var(--panel-count), minmax(0, 1fr));
   }
-  .faya-comic-panel:first-child {
+  .faya-comic-panel:first-child,
+  .faya-comic-panels[data-panel-count="4"] .faya-comic-panel:last-child {
     grid-column: auto;
   }
 }

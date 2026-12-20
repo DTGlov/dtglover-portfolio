@@ -182,6 +182,23 @@ export const episodes: Episode[] = [
       ["Who Took the Photo of $800,000 in Cash?", "2027-01-05"],
     ]),
   },
+  {
+    id: "FBR-005",
+    number: "05",
+    title: "How 75 Cents Exposed a KGB Spy Ring",
+    hook: "In 1986, a California research lab couldn’t account for 75 cents of computer time. Astronomer Cliff Stoll found the charge. What he couldn’t find was anyone to send the bill to.",
+    status: "scheduled",
+    youtubeUrl: "https://youtu.be/wgq51KE0iOc",
+    publishAt: "2026-12-30T16:00:00+00:00",
+    verifiedPublic: false,
+    autoRelease: true,
+    shorts: shorts("FBR-005", [
+      ["Why Did an Astronomer Call the FBI Over 75 Cents?", "2026-12-31"],
+      ["How Do You Catch a Hacker With a Printer?", "2027-01-02"],
+      ["How a Pager Inspired a Trap for a Hacker", "2027-01-07"],
+      ["The Letter Addressed to a Woman Who Never Existed", "2027-01-10"],
+    ]),
+  },
 ];
 export function releaseWarnings(items: ReleaseItem[]): string[] {
   return items.flatMap((item) => [

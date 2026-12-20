@@ -33,6 +33,15 @@ import s41 from "../assets/faya-breach/ep04/shorts/short-1.jpg";
 import s42 from "../assets/faya-breach/ep04/shorts/short-2.jpg";
 import s43 from "../assets/faya-breach/ep04/shorts/short-3.jpg";
 import s44 from "../assets/faya-breach/ep04/shorts/short-4.jpg";
+import lab from "../assets/faya-breach/ep05/lab.webp";
+import printer from "../assets/faya-breach/ep05/printer.webp";
+import ledger from "../assets/faya-breach/ep05/ledger.webp";
+import clerk from "../assets/faya-breach/ep05/clerk.webp";
+import cover5 from "../assets/faya-breach/ep05/thumbnail.jpg";
+import s51 from "../assets/faya-breach/ep05/shorts/short-1.jpg";
+import s52 from "../assets/faya-breach/ep05/shorts/short-2.jpg";
+import s53 from "../assets/faya-breach/ep05/shorts/short-3.jpg";
+import s54 from "../assets/faya-breach/ep05/shorts/short-4.jpg";
 export interface Scene {
   key: string;
   number: string;
@@ -115,6 +124,26 @@ export const scenes: Scene[] = [
     after: "What changed?",
     hotspot: [0.36, 0.62],
   },
+  {
+    key: "75-cents",
+    number: "05",
+    label: "The 75 cents",
+    base: lab,
+    baseAlt:
+      "An empty computer lab with green-screen terminals and red chairs at dusk.",
+    clue: printer,
+    clueAlt: "A dot-matrix printer feeding a long fold of green-bar paper.",
+    inset: ledger,
+    insetAlt:
+      "A blank sheet of fanfold paper with a red pencil and a few lines of tiny figures.",
+    strip: clerk,
+    stripAlt:
+      "A dark-haired man in round glasses studies a printout in front of a green terminal.",
+    before: "Find the missing 75 cents.",
+    after: "Who was the bill for?",
+    // On the glowing terminal screen: the clue the printer then explains.
+    hotspot: [0.31, 0.47],
+  },
 ];
 export const episodeArt = [
   { label: "The heist", cover: cover1, shorts: [s11, s12, s13, s14] },
@@ -143,6 +172,17 @@ export const episodeArt = [
       "Illustrated cover: a twenty-dollar note. The ATM said yes, who approved it?",
       "Illustrated cover: stacks of cash. $2.4 million, how many account numbers?",
       "Illustrated cover: cash in a suitcase on a phone. The $800,000 photo, who took it?",
+    ],
+  },
+  {
+    label: "The 75 cents",
+    cover: cover5,
+    shorts: [s51, s52, s53, s54],
+    shortAlts: [
+      "Illustrated cover: a man on the telephone above an FBI agent. The FBI call, over 75 cents?",
+      "Illustrated cover: a dot-matrix printer above a man at a green terminal. The printer trap, how do you catch a hacker?",
+      "Illustrated cover: a pager beside a coffee mug above a woman in a yellow jumper. The pager, what kept him online?",
+      "Illustrated cover: an envelope in a letterbox above a typewriter. The letter, who was it for?",
     ],
   },
 ];

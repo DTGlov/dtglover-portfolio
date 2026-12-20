@@ -56,6 +56,17 @@ Episode 3 art is approved by David for the public portfolio. Earlier clearance n
 | …/YouTube_Release_v01/03_Short_2/02_The_ATM_Said_Yes_Cover.png | faya-breach/ep04/shorts/short-2.jpg | 1080x1920 | PNG→JPEG q92 | Episode 4 Short 2 cover | ba4d51186757 |
 | …/YouTube_Release_v01/04_Short_3/03_One_Account_Number_Cover.png | faya-breach/ep04/shorts/short-3.jpg | 1080x1920 | PNG→JPEG q92 | Episode 4 Short 3 cover | b13a6fbc4d33 |
 | …/YouTube_Release_v01/05_Short_4/04_The_800000_Photo_Cover.png | faya-breach/ep04/shorts/short-4.jpg | 1080x1920 | PNG→JPEG q92 | Episode 4 Short 4 cover | 74e587375184 |
+| …/FBR-005_THE_CUCKOOS_EGG/Opening_v01/Art/clerk.png | faya-breach/ep05/clerk.webp | 1672x941 | full frame; PNG→WebP q94 | Episode 5 scene art, approved for public portfolio by David (30 Dec 2026 release) | 96bd2813e613 |
+| …/FBR-005_THE_CUCKOOS_EGG/Opening_v01/Art/disk.png | faya-breach/ep05/disk.webp | 1672x941 | full frame; PNG→WebP q94 | Episode 5 scene art, approved for public portfolio by David (30 Dec 2026 release) | 34b039e1d491 |
+| …/FBR-005_THE_CUCKOOS_EGG/Opening_v01/Art/dusk.png | faya-breach/ep05/dusk.webp | 1672x941 | full frame; PNG→WebP q94 | Episode 5 scene art, approved for public portfolio by David (30 Dec 2026 release) | edbbf903045a |
+| …/FBR-005_THE_CUCKOOS_EGG/Opening_v01/Art/lab.png | faya-breach/ep05/lab.webp | 1672x941 | full frame; PNG→WebP q94 | Episode 5 scene art, approved for public portfolio by David (30 Dec 2026 release) | 2f7d636d4cee |
+| …/FBR-005_THE_CUCKOOS_EGG/Opening_v01/Art/ledger.png | faya-breach/ep05/ledger.webp | 1672x941 | full frame; PNG→WebP q94 | Episode 5 scene art, approved for public portfolio by David (30 Dec 2026 release) | 4dd4e85350b8 |
+| …/FBR-005_THE_CUCKOOS_EGG/Opening_v01/Art/printer.png | faya-breach/ep05/printer.webp | 1672x941 | full frame; PNG→WebP q94 | Episode 5 scene art, approved for public portfolio by David (30 Dec 2026 release) | 0262aa2b76d7 |
+| …/YouTube_Release_v01/01_Episode/FBR-005_75_Cents_Final.jpg | faya-breach/ep05/thumbnail.jpg | 1280x720 | unchanged | Episode 5 cover | 18445858ab49 |
+| …/YouTube_Release_v01/02_Short_1/01_The_FBI_Call_Cover.png | faya-breach/ep05/shorts/short-1.jpg | 1080x1920 | PNG→JPEG q92 | Episode 5 Short 1 cover | ca33409ba9e2 |
+| …/YouTube_Release_v01/03_Short_2/02_The_Printer_Trap_Cover.png | faya-breach/ep05/shorts/short-2.jpg | 1080x1920 | PNG→JPEG q92 | Episode 5 Short 2 cover | 90d9dd23db85 |
+| …/YouTube_Release_v01/04_Short_3/03_The_Pager_Cover.png | faya-breach/ep05/shorts/short-3.jpg | 1080x1920 | PNG→JPEG q92 | Episode 5 Short 3 cover | 3bcf2f871c56 |
+| …/YouTube_Release_v01/05_Short_4/04_The_Letter_Cover.png | faya-breach/ep05/shorts/short-4.jpg | 1080x1920 | PNG→JPEG q92 | Episode 5 Short 4 cover | 4ebfa1c18da5 |
 
 ## Website framing
 

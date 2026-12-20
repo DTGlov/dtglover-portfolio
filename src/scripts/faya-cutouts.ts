@@ -118,20 +118,12 @@ if (page) {
   const slots = Array.from(
     page.querySelectorAll<HTMLElement>("[data-comic-page]"),
   );
-  const blueprints = slots.map((slot) => slot.cloneNode(true) as HTMLElement);
   const sizeSpread = () => {
-    const count = Math.max(
-      1,
-      Math.ceil(page.getBoundingClientRect().height / 1000),
+    // Stretch the existing slots for taller pages; never clone beyond the markup cap.
+    const count = Math.min(
+      slots.length,
+      Math.max(1, Math.ceil(page.getBoundingClientRect().height / 1000)),
     );
-    while (slots.length < count) {
-      const slot = blueprints[slots.length % blueprints.length].cloneNode(
-        true,
-      ) as HTMLElement;
-      layer.querySelector(".faya-comic-ink")!.append(slot);
-      slots.push(slot);
-      nearby.observe(slot);
-    }
     slots.forEach((slot, index) => {
       slot.hidden = index >= count;
     });
