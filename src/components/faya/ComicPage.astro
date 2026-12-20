@@ -16,32 +16,40 @@ import securityKey from "../../assets/faya-breach/ep03/key.webp";
 import night from "../../assets/faya-breach/ep03/night.webp";
 import atmEyes from "../../assets/faya-breach/ep04/eyes.webp";
 import street from "../../assets/faya-breach/ep04/street.webp";
-// All 28 public plates, interleaved so neighbouring panels tell different stories.
+import disk from "../../assets/faya-breach/ep05/disk.webp";
+import dusk from "../../assets/faya-breach/ep05/dusk.webp";
+// All 34 public plates, interleaved so neighbouring panels tell different stories.
 const plates = [
   scenes[0].base,
   scenes[1].base,
   scenes[2].base,
   scenes[3].base,
+  scenes[4].base,
   scenes[0].clue,
   scenes[1].clue,
   scenes[2].clue,
   scenes[3].clue,
+  scenes[4].clue,
   scenes[0].inset,
   scenes[1].inset,
   scenes[2].inset,
   scenes[3].inset,
+  scenes[4].inset,
   key,
   scenes[1].macro!,
   desk,
   scenes[3].strip!,
+  scenes[4].strip!,
   phone,
   hand,
   securityKey,
   atmEyes,
+  disk,
   reading,
   pass,
   night,
   street,
+  dusk,
   server,
   ship,
   shock,
@@ -55,7 +63,16 @@ const captions = [
   "FOLLOW THE EVIDENCE.",
   "LOOK CLOSER.",
   "WATCH THE BAG.",
+  "FIND THE MISSING 75 CENTS.",
 ];
+// Eight pages, all plates once, and a fixed markup budget below 36 panels.
+const pages = captions.map((caption, page) => ({
+  caption,
+  plates: plates.slice(
+    Math.ceil((page * plates.length) / captions.length),
+    Math.ceil(((page + 1) * plates.length) / captions.length),
+  ),
+}));
 ---
 
 <div
@@ -64,15 +81,19 @@ const captions = [
   style={`--cut:${cutoutPolygon(0)};--comic-pages:${captions.length}`}
 >
   <div class="faya-comic-ink">
-    {captions.map((caption, page) => (
+    {pages.map(({ caption, plates: pagePlates }) => (
       <div class="faya-comic-page" data-comic-page>
         <!-- Templates prevent even native lazy-loading's distant prefetch. -->
         <template>
-          <div class="faya-comic-panels">
-            {Array.from({ length: 5 }, (_, panel) => (
+          <div
+            class="faya-comic-panels"
+            data-panel-count={pagePlates.length}
+            style={`--panel-count:${pagePlates.length}`}
+          >
+            {pagePlates.map((plate, panel) => (
               <figure class="faya-comic-panel">
                 <Image
-                  src={plates[(page * 5 + panel) % plates.length]}
+                  src={plate}
                   alt=""
                   width={800}
                   loading="lazy"
