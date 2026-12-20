@@ -97,6 +97,22 @@ Episode 3 art is approved by David for the public portfolio. Earlier clearance n
 | …/YouTube_Release_v01/03_Short_2/02_The_Pizza_Order_Cover.png | faya-breach/ep07/shorts/short-2.jpg | 1080x1920 | PNG→JPEG q92 | Episode 7 Short 2 cover | d0752457239d |
 | …/YouTube_Release_v01/04_Short_3/03_The_Skateboard_Bag_Cover.png | faya-breach/ep07/shorts/short-3.jpg | 1080x1920 | PNG→JPEG q92 | Episode 7 Short 3 cover | 5af52adfaa21 |
 | …/YouTube_Release_v01/05_Short_4/04_The_Bank_Escape_Cover.png | faya-breach/ep07/shorts/short-4.jpg | 1080x1920 | PNG→JPEG q92 | Episode 7 Short 4 cover | 83b498b8bb82 |
+| …/FBR-008_THE_TWITTER_HEIST/Opening_v01/Art/chair.png | faya-breach/ep08/chair.webp | 1672x941 | full frame; PNG→WebP q94 | Episode 8 scene art, approved for public portfolio by David (8 Jan 2027 release) | 2d81285fdb00 |
+| …/FBR-008_THE_TWITTER_HEIST/Opening_v01/Art/city.png | faya-breach/ep08/city.webp | 1672x941 | full frame; PNG→WebP q94 | Episode 8 scene art, approved for public portfolio by David (8 Jan 2027 release) | 4f6076c0bcfd |
+| …/FBR-008_THE_TWITTER_HEIST/Opening_v01/Art/desk.png | faya-breach/ep08/desk.webp | 1672x941 | full frame; PNG→WebP q94 | Episode 8 scene art, approved for public portfolio by David (8 Jan 2027 release) | 8d5f0beb347d |
+| …/FBR-008_THE_TWITTER_HEIST/Opening_v01/Art/keys.png | faya-breach/ep08/keys.webp | 1672x941 | full frame; PNG→WebP q94 | Episode 8 scene art, approved for public portfolio by David (8 Jan 2027 release) | 3a9358251272 |
+| …/FBR-008_THE_TWITTER_HEIST/Opening_v01/Art/laptop.png | faya-breach/ep08/laptop.webp | 1672x941 | full frame; PNG→WebP q94 | Episode 8 scene art, approved for public portfolio by David (8 Jan 2027 release) | 1293aa306fc7 |
+| …/FBR-008_THE_TWITTER_HEIST/Opening_v01/Art/offer.png | faya-breach/ep08/offer.webp | 1672x941 | full frame; PNG→WebP q94 | Episode 8 scene art, approved for public portfolio by David (8 Jan 2027 release) | dc81aae24560 |
+| …/FBR-008_THE_TWITTER_HEIST/Opening_v01/Art/room.png | faya-breach/ep08/room.webp | 1672x941 | full frame; PNG→WebP q94 | Episode 8 scene art, approved for public portfolio by David (8 Jan 2027 release) | e677df2bea64 |
+| …/FBR-008_THE_TWITTER_HEIST/Opening_v01/Art/tampa.png | faya-breach/ep08/tampa.webp | 1672x941 | full frame; PNG→WebP q94 | Episode 8 scene art, approved for public portfolio by David (8 Jan 2027 release) | 3341339c23bf |
+| …/FBR-008_THE_TWITTER_HEIST/Opening_v01/Art/tap.png | faya-breach/ep08/tap.webp | 1672x941 | full frame; PNG→WebP q94 | Episode 8 scene art, approved for public portfolio by David (8 Jan 2027 release) | 0452c77565da |
+| …/FBR-008_THE_TWITTER_HEIST/Opening_v01/Art/tick.png | faya-breach/ep08/tick.webp | 1672x941 | full frame; PNG→WebP q94 | Episode 8 scene art, approved for public portfolio by David (8 Jan 2027 release) | bd6f0c77b0ef |
+| …/FBR-008_THE_TWITTER_HEIST/Opening_v01/Art/train.png | faya-breach/ep08/train.webp | 1672x941 | full frame; PNG→WebP q94 | Episode 8 scene art, approved for public portfolio by David (8 Jan 2027 release) | 48c123d7b662 |
+| …/YouTube_Release_v01/01_Episode/FBR-008_Who_Typed_It_Final.jpg | faya-breach/ep08/thumbnail.jpg | 1280x720 | unchanged | Episode 8 cover | 2196de9a39c0 |
+| …/YouTube_Release_v01/02_Short_1/01_Who_Was_Tweeting_From_Musk_Gates_and_Obamas_Accounts_Cover.png | faya-breach/ep08/shorts/short-1.jpg | 1080x1920 | PNG→JPEG q92 | Episode 8 Short 1 cover | f0946f7deba6 |
+| …/YouTube_Release_v01/03_Short_2/02_The_Tornado_Warning_Cover.png | faya-breach/ep08/shorts/short-2.jpg | 1080x1920 | PNG→JPEG q92 | Episode 8 Short 2 cover | e38b2f1397cf |
+| …/YouTube_Release_v01/04_Short_3/03_One_Letter_Twitter_Names_Cover.png | faya-breach/ep08/shorts/short-3.jpg | 1080x1920 | PNG→JPEG q92 | Episode 8 Short 3 cover | 4a9dd2b510cb |
+| …/YouTube_Release_v01/05_Short_4/04_The_Blue_Check_Was_Real_Cover.png | faya-breach/ep08/shorts/short-4.jpg | 1080x1920 | PNG→JPEG q92 | Episode 8 Short 4 cover | 6e0a169f08ca |
 
 ## Website framing
 

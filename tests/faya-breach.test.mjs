@@ -34,6 +34,7 @@ test("every episode unlocks only at its authorised instant", () => {
     ["FBR-005", "2026-12-30T16:00:00+00:00"],
     ["FBR-006", "2027-01-02T16:00:00+00:00"],
     ["FBR-007", "2027-01-05T16:00:00+00:00"],
+    ["FBR-008", "2027-01-08T16:00:00+00:00"],
   ];
   assert.deepEqual(
     episodes.map((item) => [item.id, item.publishAt]),
@@ -186,7 +187,7 @@ test("dist guard rejects private paths and AppleDouble filenames", () => {
 
 test("Shorts carry their 16:00 GMT schedule but never unlock Watch without a URL", () => {
   const times = episodes.flatMap((ep) => ep.shorts.map((s) => s.publishAt));
-  assert.equal(times.length, 28);
+  assert.equal(times.length, 32);
   assert.deepEqual(times, [
     "2026-12-19T16:00:00+00:00",
     "2026-12-22T16:00:00+00:00",
@@ -216,6 +217,10 @@ test("Shorts carry their 16:00 GMT schedule but never unlock Watch without a URL
     "2027-01-08T16:00:00+00:00",
     "2027-01-11T16:00:00+00:00",
     "2027-01-14T16:00:00+00:00",
+    "2027-01-08T16:00:00+00:00",
+    "2027-01-10T16:00:00+00:00",
+    "2027-01-13T16:00:00+00:00",
+    "2027-01-16T16:00:00+00:00",
   ]);
   const afterAll = new Date("2027-01-31T00:00:00Z");
   // Only FBR-001-S1 has been confirmed live (David, 19 Dec 2026).
@@ -287,7 +292,7 @@ test("velocity tilt is limited to six degrees and preserves the scissor vertices
   assert.equal(cutoutPolygon(0, 6).match(/var\(--mx\)/g).length, 9);
 });
 
-test("dist guard allows exactly the seven approved episode URLs plus the confirmed live Short, nothing else", () => {
+test("dist guard allows exactly the eight approved episode URLs plus the confirmed live Short, nothing else", () => {
   const approved = [
     "https://youtu.be/9QhW_kqJn1k",
     "https://youtu.be/K3QxGHDY4yc",
@@ -296,6 +301,7 @@ test("dist guard allows exactly the seven approved episode URLs plus the confirm
     "https://youtu.be/wgq51KE0iOc",
     "https://youtu.be/YKUDpKP9hrY",
     "https://youtu.be/jP81qyYhAbQ",
+    "https://youtu.be/aNPIaxiV1lU",
   ];
   assert.deepEqual(
     episodes.map((episode) => episode.youtubeUrl),
@@ -367,6 +373,8 @@ test("case board defaults to newest Watch, otherwise earliest upcoming", () => {
     new Date("2027-01-02T16:00:00Z"),
     new Date("2027-01-05T15:59:59Z"),
     new Date("2027-01-05T16:00:00Z"),
+    new Date("2027-01-08T15:59:59Z"),
+    new Date("2027-01-08T16:00:00Z"),
   ]) {
     const views = episodes.map((item) => ({
       key: item.id,

@@ -16,9 +16,17 @@ import board from "../../assets/faya-breach/ep06/board.webp";
 import corridor from "../../assets/faya-breach/ep06/corridor.webp";
 import brother from "../../assets/faya-breach/ep07/brother.webp";
 import captives from "../../assets/faya-breach/ep07/captives.webp";
-// Deterministic round-robin: all scene plates first, then two supporting plates
-// per episode, capped at 40. Seven episodes contribute 26 scene + 14 supporting
-// plates; interleaving keeps neighbours from different episodes, even across pages.
+import twitterCity from "../../assets/faya-breach/ep08/city.webp";
+import twitterDesk from "../../assets/faya-breach/ep08/desk.webp";
+import twitterLaptop from "../../assets/faya-breach/ep08/laptop.webp";
+import twitterRoom from "../../assets/faya-breach/ep08/room.webp";
+import twitterTap from "../../assets/faya-breach/ep08/tap.webp";
+import twitterTick from "../../assets/faya-breach/ep08/tick.webp";
+import twitterTrain from "../../assets/faya-breach/ep08/train.webp";
+// Deterministic round-robin: all scene plates first, then selected supporting
+// plates. Eight episodes contribute 30 scene + 21 supporting plates (51 total):
+// two supports for Episodes 1–7 and all seven remaining Episode 8 plates.
+// Interleave each group in episode order; retain all eleven Episode 8 plates.
 const supporting = [
   [key, phone],
   [hand, pass],
@@ -27,6 +35,15 @@ const supporting = [
   [disk, dusk],
   [board, corridor],
   [brother, captives],
+  [
+    twitterCity,
+    twitterDesk,
+    twitterLaptop,
+    twitterRoom,
+    twitterTap,
+    twitterTick,
+    twitterTrain,
+  ],
 ];
 const scenePlates = scenes.map((scene) =>
   [scene.base, scene.clue, scene.inset, scene.strip ?? scene.macro].filter(
@@ -40,7 +57,7 @@ const interleave = <T,>(groups: T[][]): T[] =>
   ).flat();
 const plates = [...interleave(scenePlates), ...interleave(supporting)].slice(
   0,
-  40,
+  51,
 );
 const captions = [
   "FRIDAY. NOTHING.",

@@ -242,6 +242,26 @@ export const episodes: Episode[] = [
       ],
     ]),
   },
+  {
+    id: "FBR-008",
+    number: "08",
+    title: "How a 17-Year-Old Hacked Twitter’s Most Powerful Accounts",
+    hook: "Elon Musk, Bill Gates and Barack Obama appeared to make the same offer on Twitter. Send Bitcoin and get twice as much back. The accounts were real. Who was writing the tweets?",
+    status: "scheduled",
+    youtubeUrl: "https://youtu.be/aNPIaxiV1lU",
+    publishAt: "2027-01-08T16:00:00+00:00",
+    verifiedPublic: false,
+    autoRelease: true,
+    shorts: shorts("FBR-008", [
+      ["Who Was Tweeting From Musk, Gates and Obama’s Accounts?", "2027-01-08"],
+      [
+        "Why Couldn’t the Weather Service Tweet a Tornado Warning?",
+        "2027-01-10",
+      ],
+      ["Why Were One-Letter Twitter Names Worth Thousands?", "2027-01-13"],
+      ["The Blue Check Was Real. So Why Was It a Scam?", "2027-01-16"],
+    ]),
+  },
 ];
 export function releaseWarnings(items: ReleaseItem[]): string[] {
   return items.flatMap((item) => [
