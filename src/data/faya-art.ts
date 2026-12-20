@@ -60,6 +60,15 @@ import s71 from "../assets/faya-breach/ep07/shorts/short-1.jpg";
 import s72 from "../assets/faya-breach/ep07/shorts/short-2.jpg";
 import s73 from "../assets/faya-breach/ep07/shorts/short-3.jpg";
 import s74 from "../assets/faya-breach/ep07/shorts/short-4.jpg";
+import tampa from "../assets/faya-breach/ep08/tampa.webp";
+import chair from "../assets/faya-breach/ep08/chair.webp";
+import offer from "../assets/faya-breach/ep08/offer.webp";
+import keys from "../assets/faya-breach/ep08/keys.webp";
+import cover8 from "../assets/faya-breach/ep08/thumbnail.jpg";
+import s81 from "../assets/faya-breach/ep08/shorts/short-1.jpg";
+import s82 from "../assets/faya-breach/ep08/shorts/short-2.jpg";
+import s83 from "../assets/faya-breach/ep08/shorts/short-3.jpg";
+import s84 from "../assets/faya-breach/ep08/shorts/short-4.jpg";
 export interface Scene {
   key: string;
   number: string;
@@ -201,6 +210,26 @@ export const scenes: Scene[] = [
     // Plate coordinates: the glass front remains clear of inset and caption.
     hotspot: [0.45, 0.42],
   },
+  {
+    key: "twitter-heist",
+    number: "08",
+    label: "The Twitter heist",
+    base: tampa,
+    baseAlt:
+      "A quiet Tampa street at dusk: palm trees, stucco houses and a storm building over the skyline.",
+    clue: chair,
+    clueAlt:
+      "A dark bedroom: an empty desk chair facing a glowing monitor, a backpack against the desk.",
+    inset: offer,
+    insetAlt:
+      "A phone on a wooden desk shows a post with a large Bitcoin coin.",
+    strip: keys,
+    stripAlt: "A typist’s hands on a keyboard in blue light.",
+    before: "Three real accounts.",
+    after: "Who was typing?",
+    // Plate coordinates: the cyan window of the middle house.
+    hotspot: [0.41, 0.68],
+  },
 ];
 export const episodeArt = [
   { label: "The heist", cover: cover1, shorts: [s11, s12, s13, s14] },
@@ -262,6 +291,20 @@ export const episodeArt = [
       "Illustrated cover: a delivery man holding stacked pizza boxes above the same man at a desk. The pizza order, who ate it?",
       "Illustrated cover: a woman at a window watching a television with a dog beside it. She knew that bag, what did she see on TV?",
       "Illustrated cover: a hand holding a mobile phone outside Banco Río above masked police in a patrol car. The guard called, how did they get out?",
+    ],
+  },
+
+  {
+    label: "The Twitter heist",
+    cover: cover8,
+    coverAlt:
+      "Illustrated cover: the words Who typed it? beside a laptop listing Elon Musk, Bill Gates and Barack Obama with blue verified ticks, above a typist’s hands.",
+    shorts: [s81, s82, s83, s84],
+    shortAlts: [
+      "Illustrated cover: a phone showing a Bitcoin coin above a typist’s hands. Three real accounts, who was typing?",
+      "Illustrated cover: a storm cloud over a cornfield and a silo, a laptop at the edge of the frame. Tornado warning, why couldn’t they tweet?",
+      "Illustrated cover: a single letter W on a card beside a coffee cup. One letter, worth thousands?",
+      "Illustrated cover: a blue verified tick on a profile, above a man in a red shirt looking at his phone. The blue tick, what did it prove?",
     ],
   },
 ];
