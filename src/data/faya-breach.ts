@@ -199,6 +199,29 @@ export const episodes: Episode[] = [
       ["The Letter Addressed to a Woman Who Never Existed", "2027-01-10"],
     ]),
   },
+  {
+    id: "FBR-006",
+    number: "06",
+    title: "The Cryptoqueen and the $4 Billion OneCoin Scam",
+    hook: "Ruja Ignatova boarded a flight from Sofia to Athens in October 2017. She disappeared from public view. Back on OneCoin’s website, the price kept going up. Who was setting it?",
+    status: "scheduled",
+    youtubeUrl: "https://youtu.be/YKUDpKP9hrY",
+    publishAt: "2027-01-02T16:00:00+00:00",
+    verifiedPublic: false,
+    autoRelease: true,
+    shorts: shorts("FBR-006", [
+      [
+        "The Cryptoqueen Vanished. Why Did OneCoin’s Price Keep Rising?",
+        "2027-01-02",
+      ],
+      ["Did You Just Make £900 on a Concert Ticket?", "2027-01-05"],
+      ["The Two Words in OneCoin’s Spreadsheet", "2027-01-08"],
+      [
+        "What Did the Cryptoqueen Write Three Years Before She Vanished?",
+        "2027-01-10",
+      ],
+    ]),
+  },
 ];
 export function releaseWarnings(items: ReleaseItem[]): string[] {
   return items.flatMap((item) => [

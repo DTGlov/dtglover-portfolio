@@ -18,42 +18,58 @@ import atmEyes from "../../assets/faya-breach/ep04/eyes.webp";
 import street from "../../assets/faya-breach/ep04/street.webp";
 import disk from "../../assets/faya-breach/ep05/disk.webp";
 import dusk from "../../assets/faya-breach/ep05/dusk.webp";
-// All 34 public plates, interleaved so neighbouring panels tell different stories.
+import board from "../../assets/faya-breach/ep06/board.webp";
+import corridor from "../../assets/faya-breach/ep06/corridor.webp";
+import crowd from "../../assets/faya-breach/ep06/crowd.webp";
+import folder from "../../assets/faya-breach/ep06/folder.webp";
+import plane from "../../assets/faya-breach/ep06/plane.webp";
+import wheels from "../../assets/faya-breach/ep06/wheels.webp";
+// All 44 public plates, interleaved so neighbouring panels tell different stories.
 const plates = [
   scenes[0].base,
   scenes[1].base,
   scenes[2].base,
   scenes[3].base,
   scenes[4].base,
+  scenes[5].base,
   scenes[0].clue,
   scenes[1].clue,
   scenes[2].clue,
   scenes[3].clue,
   scenes[4].clue,
+  scenes[5].clue,
   scenes[0].inset,
   scenes[1].inset,
   scenes[2].inset,
   scenes[3].inset,
   scenes[4].inset,
+  scenes[5].inset,
   key,
   scenes[1].macro!,
   desk,
   scenes[3].strip!,
   scenes[4].strip!,
+  scenes[5].strip!,
   phone,
   hand,
   securityKey,
   atmEyes,
   disk,
+  board,
   reading,
   pass,
   night,
   street,
   dusk,
+  corridor,
   server,
+  crowd,
   ship,
+  folder,
   shock,
+  plane,
   yard,
+  wheels,
 ];
 const captions = [
   "FRIDAY. NOTHING.",
@@ -64,8 +80,10 @@ const captions = [
   "LOOK CLOSER.",
   "WATCH THE BAG.",
   "FIND THE MISSING 75 CENTS.",
+  "SHE LEFT. THE PRICE DIDN’T.",
+  "WHO WAS SETTING IT?",
 ];
-// Eight pages, all plates once, and a fixed markup budget below 36 panels.
+// Ten pages, all plates once: a fixed cap of 44 lazy panels in inert templates.
 const pages = captions.map((caption, page) => ({
   caption,
   plates: plates.slice(

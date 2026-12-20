@@ -41,11 +41,11 @@ Edit `src/data/faya-breach.ts`. Each episode and Short has its own HTTPS YouTube
 
 ### Timed release
 
-David authorised automatic release for the five episodes: Bangladesh Bank on **19 December 2026 at 16:00 GMT**, Maersk on **20 December 2026 at 16:00 GMT**, the dark web takeover on **25 December 2026 at 16:00 GMT**, the ATM cash-out on **28 December 2026 at 16:00 GMT**, and The Cuckoo’s Egg on **30 December 2026 at 16:00 GMT**. Their `autoRelease: true` setting makes the build clock render Watch once due. In an already-built page, a small client timer creates the Watch link at the specified instant, including after a sleeping tab resumes. It uses the visitor's device clock and makes no network request to verify YouTube availability. The scheduled URLs are intentionally present in data attributes for these authorised items.
+David authorised automatic release for the six episodes: Bangladesh Bank on **19 December 2026 at 16:00 GMT**, Maersk on **20 December 2026 at 16:00 GMT**, the dark web takeover on **25 December 2026 at 16:00 GMT**, the ATM cash-out on **28 December 2026 at 16:00 GMT**, The Cuckoo’s Egg on **30 December 2026 at 16:00 GMT**, and The Cryptoqueen on **2 January 2027 at 16:00 GMT**. Their `autoRelease: true` setting makes the build clock render Watch once due. In an already-built page, a small client timer creates the Watch link at the specified instant, including after a sleeping tab resumes. It uses the visitor's device clock and makes no network request to verify YouTube availability. The scheduled URLs are intentionally present in data attributes for these authorised items.
 
-Without JavaScript, visitors see Coming soon until the next rebuild after release. To add a release later, enter a direct `https://youtu.be/…`, `https://www.youtube.com/watch?v=…` or YouTube Shorts URL and an ISO time with a timezone (for example `2026-12-22T16:00:00+00:00`), explicitly enable `autoRelease` if desired, and rebuild. Items without this opt-in continue to require `verifiedPublic`. All 20 Shorts have their schedule (19 Dec 2026 to 10 Jan 2027, 16:00 GMT). FBR-001-S1 is live (`https://youtube.com/shorts/pGiQdkw6gCM`, no tracking query); the others have no URLs yet and remain Coming soon even after their dates. Publishing a Short later requires David’s URL approval, updating the guard’s explicit allowlist, and opting into timed release or marking it verified public.
+Without JavaScript, visitors see Coming soon until the next rebuild after release. To add a release later, enter a direct `https://youtu.be/…`, `https://www.youtube.com/watch?v=…` or YouTube Shorts URL and an ISO time with a timezone (for example `2026-12-22T16:00:00+00:00`), explicitly enable `autoRelease` if desired, and rebuild. Items without this opt-in continue to require `verifiedPublic`. All 24 Shorts have their schedule (19 Dec 2026 to 10 Jan 2027, 16:00 GMT). FBR-001-S1 is live (`https://youtube.com/shorts/pGiQdkw6gCM`, no tracking query); the others have no URLs yet and remain Coming soon even after their dates. Publishing a Short later requires David’s URL approval, updating the guard’s explicit allowlist, and opting into timed release or marking it verified public.
 
-All dates below are at **16:00 GMT**. The five films have authorised URLs and automatic release enabled; FBR-001-S1 is the only live Short.
+All dates below are at **16:00 GMT**. The six films have authorised URLs and automatic release enabled; FBR-001-S1 is the only live Short.
 
 | ID         | Title                                                       | Date       |
 | ---------- | ----------------------------------------------------------- | ---------- |
@@ -74,6 +74,11 @@ All dates below are at **16:00 GMT**. The five films have authorised URLs and au
 | FBR-005-S2 | How Do You Catch a Hacker With a Printer?                  | 2027-01-02 |
 | FBR-005-S3 | How a Pager Inspired a Trap for a Hacker                   | 2027-01-07 |
 | FBR-005-S4 | The Letter Addressed to a Woman Who Never Existed          | 2027-01-10 |
+| FBR-006    | The Cryptoqueen and the $4 Billion OneCoin Scam | 2027-01-02 |
+| FBR-006-S1 | The Cryptoqueen Vanished. Why Did OneCoin’s Price Keep Rising? | 2027-01-02 |
+| FBR-006-S2 | Did You Just Make £900 on a Concert Ticket? | 2027-01-05 |
+| FBR-006-S3 | The Two Words in OneCoin’s Spreadsheet | 2027-01-08 |
+| FBR-006-S4 | What Did the Cryptoqueen Write Three Years Before She Vanished? | 2027-01-10 |
 
 Use Node 22, then run:
 
@@ -85,4 +90,6 @@ npm run build # includes the output privacy guard
 rg -n '/Volumes/|file://|faya-breach-local' dist
 ```
 
-The guard accepts exactly the five authorised episode URLs plus the confirmed live Short and rejects other YouTube URLs, private paths and AppleDouble filenames. Do not import the raw catalogue into client code. `publicEpisodes()` supplies render-safe views. All five chapters and their public art are included in production; Episodes 3, 4 and 5 were approved by David for the public site. Asset provenance and display crops are recorded in `src/assets/faya-breach/SOURCES.md`.
+The guard accepts exactly the six authorised episode URLs plus the confirmed live Short and rejects other YouTube URLs, private paths and AppleDouble filenames. Do not import the raw catalogue into client code. `publicEpisodes()` supplies render-safe views. All six chapters and their public art are included in production; Episodes 3–6 were approved by David for the public site. Asset provenance and display crops are recorded in `src/assets/faya-breach/SOURCES.md`.
+
+The decorative spread contains all 44 public plates across ten page slots, with inert templates and lazy images keeping offscreen work bounded. Neighbouring plates come from different episodes.

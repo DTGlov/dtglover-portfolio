@@ -42,6 +42,15 @@ import s51 from "../assets/faya-breach/ep05/shorts/short-1.jpg";
 import s52 from "../assets/faya-breach/ep05/shorts/short-2.jpg";
 import s53 from "../assets/faya-breach/ep05/shorts/short-3.jpg";
 import s54 from "../assets/faya-breach/ep05/shorts/short-4.jpg";
+import gate from "../assets/faya-breach/ep06/gate.webp";
+import kitchen from "../assets/faya-breach/ep06/kitchen.webp";
+import laptop from "../assets/faya-breach/ep06/laptop.webp";
+import queenEyes from "../assets/faya-breach/ep06/eyes.webp";
+import cover6 from "../assets/faya-breach/ep06/thumbnail.jpg";
+import s61 from "../assets/faya-breach/ep06/shorts/short-1.jpg";
+import s62 from "../assets/faya-breach/ep06/shorts/short-2.jpg";
+import s63 from "../assets/faya-breach/ep06/shorts/short-3.jpg";
+import s64 from "../assets/faya-breach/ep06/shorts/short-4.jpg";
 export interface Scene {
   key: string;
   number: string;
@@ -144,6 +153,25 @@ export const scenes: Scene[] = [
     // On the glowing terminal screen: the clue the printer then explains.
     hotspot: [0.31, 0.47],
   },
+  {
+    key: "cryptoqueen",
+    number: "06",
+    label: "The Cryptoqueen",
+    base: gate,
+    baseAlt:
+      "A bright Sofia airport lounge: rows of empty blue seats, one red seat, an airliner on the apron.",
+    clue: kitchen,
+    clueAlt:
+      "A rainy Scottish kitchen: a laptop open on a wooden table beside a red mug and a framed photo.",
+    inset: laptop,
+    insetAlt: "A laptop with a blank teal screen on a kitchen table.",
+    strip: queenEyes,
+    stripAlt:
+      "A woman in red-framed glasses studies a green screen, her eyes tense.",
+    before: "She left. The price didn’t.",
+    after: "Who was setting it?",
+    hotspot: [0.57, 0.47],
+  },
 ];
 export const episodeArt = [
   { label: "The heist", cover: cover1, shorts: [s11, s12, s13, s14] },
@@ -183,6 +211,17 @@ export const episodeArt = [
       "Illustrated cover: a dot-matrix printer above a man at a green terminal. The printer trap, how do you catch a hacker?",
       "Illustrated cover: a pager beside a coffee mug above a woman in a yellow jumper. The pager, what kept him online?",
       "Illustrated cover: an envelope in a letterbox above a typewriter. The letter, who was it for?",
+    ],
+  },
+  {
+    label: "The Cryptoqueen",
+    cover: cover6,
+    shorts: [s61, s62, s63, s64],
+    shortAlts: [
+      "Illustrated cover: an airliner at a boarding bridge above a woman’s tense eyes. She vanished, what kept going up?",
+      "Illustrated cover: two concert tickets above a crowd facing a stage. £100 to £1,000, did you make £900?",
+      "Illustrated cover: a green spreadsheet cell reading Mined coins (real) with question marks above a woman’s eyes. Two words in OneCoin’s file.",
+      "Illustrated cover: an email from Ignatova to Greenwood above an airliner. The exit plan, what did she write?",
     ],
   },
 ];

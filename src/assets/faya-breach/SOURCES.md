@@ -67,6 +67,21 @@ Episode 3 art is approved by David for the public portfolio. Earlier clearance n
 | …/YouTube_Release_v01/03_Short_2/02_The_Printer_Trap_Cover.png | faya-breach/ep05/shorts/short-2.jpg | 1080x1920 | PNG→JPEG q92 | Episode 5 Short 2 cover | 90d9dd23db85 |
 | …/YouTube_Release_v01/04_Short_3/03_The_Pager_Cover.png | faya-breach/ep05/shorts/short-3.jpg | 1080x1920 | PNG→JPEG q92 | Episode 5 Short 3 cover | 3bcf2f871c56 |
 | …/YouTube_Release_v01/05_Short_4/04_The_Letter_Cover.png | faya-breach/ep05/shorts/short-4.jpg | 1080x1920 | PNG→JPEG q92 | Episode 5 Short 4 cover | 4ebfa1c18da5 |
+| …/FBR-006_THE_CRYPTOQUEEN/Opening_v01/Art/board.png | faya-breach/ep06/board.webp | 1672x941 | full frame; PNG→WebP q94 | Episode 6 scene art, approved for public portfolio by David (2 Jan 2027 release) | 62b0a04ec686 |
+| …/FBR-006_THE_CRYPTOQUEEN/Opening_v01/Art/corridor.png | faya-breach/ep06/corridor.webp | 1672x941 | full frame; PNG→WebP q94 | Episode 6 scene art, approved for public portfolio by David (2 Jan 2027 release) | 1769973dc56c |
+| …/FBR-006_THE_CRYPTOQUEEN/Opening_v01/Art/crowd.png | faya-breach/ep06/crowd.webp | 1672x941 | full frame; PNG→WebP q94 | Episode 6 scene art, approved for public portfolio by David (2 Jan 2027 release) | 3a0c0dc4b080 |
+| …/FBR-006_THE_CRYPTOQUEEN/Opening_v01/Art/eyes.png | faya-breach/ep06/eyes.webp | 1672x941 | full frame; PNG→WebP q94 | Episode 6 scene art, approved for public portfolio by David (2 Jan 2027 release) | e91de54b5f10 |
+| …/FBR-006_THE_CRYPTOQUEEN/Opening_v01/Art/folder.png | faya-breach/ep06/folder.webp | 1672x941 | full frame; PNG→WebP q94 | Episode 6 scene art, approved for public portfolio by David (2 Jan 2027 release) | 2b7ee132304e |
+| …/FBR-006_THE_CRYPTOQUEEN/Opening_v01/Art/gate.png | faya-breach/ep06/gate.webp | 1672x941 | full frame; PNG→WebP q94 | Episode 6 scene art, approved for public portfolio by David (2 Jan 2027 release) | e06c747066c4 |
+| …/FBR-006_THE_CRYPTOQUEEN/Opening_v01/Art/kitchen.png | faya-breach/ep06/kitchen.webp | 1672x941 | full frame; PNG→WebP q94 | Episode 6 scene art, approved for public portfolio by David (2 Jan 2027 release) | f8ed61f73898 |
+| …/FBR-006_THE_CRYPTOQUEEN/Opening_v01/Art/laptop.png | faya-breach/ep06/laptop.webp | 1672x941 | full frame; PNG→WebP q94 | Episode 6 scene art, approved for public portfolio by David (2 Jan 2027 release) | 3ededea93bc5 |
+| …/FBR-006_THE_CRYPTOQUEEN/Opening_v01/Art/plane.png | faya-breach/ep06/plane.webp | 1672x941 | full frame; PNG→WebP q94 | Episode 6 scene art, approved for public portfolio by David (2 Jan 2027 release) | ed9e411c0778 |
+| …/FBR-006_THE_CRYPTOQUEEN/Opening_v01/Art/wheels.png | faya-breach/ep06/wheels.webp | 1672x941 | full frame; PNG→WebP q94 | Episode 6 scene art, approved for public portfolio by David (2 Jan 2027 release) | 87d6624c75c2 |
+| …/YouTube_Release_v01/01_Episode/FBR-006_She_Vanished_Final.jpg | faya-breach/ep06/thumbnail.jpg | 1280x720 | unchanged | Episode 6 cover | 9614b41a8fde |
+| …/YouTube_Release_v01/02_Short_1/01_The_Cryptoqueen_Vanished_Cover.png | faya-breach/ep06/shorts/short-1.jpg | 1080x1920 | PNG→JPEG q92 | Episode 6 Short 1 cover | 992d07138fef |
+| …/YouTube_Release_v01/03_Short_2/02_The_Spare_Ticket_Cover.png | faya-breach/ep06/shorts/short-2.jpg | 1080x1920 | PNG→JPEG q92 | Episode 6 Short 2 cover | 99ab3cbb1558 |
+| …/YouTube_Release_v01/04_Short_3/03_The_Spreadsheet_Cover.png | faya-breach/ep06/shorts/short-3.jpg | 1080x1920 | PNG→JPEG q92 | Episode 6 Short 3 cover | 8f6255c55357 |
+| …/YouTube_Release_v01/05_Short_4/04_The_Exit_Plan_Cover.png | faya-breach/ep06/shorts/short-4.jpg | 1080x1920 | PNG→JPEG q92 | Episode 6 Short 4 cover | 21b59c6e8d02 |
 
 ## Website framing
 
