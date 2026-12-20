@@ -32,6 +32,8 @@ test("every episode unlocks only at its authorised instant", () => {
     ["FBR-003", "2026-12-25T16:00:00+00:00"],
     ["FBR-004", "2026-12-28T16:00:00+00:00"],
     ["FBR-005", "2026-12-30T16:00:00+00:00"],
+    ["FBR-006", "2027-01-02T16:00:00+00:00"],
+    ["FBR-007", "2027-01-05T16:00:00+00:00"],
   ];
   assert.deepEqual(
     episodes.map((item) => [item.id, item.publishAt]),
@@ -184,7 +186,7 @@ test("dist guard rejects private paths and AppleDouble filenames", () => {
 
 test("Shorts carry their 16:00 GMT schedule but never unlock Watch without a URL", () => {
   const times = episodes.flatMap((ep) => ep.shorts.map((s) => s.publishAt));
-  assert.equal(times.length, 20);
+  assert.equal(times.length, 28);
   assert.deepEqual(times, [
     "2026-12-19T16:00:00+00:00",
     "2026-12-22T16:00:00+00:00",
@@ -206,6 +208,14 @@ test("Shorts carry their 16:00 GMT schedule but never unlock Watch without a URL
     "2027-01-02T16:00:00+00:00",
     "2027-01-07T16:00:00+00:00",
     "2027-01-10T16:00:00+00:00",
+    "2027-01-02T16:00:00+00:00",
+    "2027-01-05T16:00:00+00:00",
+    "2027-01-08T16:00:00+00:00",
+    "2027-01-10T16:00:00+00:00",
+    "2027-01-05T16:00:00+00:00",
+    "2027-01-08T16:00:00+00:00",
+    "2027-01-11T16:00:00+00:00",
+    "2027-01-14T16:00:00+00:00",
   ]);
   const afterAll = new Date("2027-01-31T00:00:00Z");
   // Only FBR-001-S1 has been confirmed live (David, 19 Dec 2026).
@@ -277,13 +287,15 @@ test("velocity tilt is limited to six degrees and preserves the scissor vertices
   assert.equal(cutoutPolygon(0, 6).match(/var\(--mx\)/g).length, 9);
 });
 
-test("dist guard allows exactly the five approved episode URLs plus the confirmed live Short, nothing else", () => {
+test("dist guard allows exactly the seven approved episode URLs plus the confirmed live Short, nothing else", () => {
   const approved = [
     "https://youtu.be/9QhW_kqJn1k",
     "https://youtu.be/K3QxGHDY4yc",
     "https://youtu.be/_PLEcPhpsLk",
     "https://youtu.be/rL4Hz8Kz8VA",
     "https://youtu.be/wgq51KE0iOc",
+    "https://youtu.be/YKUDpKP9hrY",
+    "https://youtu.be/jP81qyYhAbQ",
   ];
   assert.deepEqual(
     episodes.map((episode) => episode.youtubeUrl),
@@ -347,7 +359,15 @@ test("case board defaults to newest Watch, otherwise earliest upcoming", () => {
     2,
   );
   assert.equal(defaultCaseIndex([{ key: "unknown", released: false }]), 0);
-  for (const now of [before, exact, after, new Date("2027-01-01T00:00:00Z")]) {
+  for (const now of [
+    before,
+    exact,
+    after,
+    new Date("2027-01-01T00:00:00Z"),
+    new Date("2027-01-02T16:00:00Z"),
+    new Date("2027-01-05T15:59:59Z"),
+    new Date("2027-01-05T16:00:00Z"),
+  ]) {
     const views = episodes.map((item) => ({
       key: item.id,
       publishAt: item.publishAt,
@@ -385,13 +405,15 @@ test("progress thumb describes the viewport and clamps elastic overscroll", () =
   assert.deepEqual(progressThumb(0, 0, 0), { start: 0, size: 1 });
 });
 test("archive appears only above eight episodes", () => {
-  for (const count of [0, 1, 4, 5, 8])
+  for (const count of [0, 1, 4, 5, 6, 7, 8])
     assert.equal(shouldShowArchive(count), false);
   for (const count of [9, 20, 100])
     assert.equal(shouldShowArchive(count), true);
 });
 test("film hashes accept only known, correctly encoded keys", () => {
-  const keys = ["heist", "cash-out", "75-cents"];
+  const keys = ["heist", "cash-out", "75-cents", "cryptoqueen", "banco-rio"];
+  assert.equal(parseFilmHash("#film-banco-rio", keys), "banco-rio");
+  assert.equal(parseFilmHash("#film-cryptoqueen", keys), "cryptoqueen");
   assert.equal(parseFilmHash("#film-75-cents", keys), "75-cents");
   assert.equal(parseFilmHash("#film-heist", keys), "heist");
   assert.equal(parseFilmHash("#film-cash%2Dout", keys), "cash-out");

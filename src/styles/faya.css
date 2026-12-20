@@ -1224,3 +1224,9 @@ body.motion .faya-opening.js .faya-breach-word {
     transform: none !important;
   }
 }
+
+/* Keep the red-seat clue clear of the caption at desktop and mobile crops. */
+.faya-opening.js .faya-scene[data-scene="cryptoqueen"] .faya-evidence-tag {
+  top: 24px;
+  bottom: auto;
+}

@@ -199,6 +199,49 @@ export const episodes: Episode[] = [
       ["The Letter Addressed to a Woman Who Never Existed", "2027-01-10"],
     ]),
   },
+  {
+    id: "FBR-006",
+    number: "06",
+    title: "The Cryptoqueen and the $4 Billion OneCoin Scam",
+    hook: "Ruja Ignatova boarded a flight from Sofia to Athens in October 2017. She disappeared from public view. Back on OneCoin’s website, the price kept going up. Who was setting it?",
+    status: "scheduled",
+    youtubeUrl: "https://youtu.be/YKUDpKP9hrY",
+    publishAt: "2027-01-02T16:00:00+00:00",
+    verifiedPublic: false,
+    autoRelease: true,
+    shorts: shorts("FBR-006", [
+      [
+        "The Cryptoqueen Vanished. Why Did OneCoin’s Price Keep Rising?",
+        "2027-01-02",
+      ],
+      ["Did You Just Make £900 on a Concert Ticket?", "2027-01-05"],
+      ["The Two Words in OneCoin’s Spreadsheet", "2027-01-08"],
+      [
+        "What Did the Cryptoqueen Write Three Years Before She Vanished?",
+        "2027-01-10",
+      ],
+    ]),
+  },
+  {
+    id: "FBR-007",
+    number: "07",
+    title: "How 5 Bank Robbers Escaped Hundreds of Police Officers",
+    hook: "Hundreds of police officers surrounded Banco Río. Then a security guard called from inside the bank. He said the robbers were gone.",
+    status: "scheduled",
+    youtubeUrl: "https://youtu.be/jP81qyYhAbQ",
+    publishAt: "2027-01-05T16:00:00+00:00",
+    verifiedPublic: false,
+    autoRelease: true,
+    shorts: shorts("FBR-007", [
+      ["Why Was This Bank Robber So Calm?", "2027-01-05"],
+      ["The Bank Robbers Ordered Pizza. Who Ate It?", "2027-01-08"],
+      ["The Skateboard Bag That Gave a Bank Robber Away", "2027-01-11"],
+      [
+        "The Guard Called From Inside the Bank. The Robbers Were Gone.",
+        "2027-01-14",
+      ],
+    ]),
+  },
 ];
 export function releaseWarnings(items: ReleaseItem[]): string[] {
   return items.flatMap((item) => [
