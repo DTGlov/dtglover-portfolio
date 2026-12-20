@@ -867,13 +867,11 @@ body.motion .faya-opening.js .faya-breach-word {
   position: absolute;
   inset: 0;
   display: grid;
-  grid-template-columns: 1.35fr 0.65fr 1fr;
-  grid-template-rows: 1fr 1.15fr;
+  /* A mosaic of small cuts: every panel stays near its native size, so nothing is enlarged. */
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-rows: repeat(4, minmax(0, 1fr));
   gap: 12px;
   padding: 12px;
-}
-.faya-comic-page:nth-child(even) .faya-comic-panels {
-  grid-template-columns: 1fr 0.65fr 1.35fr;
 }
 .faya-comic-panel {
   position: relative;
@@ -883,29 +881,51 @@ body.motion .faya-opening.js .faya-breach-word {
   border: 4px solid var(--f-edge);
   box-shadow: 4px 4px 0 var(--f-text);
 }
-.faya-comic-panel:first-child {
-  grid-column: span 2;
+.faya-comic-panel:nth-child(1) {
+  grid-area: 1 / 1 / 2 / 3;
 }
-.faya-comic-panels[data-panel-count="4"] .faya-comic-panel:last-child {
-  grid-column: span 2;
+.faya-comic-panel:nth-child(2) {
+  grid-area: 1 / 3 / 3 / 4;
 }
 .faya-comic-panel:nth-child(3) {
-  transform: rotate(-2deg);
+  grid-area: 1 / 4 / 2 / 6;
 }
-.faya-comic-panel:last-child {
-  transform: rotate(1deg);
+.faya-comic-panel:nth-child(4) {
+  grid-area: 1 / 6 / 3 / 7;
+}
+.faya-comic-panel:nth-child(5) {
+  grid-area: 2 / 1 / 3 / 3;
+}
+.faya-comic-panel:nth-child(6) {
+  grid-area: 2 / 4 / 3 / 6;
+}
+.faya-comic-panel:nth-child(7) {
+  grid-area: 3 / 1 / 5 / 2;
+}
+.faya-comic-panel:nth-child(8) {
+  grid-area: 3 / 2 / 5 / 4;
+}
+.faya-comic-panel:nth-child(9) {
+  grid-area: 3 / 4 / 4 / 5;
+}
+.faya-comic-panel:nth-child(10) {
+  grid-area: 3 / 5 / 5 / 7;
+}
+.faya-comic-panel:nth-child(11) {
+  grid-area: 4 / 4 / 5 / 5;
 }
 .faya-comic-panel:last-child::after {
   content: "";
   position: absolute;
   right: 0;
   bottom: 0;
-  width: 64px;
-  height: 48px;
+  width: 40px;
+  height: 30px;
   background: radial-gradient(var(--f-text) 1px, transparent 1.5px) 0 0 / 5px
     5px;
 }
 .faya .faya-comic-panel img {
+  width: 100%;
   height: 100%;
   object-fit: cover;
 }
@@ -958,6 +978,13 @@ body.motion .faya-opening.js .faya-breach-word {
   z-index: 3;
   background-color: var(--f-surface);
 }
+/* Opaque text rows hug their text so the spread shows through beside them. */
+[data-comic-spread] .faya-shorts-heading,
+[data-comic-spread] .faya-shorts-section .faya-label,
+[data-comic-spread] .faya-content .faya-shorts-section :is(h2, p) {
+  width: fit-content;
+  max-width: 100%;
+}
 .faya-creator .faya-creator-copy {
   background: var(--f-text);
   width: fit-content;
@@ -966,14 +993,12 @@ body.motion .faya-opening.js .faya-breach-word {
   padding: 8px 16px 8px 0;
 }
 @media (max-width: 700px) {
-  .faya-comic-panels,
-  .faya-comic-page:nth-child(even) .faya-comic-panels {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: repeat(var(--panel-count), minmax(0, 1fr));
+  .faya-comic-panels {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(6, minmax(0, 1fr));
   }
-  .faya-comic-panel:first-child,
-  .faya-comic-panels[data-panel-count="4"] .faya-comic-panel:last-child {
-    grid-column: auto;
+  .faya-comic-panel:nth-child(n) {
+    grid-area: auto;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -1229,4 +1254,500 @@ body.motion .faya-opening.js .faya-breach-word {
 .faya-opening.js .faya-scene[data-scene="cryptoqueen"] .faya-evidence-tag {
   top: 24px;
   bottom: auto;
+}
+
+@property --lx {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 50%;
+}
+@property --ly {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 50%;
+}
+/* The rail and wall share selection, but CSS chooses the viewport's picker. */
+.faya-case-wall {
+  display: none;
+}
+@media (min-width: 1100px) {
+  .board-ready .faya-board-chrome {
+    display: none;
+  }
+  .board-ready .faya-case-wall {
+    display: block;
+    margin: 24px 0 88px;
+    container-type: inline-size;
+  }
+  .faya-wall-stage {
+    position: relative;
+    overflow-anchor: none;
+  }
+  .faya-wall-board {
+    position: relative;
+    isolation: isolate;
+    --board-row-pitch: calc(14cqw + 89px);
+    height: calc(
+      var(--board-rows) * var(--board-row-pitch) + var(--board-bottom-inset)
+    );
+    overflow: clip;
+    /* Keep the structural border and card geometry; the outer rim adds 2px. */
+    border: 10px solid transparent;
+    border-radius: 2px;
+    background:
+      url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='180'%20height='180'%3E%3Cfilter%20id='n'%3E%3CfeTurbulence%20type='fractalNoise'%20baseFrequency='.85'%20numOctaves='3'%20stitchTiles='stitch'/%3E%3CfeColorMatrix%20type='matrix'%20values='0%200%200%200%201%200%200%200%200%201%200%200%200%200%201%200%200%200%20.045%200'/%3E%3C/filter%3E%3Cpath%20filter='url%28%23n%29'%20d='M0%200h180v180H0z'/%3E%3C/svg%3E")
+        0 0 / 180px 180px repeat padding-box,
+      url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%201200%20700'%20preserveAspectRatio='none'%3E%3Cdefs%3E%3Cfilter%20id='b'%20x='-50%25'%20y='-100%25'%20width='200%25'%20height='300%25'%3E%3CfeGaussianBlur%20stdDeviation='14'/%3E%3C/filter%3E%3C/defs%3E%3Cg%20fill='white'%20opacity='.045'%20filter='url%28%23b%29'%3E%3Cellipse%20cx='205'%20cy='115'%20rx='175'%20ry='35'%20transform='rotate%28-8%20205%20115%29'/%3E%3Cellipse%20cx='390'%20cy='220'%20rx='140'%20ry='22'/%3E%3Cellipse%20cx='970'%20cy='565'%20rx='175'%20ry='38'%20transform='rotate%28-12%20970%20565%29'/%3E%3C/g%3E%3Cg%20fill='none'%20stroke='white'%20stroke-width='12'%20opacity='.035'%20filter='url%28%23b%29'%3E%3Cpath%20d='M80%20200%20Q310%20130%20540%20180'/%3E%3Cpath%20d='M620%20560%20Q850%20490%201130%20525'/%3E%3Cpath%20d='M320%20370%20Q550%20325%20755%20355'/%3E%3C/g%3E%3C/svg%3E")
+        center / 100% 100% no-repeat padding-box,
+      linear-gradient(#2d3a35, #2d3a35) padding-box,
+      url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='180'%20height='180'%3E%3Cfilter%20id='n'%3E%3CfeTurbulence%20type='fractalNoise'%20baseFrequency='.85'%20numOctaves='3'%20stitchTiles='stitch'/%3E%3CfeColorMatrix%20type='matrix'%20values='0%200%200%200%201%200%200%200%200%201%200%200%200%200%201%200%200%200%20.045%200'/%3E%3C/filter%3E%3Cpath%20filter='url%28%23n%29'%20d='M0%200h180v180H0z'/%3E%3C/svg%3E")
+        0 0 / 180px 180px repeat border-box,
+      repeating-linear-gradient(
+          2deg,
+          transparent 0 3px,
+          #29190d24 3px 4px,
+          transparent 4px 7px
+        )
+        border-box,
+      #6e4a2a;
+    box-shadow:
+      inset 0 0 40px rgba(0, 0, 0, 0.6),
+      inset 0 0 3px 2px #17201b,
+      0 -2px 0 2px #a77b4d,
+      0 0 0 2px #6e4a2a,
+      0 14px 30px #0005;
+  }
+  .faya-wall-board[hidden] {
+    display: none;
+  }
+  .faya-wall-label {
+    position: absolute;
+    top: 7px;
+    left: 18px;
+    z-index: 7;
+    padding: 4px 9px;
+    color: #ecebdf;
+    text-shadow:
+      0.5px 0 #ecebdf50,
+      -0.5px 0.5px #ecebdf30;
+    font: 700 12px/1.2 var(--f-evidence);
+    letter-spacing: 0.14em;
+    transform: rotate(-1.5deg);
+  }
+  .faya-wall-label::after {
+    content: "";
+    display: block;
+    width: 72%;
+    margin-top: 3px;
+    border-bottom: 2px solid #ecebdf99;
+    border-radius: 45%;
+    transform: rotate(0.8deg);
+  }
+  /* Outside the clipped board and its row geometry; follows stage height. */
+  .faya-wall-tray {
+    position: absolute;
+    z-index: 9;
+    left: -6px;
+    right: -6px;
+    bottom: -16px;
+    height: 16px;
+    border-radius: 2px;
+    background:
+      repeating-linear-gradient(1deg, transparent 0 3px, #29190d30 3px 4px),
+      linear-gradient(#aa8051, #6e4a2a 45%, #49301b 48%, #382415);
+    box-shadow:
+      0 7px 7px #0005,
+      inset 0 1px #c49b6b;
+    pointer-events: none;
+  }
+  .faya-wall-chalk {
+    position: absolute;
+    bottom: 13px;
+    width: 31px;
+    height: 6px;
+    border-radius: 2px;
+    background: #ecebdf;
+    box-shadow:
+      inset 0 -2px #0002,
+      1px 2px 2px #0006;
+    left: 15%;
+    transform: rotate(-4deg);
+  }
+  .faya-wall-chalk:nth-child(2) {
+    left: calc(15% + 42px);
+    width: 25px;
+    background: #e4d59b;
+    transform: rotate(3deg);
+  }
+  .faya-wall-chalk:nth-child(3) {
+    left: calc(15% + 76px);
+    width: 22px;
+    background: #ba7770;
+    transform: rotate(-7deg);
+  }
+  .faya-wall-eraser {
+    position: absolute;
+    right: 9%;
+    bottom: 13px;
+    width: 57px;
+    height: 19px;
+    border-radius: 3px 3px 1px 1px;
+    border-bottom: 6px solid #987048;
+    background: linear-gradient(#4b4c47, #30332f);
+    box-shadow:
+      inset 0 1px #ffffff20,
+      2px 3px 3px #0006;
+    transform: rotate(-3deg);
+  }
+  .faya-wall-string {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 5;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .faya-wall-string path {
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .yarn-shadow {
+    stroke: #100705;
+    stroke-width: 4px;
+    transform: translate(3px, 6px);
+    filter: blur(2px);
+    opacity: 0.65;
+  }
+  .yarn-base {
+    stroke: #4f211b;
+    stroke-width: 3.2px;
+  }
+  .yarn-twist {
+    stroke: #884137;
+    stroke-width: 3.2px;
+    stroke-dasharray: 1.7 3.1;
+  }
+  .yarn-glow {
+    stroke: #ff3d28;
+    stroke-width: 12px;
+    filter: blur(6px);
+    opacity: 0.5;
+  }
+  .faya-wall-string g:not(.is-hot) .yarn-glow,
+  .faya-wall-string g:not(.is-hot) .yarn-comet {
+    display: none;
+  }
+  .is-hot .yarn-base {
+    stroke: #ff3d28;
+    stroke-width: 4.2px;
+  }
+  .is-hot .yarn-twist {
+    stroke: #ffb09c;
+  }
+  .yarn-comet {
+    stroke: #fffbe9;
+    stroke-width: 2.6px;
+    stroke-dasharray: 12 120;
+    animation: faya-comet 2.2s linear infinite;
+  }
+  [data-comic-spread] .faya-content button.faya-wall-card {
+    position: absolute;
+    z-index: 1;
+    width: 21%;
+    min-height: 44px;
+    padding: 6px;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    border: 0;
+    border-radius: 1px;
+    background: #eee6d2;
+    color: #211a14;
+    text-align: left;
+    box-shadow:
+      0 8px 12px #0009,
+      inset 0 0 0 1px #fff9;
+    transform-origin: 50% 9px;
+    transform: rotate(var(--card-rotation));
+    transition:
+      transform 240ms ease-out,
+      box-shadow 240ms ease-out;
+  }
+  .faya-wall-photo {
+    position: relative;
+    display: block;
+    width: 100%;
+  }
+  .faya-wall-photo::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    box-shadow: inset 0 0 14px #0009;
+    background: repeating-linear-gradient(transparent 0 2px, #00000012 2px 3px);
+    mix-blend-mode: multiply;
+  }
+  .faya-wall-card img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16/9;
+    object-fit: cover;
+    pointer-events: none;
+    filter: brightness(0.45) saturate(0.85);
+    transition: filter 0.5s ease;
+  }
+  .faya-wall-number {
+    position: absolute;
+    bottom: 1px;
+    left: 8px;
+    color: #fff4d9;
+    font: 40px/1 var(--f-display);
+    text-shadow: 0 2px 4px #000;
+  }
+  .faya-wall-marker {
+    display: none;
+    position: absolute;
+    width: 72px;
+    height: 50px;
+    left: -13px;
+    top: -6px;
+    overflow: visible;
+  }
+  .faya-wall-marker path {
+    fill: none;
+    stroke: #d0281a;
+    stroke-width: 3px;
+    stroke-linecap: round;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+    animation: faya-marker 0.6s ease-out both;
+  }
+  .faya-wall-card[aria-selected="true"] .faya-wall-marker {
+    display: block;
+  }
+  .faya-wall-caption {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 6px;
+    padding: 7px 1px 2px;
+    min-height: 39px;
+    width: 100%;
+    font: 700 12px/1.25 var(--f-evidence);
+    text-transform: uppercase;
+  }
+  .faya-wall-title {
+    min-width: 0;
+  }
+  [data-wall-status] {
+    white-space: nowrap;
+  }
+  .faya-wall-tape {
+    position: absolute;
+    z-index: 2;
+    top: -9px;
+    left: calc(50% - 28px);
+    width: 56px;
+    height: 17px;
+    background: rgba(232, 214, 150, 0.72);
+    transform: rotate(5deg);
+    box-shadow: 0 1px 2px #0003;
+    pointer-events: none;
+  }
+  .faya-wall-card:nth-of-type(even) .faya-wall-tape {
+    transform: rotate(-5deg);
+  }
+  .faya-wall-pin {
+    position: absolute;
+    z-index: 8;
+    width: 15px;
+    height: 15px;
+    margin: -7.5px 0 0 -7.5px;
+    border-radius: 50%;
+    background: radial-gradient(
+      circle at 32% 28%,
+      #ffb1a3,
+      #e0402f 38%,
+      #8c140b 78%
+    );
+    box-shadow: 2px 4px 4px #0009;
+    pointer-events: none;
+  }
+  [data-comic-spread]
+    .faya-content
+    button.faya-wall-card[aria-selected="true"] {
+    transform: rotate(0deg) scale(1.12);
+    z-index: 4;
+    box-shadow:
+      0 14px 22px #000b,
+      0 0 28px rgba(255, 205, 120, 0.55),
+      0 0 70px rgba(255, 190, 100, 0.32),
+      inset 0 0 0 1px #fff9;
+  }
+  [data-comic-spread] .faya-content button.faya-wall-card:focus-visible {
+    outline: 3px solid #fff9ee;
+    outline-offset: 5px;
+  }
+  .faya-wall-pin.is-selected {
+    box-shadow:
+      2px 4px 4px #0009,
+      0 0 0 4px #ff3d2818,
+      0 0 15px 6px #ff3d2840;
+  }
+  .faya-wall-card[aria-selected="true"] img {
+    filter: brightness(1.06) saturate(1.08);
+  }
+  .faya-wall-string g:not(.is-hot) {
+    opacity: 0.55;
+  }
+  /* The feathered warm pool illuminates slate beneath every card. */
+  .faya-wall-lamp {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    opacity: 0.75;
+    overflow: clip;
+    pointer-events: none;
+    transition:
+      --lx 0.9s cubic-bezier(0.3, 0.8, 0.2, 1),
+      --ly 0.9s cubic-bezier(0.3, 0.8, 0.2, 1),
+      opacity 0.25s ease;
+    animation: faya-lamp-breathe 6s ease-in-out infinite alternate;
+  }
+  .faya-wall-lamp::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    --lx: inherit;
+    --ly: inherit;
+    pointer-events: none;
+    background: radial-gradient(
+      ellipse var(--pool-width) var(--pool-height) at var(--lx) var(--ly),
+      rgba(255, 214, 140, 0.5),
+      rgba(255, 214, 140, 0.3) 30%,
+      rgba(255, 214, 140, 0.08) 65%,
+      transparent 100%
+    );
+  }
+  /* A separate pool is clipped to the selected cover, never other cards. */
+  .faya-wall-photo .faya-wall-pool {
+    display: none;
+    z-index: 1;
+  }
+  .faya-wall-card[aria-selected="true"] .faya-wall-pool {
+    display: block;
+  }
+  .faya-wall-pool::after {
+    background: radial-gradient(
+      ellipse at center,
+      rgba(255, 224, 164, 0.26),
+      rgba(255, 224, 164, 0.12) 65%,
+      transparent 100%
+    );
+  }
+  .faya-wall-number {
+    z-index: 2;
+  }
+  .faya-wall-board:not(.has-spotlight) .faya-wall-lamp {
+    opacity: 0;
+    animation: none;
+  }
+  .faya-wall-board.spotlight-instant .faya-wall-marker path {
+    animation: none;
+  }
+  .faya-wall-board.spotlight-instant .faya-wall-lamp {
+    transition: none;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .faya-wall-card:not([aria-selected="true"]):hover img {
+      filter: brightness(0.88) saturate(0.95);
+    }
+  }
+  .faya-wall-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: 5px;
+    padding-left: 20px;
+  }
+  [data-comic-spread] .faya-content .faya-wall-tabs button {
+    min-height: 44px;
+    padding: 8px 16px;
+    border: 1px solid #a77b4d;
+    border-bottom: 0;
+    border-radius: 5px 5px 0 0;
+    background:
+      repeating-linear-gradient(2deg, transparent 0 4px, #29190d30 4px 5px),
+      #51371f;
+    color: #eee6d2;
+    font: 700 13px/1.4 var(--f-evidence);
+  }
+  [data-comic-spread]
+    .faya-content
+    .faya-wall-tabs
+    button[aria-pressed="true"] {
+    min-height: 46px;
+    background: #e2d1a5;
+    color: #211a14;
+  }
+  .faya-wall-tabs button:focus-visible {
+    outline: 3px solid var(--f-red);
+    outline-offset: 3px;
+  }
+}
+.faya-wall-announcement {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@keyframes faya-comet {
+  to {
+    stroke-dashoffset: -132;
+  }
+}
+@keyframes faya-marker {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes faya-lamp-breathe {
+  from {
+    opacity: 0.75;
+  }
+  to {
+    opacity: 0.72;
+  }
+}
+:is(body.calm, .board-calm)
+  :is(
+    .faya-wall-card,
+    .faya-wall-card img,
+    .faya-wall-lamp,
+    .faya-wall-string path,
+    .faya-wall-marker path
+  ) {
+  transition: none !important;
+  animation: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  :is(
+    .faya-wall-card,
+    .faya-wall-card img,
+    .faya-wall-lamp,
+    .faya-wall-string path,
+    .faya-wall-marker path
+  ) {
+    transition: none !important;
+    animation: none !important;
+  }
 }

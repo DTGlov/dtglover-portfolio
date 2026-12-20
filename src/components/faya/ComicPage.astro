@@ -56,13 +56,31 @@ const captions = [
   "HUNDREDS OUTSIDE.",
   "WHO WAS STILL INSIDE?",
 ];
-// Twelve page slots share at most 40 lazy panels in inert templates.
+// Twelve page slots hold inert templates; only the slots near the viewport are built.
+// Each page is a mosaic of small cuts: eleven consecutive plates from the
+// round-robin pool, so every page mixes scenes from all episodes. A different crop
+// focus per panel makes each one read as a cut from the scene, not the whole plate.
+const PANELS = 11;
+const focus = [
+  "30% 40%",
+  "70% 30%",
+  "50% 60%",
+  "20% 70%",
+  "80% 50%",
+  "40% 25%",
+  "60% 75%",
+  "35% 55%",
+  "75% 65%",
+  "25% 30%",
+  "55% 45%",
+];
 const pages = captions.map((caption, page) => ({
   caption,
-  plates: plates.slice(
-    Math.ceil((page * plates.length) / captions.length),
-    Math.ceil(((page + 1) * plates.length) / captions.length),
+  plates: Array.from(
+    { length: PANELS },
+    (_, panel) => plates[(page * PANELS + panel) % plates.length],
   ),
+  focus: (panel: number) => focus[(panel + page * 3) % focus.length],
 }));
 ---
 
@@ -72,7 +90,7 @@ const pages = captions.map((caption, page) => ({
   style={`--cut:${cutoutPolygon(0)};--comic-pages:${captions.length}`}
 >
   <div class="faya-comic-ink">
-    {pages.map(({ caption, plates: pagePlates }) => (
+    {pages.map(({ caption, plates: pagePlates, focus: cut }) => (
       <div class="faya-comic-page" data-comic-page>
         <!-- Templates prevent even native lazy-loading's distant prefetch. -->
         <template>
@@ -86,7 +104,11 @@ const pages = captions.map((caption, page) => ({
                 <Image
                   src={plate}
                   alt=""
-                  width={800}
+                  width={900}
+                  widths={[480, 900]}
+                  sizes="(max-width: 700px) 50vw, 33vw"
+                  quality={85}
+                  style={`object-position:${cut(panel)}`}
                   loading="lazy"
                   decoding="async"
                 />
