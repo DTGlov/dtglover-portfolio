@@ -4,73 +4,44 @@ import { scenes } from "../../data/faya-art";
 import { cutoutPolygon } from "../../scripts/faya-cutout-math";
 import key from "../../assets/faya-breach/ep01/key.webp";
 import phone from "../../assets/faya-breach/ep01/phone.webp";
-import reading from "../../assets/faya-breach/ep01/reading.webp";
-import server from "../../assets/faya-breach/ep01/server.webp";
-import shock from "../../assets/faya-breach/ep01/shock.webp";
 import hand from "../../assets/faya-breach/ep02/hand.webp";
 import pass from "../../assets/faya-breach/ep02/pass.webp";
-import ship from "../../assets/faya-breach/ep02/ship.webp";
-import yard from "../../assets/faya-breach/ep02/yard.webp";
 import desk from "../../assets/faya-breach/ep03/desk.webp";
 import securityKey from "../../assets/faya-breach/ep03/key.webp";
-import night from "../../assets/faya-breach/ep03/night.webp";
 import atmEyes from "../../assets/faya-breach/ep04/eyes.webp";
 import street from "../../assets/faya-breach/ep04/street.webp";
 import disk from "../../assets/faya-breach/ep05/disk.webp";
 import dusk from "../../assets/faya-breach/ep05/dusk.webp";
 import board from "../../assets/faya-breach/ep06/board.webp";
 import corridor from "../../assets/faya-breach/ep06/corridor.webp";
-import crowd from "../../assets/faya-breach/ep06/crowd.webp";
-import folder from "../../assets/faya-breach/ep06/folder.webp";
-import plane from "../../assets/faya-breach/ep06/plane.webp";
-import wheels from "../../assets/faya-breach/ep06/wheels.webp";
-// All 44 public plates, interleaved so neighbouring panels tell different stories.
-const plates = [
-  scenes[0].base,
-  scenes[1].base,
-  scenes[2].base,
-  scenes[3].base,
-  scenes[4].base,
-  scenes[5].base,
-  scenes[0].clue,
-  scenes[1].clue,
-  scenes[2].clue,
-  scenes[3].clue,
-  scenes[4].clue,
-  scenes[5].clue,
-  scenes[0].inset,
-  scenes[1].inset,
-  scenes[2].inset,
-  scenes[3].inset,
-  scenes[4].inset,
-  scenes[5].inset,
-  key,
-  scenes[1].macro!,
-  desk,
-  scenes[3].strip!,
-  scenes[4].strip!,
-  scenes[5].strip!,
-  phone,
-  hand,
-  securityKey,
-  atmEyes,
-  disk,
-  board,
-  reading,
-  pass,
-  night,
-  street,
-  dusk,
-  corridor,
-  server,
-  crowd,
-  ship,
-  folder,
-  shock,
-  plane,
-  yard,
-  wheels,
+import brother from "../../assets/faya-breach/ep07/brother.webp";
+import captives from "../../assets/faya-breach/ep07/captives.webp";
+// Deterministic round-robin: all scene plates first, then two supporting plates
+// per episode, capped at 40. Seven episodes contribute 26 scene + 14 supporting
+// plates; interleaving keeps neighbours from different episodes, even across pages.
+const supporting = [
+  [key, phone],
+  [hand, pass],
+  [desk, securityKey],
+  [atmEyes, street],
+  [disk, dusk],
+  [board, corridor],
+  [brother, captives],
 ];
+const scenePlates = scenes.map((scene) =>
+  [scene.base, scene.clue, scene.inset, scene.strip ?? scene.macro].filter(
+    (plate) => plate !== undefined,
+  ),
+);
+const interleave = <T,>(groups: T[][]): T[] =>
+  Array.from(
+    { length: Math.max(...groups.map((group) => group.length)) },
+    (_, index) => groups.flatMap((group) => group.slice(index, index + 1)),
+  ).flat();
+const plates = [...interleave(scenePlates), ...interleave(supporting)].slice(
+  0,
+  40,
+);
 const captions = [
   "FRIDAY. NOTHING.",
   "A CONTAINER MOVES.",
@@ -82,8 +53,10 @@ const captions = [
   "FIND THE MISSING 75 CENTS.",
   "SHE LEFT. THE PRICE DIDN’T.",
   "WHO WAS SETTING IT?",
+  "HUNDREDS OUTSIDE.",
+  "WHO WAS STILL INSIDE?",
 ];
-// Ten pages, all plates once: a fixed cap of 44 lazy panels in inert templates.
+// Twelve page slots share at most 40 lazy panels in inert templates.
 const pages = captions.map((caption, page) => ({
   caption,
   plates: plates.slice(

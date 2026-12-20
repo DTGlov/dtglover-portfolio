@@ -82,6 +82,21 @@ Episode 3 art is approved by David for the public portfolio. Earlier clearance n
 | …/YouTube_Release_v01/03_Short_2/02_The_Spare_Ticket_Cover.png | faya-breach/ep06/shorts/short-2.jpg | 1080x1920 | PNG→JPEG q92 | Episode 6 Short 2 cover | 99ab3cbb1558 |
 | …/YouTube_Release_v01/04_Short_3/03_The_Spreadsheet_Cover.png | faya-breach/ep06/shorts/short-3.jpg | 1080x1920 | PNG→JPEG q92 | Episode 6 Short 3 cover | 8f6255c55357 |
 | …/YouTube_Release_v01/05_Short_4/04_The_Exit_Plan_Cover.png | faya-breach/ep06/shorts/short-4.jpg | 1080x1920 | PNG→JPEG q92 | Episode 6 Short 4 cover | 21b59c6e8d02 |
+| …/FBR-007_BANCO_RIO/Opening_v01/Art/bank.png | faya-breach/ep07/bank.webp | 1672x941 | full frame; PNG→WebP q94 | Episode 7 scene art, approved for public portfolio by David (5 Jan 2027 release) | b19e2b1b320d |
+| …/FBR-007_BANCO_RIO/Opening_v01/Art/brother.png | faya-breach/ep07/brother.webp | 1672x941 | full frame; PNG→WebP q94 | Episode 7 scene art, approved for public portfolio by David (5 Jan 2027 release) | 25f133dc2625 |
+| …/FBR-007_BANCO_RIO/Opening_v01/Art/captives.png | faya-breach/ep07/captives.webp | 1672x941 | full frame; PNG→WebP q94 | Episode 7 scene art, approved for public portfolio by David (5 Jan 2027 release) | 322ddc623a72 |
+| …/FBR-007_BANCO_RIO/Opening_v01/Art/empty.png | faya-breach/ep07/empty.webp | 1672x941 | full frame; PNG→WebP q94 | Episode 7 scene art, approved for public portfolio by David (5 Jan 2027 release) | de36bc2b6a2c |
+| …/FBR-007_BANCO_RIO/Opening_v01/Art/eyes.png | faya-breach/ep07/eyes.webp | 1672x941 | full frame; PNG→WebP q94 | Episode 7 scene art, approved for public portfolio by David (5 Jan 2027 release) | db95140b3821 |
+| …/FBR-007_BANCO_RIO/Opening_v01/Art/glass.png | faya-breach/ep07/glass.webp | 1672x941 | full frame; PNG→WebP q94 | Episode 7 scene art, approved for public portfolio by David (5 Jan 2027 release) | f9123c11fce0 |
+| …/FBR-007_BANCO_RIO/Opening_v01/Art/guard.png | faya-breach/ep07/guard.webp | 1672x941 | full frame; PNG→WebP q94 | Episode 7 scene art, approved for public portfolio by David (5 Jan 2027 release) | e5ae0459d2af |
+| …/FBR-007_BANCO_RIO/Opening_v01/Art/listen.png | faya-breach/ep07/listen.webp | 1672x941 | full frame; PNG→WebP q94 | Episode 7 scene art, approved for public portfolio by David (5 Jan 2027 release) | cf7ba0c549c7 |
+| …/FBR-007_BANCO_RIO/Opening_v01/Art/phone.png | faya-breach/ep07/phone.webp | 1672x941 | full frame; PNG→WebP q94 | Episode 7 scene art, approved for public portfolio by David (5 Jan 2027 release) | 1ded754f1b77 |
+| …/FBR-007_BANCO_RIO/Opening_v01/Art/team.png | faya-breach/ep07/team.webp | 1672x941 | full frame; PNG→WebP q94 | Episode 7 scene art, approved for public portfolio by David (5 Jan 2027 release) | c5cd5fedf939 |
+| …/YouTube_Release_v01/01_Episode/FBR-007_Why_So_Calm_Final.jpg | faya-breach/ep07/thumbnail.jpg | 1280x720 | unchanged | Episode 7 cover | 1ce78cfef2dd |
+| …/YouTube_Release_v01/02_Short_1/01_Why_Was_This_Bank_Robber_So_Calm_Cover.png | faya-breach/ep07/shorts/short-1.jpg | 1080x1920 | PNG→JPEG q92 | Episode 7 Short 1 cover | d08fc7dc3ed5 |
+| …/YouTube_Release_v01/03_Short_2/02_The_Pizza_Order_Cover.png | faya-breach/ep07/shorts/short-2.jpg | 1080x1920 | PNG→JPEG q92 | Episode 7 Short 2 cover | d0752457239d |
+| …/YouTube_Release_v01/04_Short_3/03_The_Skateboard_Bag_Cover.png | faya-breach/ep07/shorts/short-3.jpg | 1080x1920 | PNG→JPEG q92 | Episode 7 Short 3 cover | 5af52adfaa21 |
+| …/YouTube_Release_v01/05_Short_4/04_The_Bank_Escape_Cover.png | faya-breach/ep07/shorts/short-4.jpg | 1080x1920 | PNG→JPEG q92 | Episode 7 Short 4 cover | 83b498b8bb82 |
 
 ## Website framing
 

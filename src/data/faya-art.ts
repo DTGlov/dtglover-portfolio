@@ -51,6 +51,15 @@ import s61 from "../assets/faya-breach/ep06/shorts/short-1.jpg";
 import s62 from "../assets/faya-breach/ep06/shorts/short-2.jpg";
 import s63 from "../assets/faya-breach/ep06/shorts/short-3.jpg";
 import s64 from "../assets/faya-breach/ep06/shorts/short-4.jpg";
+import bank from "../assets/faya-breach/ep07/bank.webp";
+import empty from "../assets/faya-breach/ep07/empty.webp";
+import bankPhone from "../assets/faya-breach/ep07/phone.webp";
+import bankEyes from "../assets/faya-breach/ep07/eyes.webp";
+import cover7 from "../assets/faya-breach/ep07/thumbnail.jpg";
+import s71 from "../assets/faya-breach/ep07/shorts/short-1.jpg";
+import s72 from "../assets/faya-breach/ep07/shorts/short-2.jpg";
+import s73 from "../assets/faya-breach/ep07/shorts/short-3.jpg";
+import s74 from "../assets/faya-breach/ep07/shorts/short-4.jpg";
 export interface Scene {
   key: string;
   number: string;
@@ -172,6 +181,26 @@ export const scenes: Scene[] = [
     after: "Who was setting it?",
     hotspot: [0.57, 0.47],
   },
+  {
+    key: "banco-rio",
+    number: "07",
+    label: "Banco Río",
+    base: bank,
+    baseAlt:
+      "Police tape and patrol cars outside Banco Río on a sunny street in San Isidro.",
+    clue: empty,
+    clueAlt:
+      "The bank’s empty banking hall: a toppled chair, queue posts and silent counters.",
+    inset: bankPhone,
+    insetAlt:
+      "A hand holds a small mobile phone in front of police cars outside the bank.",
+    strip: bankEyes,
+    stripAlt: "A man’s watchful eye as he holds a phone to his ear.",
+    before: "Hundreds outside.",
+    after: "Who was still inside?",
+    // Plate coordinates: the glass front remains clear of inset and caption.
+    hotspot: [0.45, 0.42],
+  },
 ];
 export const episodeArt = [
   { label: "The heist", cover: cover1, shorts: [s11, s12, s13, s14] },
@@ -222,6 +251,17 @@ export const episodeArt = [
       "Illustrated cover: two concert tickets above a crowd facing a stage. £100 to £1,000, did you make £900?",
       "Illustrated cover: a green spreadsheet cell reading Mined coins (real) with question marks above a woman’s eyes. Two words in OneCoin’s file.",
       "Illustrated cover: an email from Ignatova to Greenwood above an airliner. The exit plan, what did she write?",
+    ],
+  },
+  {
+    label: "Banco Río",
+    cover: cover7,
+    shorts: [s71, s72, s73, s74],
+    shortAlts: [
+      "Illustrated cover: a man in a grey suit on the phone, legs crossed in an armchair, above a close-up of his eyes. The bank robber, why so calm?",
+      "Illustrated cover: a delivery man holding stacked pizza boxes above the same man at a desk. The pizza order, who ate it?",
+      "Illustrated cover: a woman at a window watching a television with a dog beside it. She knew that bag, what did she see on TV?",
+      "Illustrated cover: a hand holding a mobile phone outside Banco Río above masked police in a patrol car. The guard called, how did they get out?",
     ],
   },
 ];

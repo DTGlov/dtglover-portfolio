@@ -222,6 +222,26 @@ export const episodes: Episode[] = [
       ],
     ]),
   },
+  {
+    id: "FBR-007",
+    number: "07",
+    title: "How 5 Bank Robbers Escaped Hundreds of Police Officers",
+    hook: "Hundreds of police officers surrounded Banco Río. Then a security guard called from inside the bank. He said the robbers were gone.",
+    status: "scheduled",
+    youtubeUrl: "https://youtu.be/jP81qyYhAbQ",
+    publishAt: "2027-01-05T16:00:00+00:00",
+    verifiedPublic: false,
+    autoRelease: true,
+    shorts: shorts("FBR-007", [
+      ["Why Was This Bank Robber So Calm?", "2027-01-05"],
+      ["The Bank Robbers Ordered Pizza. Who Ate It?", "2027-01-08"],
+      ["The Skateboard Bag That Gave a Bank Robber Away", "2027-01-11"],
+      [
+        "The Guard Called From Inside the Bank. The Robbers Were Gone.",
+        "2027-01-14",
+      ],
+    ]),
+  },
 ];
 export function releaseWarnings(items: ReleaseItem[]): string[] {
   return items.flatMap((item) => [
