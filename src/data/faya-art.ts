@@ -87,6 +87,15 @@ import s101 from "../assets/faya-breach/ep10/shorts/short-1.jpg";
 import s102 from "../assets/faya-breach/ep10/shorts/short-2.jpg";
 import s103 from "../assets/faya-breach/ep10/shorts/short-3.jpg";
 import s104 from "../assets/faya-breach/ep10/shorts/short-4.jpg";
+import knightFloor from "../assets/faya-breach/ep11/floor.webp";
+import knightAnalyst from "../assets/faya-breach/ep11/analyst.webp";
+import knightCustomer from "../assets/faya-breach/ep11/customer.webp";
+import knightRack from "../assets/faya-breach/ep11/rack.webp";
+import cover11 from "../assets/faya-breach/ep11/thumbnail.jpg";
+import s111 from "../assets/faya-breach/ep11/shorts/short-1.jpg";
+import s112 from "../assets/faya-breach/ep11/shorts/short-2.jpg";
+import s113 from "../assets/faya-breach/ep11/shorts/short-3.jpg";
+import s114 from "../assets/faya-breach/ep11/shorts/short-4.jpg";
 export interface Scene {
   key: string;
   number: string;
@@ -286,6 +295,27 @@ export const scenes: Scene[] = [
     // Plate coordinates: the torn mouth of the bin bag.
     hotspot: [0.32, 0.45],
   },
+  {
+    key: "knight-capital",
+    number: "11",
+    label: "Knight Capital",
+    base: knightFloor,
+    baseAlt:
+      "A crowded trading floor of traders at screens full of falling red charts; one man in a white shirt leans over a desk.",
+    clue: knightAnalyst,
+    clueAlt:
+      "A sweating man in glasses, screens reflected in his lenses, on a busy trading floor.",
+    inset: knightCustomer,
+    insetAlt:
+      "A woman in a teal blouse watches a stock chart on her monitor beside a red mug.",
+    strip: knightRack,
+    stripAlt:
+      "A close view of black server racks with handles and green indicator lights.",
+    before: "Buy 100 shares.",
+    after: "Who pays for the rest?",
+    // Plate coordinates: over the trading floor crowd and screens.
+    hotspot: [0.5, 0.4],
+  },
 ];
 export const episodeArt = [
   { label: "The heist", cover: cover1, shorts: [s11, s12, s13, s14] },
@@ -388,6 +418,19 @@ export const episodeArt = [
       "Illustrated cover: a smiling man in glasses glancing sideways in a bank lobby above two men talking. Keep him talking until the police arrive.",
       "Illustrated cover: a grey-haired man in a dark coat in profile in a bank lobby above rows of safe deposit boxes. The thief was a tenant, why rent a box?",
       "Illustrated cover: fluorescent ceiling lights above a vault door. The lights were on, what did the guard find?",
+    ],
+  },
+  {
+    label: "Knight Capital",
+    cover: cover11,
+    coverAlt:
+      "Illustrated cover: a sweating man in glasses with trading screens reflected in his lenses beside the words $460M gone",
+    shorts: [s111, s112, s113, s114],
+    shortAlts: [
+      "Illustrated cover: a close-up of a sweating trader in glasses above a trading floor. 212 orders, 4 million trades.",
+      "Illustrated cover: a wide-eyed sweating man in glasses above a desk with a keyboard and email window. 97 emails before the bell.",
+      "Illustrated cover: a woman in profile by a window above a scrolling table of trades. 100 shares, why is it still buying?",
+      "Illustrated cover: a worried woman and a man with his hand at his chin above rows of server racks. One missed update, the fix made it worse.",
     ],
   },
 ];

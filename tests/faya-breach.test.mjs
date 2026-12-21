@@ -37,6 +37,7 @@ test("every episode unlocks only at its authorised instant", () => {
     ["FBR-008", "2027-01-08T16:00:00+00:00"],
     ["FBR-009", "2027-01-11T16:00:00+00:00"],
     ["FBR-010", "2027-01-14T16:00:00+00:00"],
+    ["FBR-011", "2027-01-17T16:00:00+00:00"],
   ];
   assert.deepEqual(
     episodes.map((item) => [item.id, item.publishAt]),
@@ -231,6 +232,10 @@ test("Shorts carry their 16:00 GMT schedule but never unlock Watch without a URL
     "2027-01-16T16:00:00+00:00",
     "2027-01-19T16:00:00+00:00",
     "2027-01-21T16:00:00+00:00",
+    "2027-01-17T16:00:00+00:00",
+    "2027-01-19T16:00:00+00:00",
+    "2027-01-22T16:00:00+00:00",
+    "2027-01-25T16:00:00+00:00",
   ]);
   const afterAll = new Date("2027-01-31T00:00:00Z");
   // Only FBR-001-S1 has been confirmed live (David, 19 Dec 2026).
@@ -302,7 +307,7 @@ test("velocity tilt is limited to six degrees and preserves the scissor vertices
   assert.equal(cutoutPolygon(0, 6).match(/var\(--mx\)/g).length, 9);
 });
 
-test("dist guard allows exactly the ten approved episode URLs plus the confirmed live Short, nothing else", () => {
+test("dist guard allows exactly the approved episode URLs plus the confirmed live Short, nothing else", () => {
   const approved = [
     "https://youtu.be/9QhW_kqJn1k",
     "https://youtu.be/K3QxGHDY4yc",
@@ -314,6 +319,7 @@ test("dist guard allows exactly the ten approved episode URLs plus the confirmed
     "https://youtu.be/aNPIaxiV1lU",
     "https://youtu.be/EBDHRowkvB0",
     "https://youtu.be/e2aGNCHZ8R8",
+    "https://youtu.be/zftWzS1kA5A",
   ];
   assert.deepEqual(
     episodes.map((episode) => episode.youtubeUrl),
@@ -389,6 +395,8 @@ test("case board defaults to newest Watch, otherwise earliest upcoming", () => {
     new Date("2027-01-08T16:00:00Z"),
     new Date("2027-01-11T15:59:59Z"),
     new Date("2027-01-11T16:00:00Z"),
+    new Date("2027-01-17T15:59:59Z"),
+    new Date("2027-01-17T16:00:00Z"),
   ]) {
     const views = episodes.map((item) => ({
       key: item.id,
@@ -441,7 +449,10 @@ test("film hashes accept only known, correctly encoded keys", () => {
     "banco-rio",
     "twitter-heist",
     "mirai",
+    "antwerp",
+    "knight-capital",
   ];
+  assert.equal(parseFilmHash("#film-knight-capital", keys), "knight-capital");
   assert.equal(parseFilmHash("#film-mirai", keys), "mirai");
   assert.equal(parseFilmHash("#film-banco-rio", keys), "banco-rio");
   assert.equal(parseFilmHash("#film-cryptoqueen", keys), "cryptoqueen");
@@ -507,7 +518,7 @@ test("wide slot geometry uses fixed offsets and fills one, two or three rows", (
     assert.equal(boardRows(n), 2);
     assert.equal(boardHeightFactor(n), 2 / 3);
   }
-  for (const n of [9, 12]) {
+  for (const n of [9, 10, 11, 12]) {
     assert.equal(boardRows(n), 3);
     assert.equal(boardHeightFactor(n), 1);
   }
@@ -536,6 +547,7 @@ test("string follows occupied snake slots, and highlights adjacent segments only
   assert.deepEqual(snakeOrder(7), [0, 1, 2, 3, 6, 5, 4]);
   assert.deepEqual(snakeOrder(9), [0, 1, 2, 3, 7, 6, 5, 4, 8]);
   assert.deepEqual(snakeOrder(10), [0, 1, 2, 3, 7, 6, 5, 4, 8, 9]);
+  assert.deepEqual(snakeOrder(11), [0, 1, 2, 3, 7, 6, 5, 4, 8, 9, 10]);
   assert.deepEqual(snakeOrder(12), [0, 1, 2, 3, 7, 6, 5, 4, 8, 9, 10, 11]);
   assert.deepEqual(stringSegments(0), []);
   assert.deepEqual(stringSegments(1), []);
@@ -543,7 +555,7 @@ test("string follows occupied snake slots, and highlights adjacent segments only
   assert.deepEqual(hotSegments(7, 3), [2, 3]);
   assert.deepEqual(hotSegments(7, 4), [5]);
   assert.deepEqual(hotSegments(7, 10), []);
-  for (const n of [1, 7, 9, 10, 12]) {
+  for (const n of [1, 7, 9, 10, 11, 12]) {
     const segments = stringSegments(n),
       order = snakeOrder(n);
     assert.equal(segments.length, n - 1);

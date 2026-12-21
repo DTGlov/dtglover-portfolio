@@ -305,6 +305,32 @@ export const episodes: Episode[] = [
       ["Why Were the Lights On Inside the Antwerp Vault?", "2027-01-21"],
     ]),
   },
+  {
+    id: "FBR-011",
+    number: "11",
+    title: "The $460 Million Mistake That Got Worse When They Tried to Fix It",
+    hook: "Imagine buying 100 shares. Your broker confirms the purchase. Somewhere, a computer keeps buying. Who pays for the rest?",
+    status: "scheduled",
+    youtubeUrl: "https://youtu.be/zftWzS1kA5A",
+    publishAt: "2027-01-17T16:00:00+00:00",
+    verifiedPublic: false,
+    autoRelease: true,
+    shorts: shorts("FBR-011", [
+      [
+        "Why Couldn’t Knight Stop a $460 Million Loss by Switching Off the Computer?",
+        "2027-01-17",
+      ],
+      ["What Was Hiding in 97 Emails Before the Market Opened?", "2027-01-19"],
+      [
+        "You Bought 100 Shares. Why Is the Computer Still Buying?",
+        "2027-01-22",
+      ],
+      [
+        "Why Did Rolling Back a Software Update Make Things Worse?",
+        "2027-01-25",
+      ],
+    ]),
+  },
 ];
 export function releaseWarnings(items: ReleaseItem[]): string[] {
   return items.flatMap((item) => [

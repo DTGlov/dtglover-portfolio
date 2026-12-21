@@ -35,10 +35,13 @@ import antwerpAugust from "../../assets/faya-breach/ep10/august.webp";
 import antwerpBoots from "../../assets/faya-breach/ep10/boots.webp";
 import antwerpCall from "../../assets/faya-breach/ep10/call.webp";
 import antwerpRoad from "../../assets/faya-breach/ep10/road.webp";
+import knightAisle from "../../assets/faya-breach/ep11/aisle.webp";
+import knightSkyline from "../../assets/faya-breach/ep11/skyline.webp";
+import knightTape from "../../assets/faya-breach/ep11/tape.webp";
 // Deterministic round-robin: all scene plates first, then selected supporting
-// plates. Ten episodes contribute 38 scene + 33 supporting plates (71 total):
-// two supports for Episodes 1–7 and all remaining Episode 8–10 plates.
-// Interleave each group in episode order; retain all plates from Episodes 8–10.
+// plates. Eleven episodes contribute 42 scene + 36 supporting plates (78 total):
+// two supports for Episodes 1–7 and all remaining Episode 8–11 plates.
+// Interleave each group in episode order; retain all plates from Episodes 8–11.
 const supporting = [
   [key, phone],
   [hand, pass],
@@ -67,6 +70,7 @@ const supporting = [
     miraiRoom,
   ],
   [antwerpAugust, antwerpBoots, antwerpCall, antwerpRoad],
+  [knightAisle, knightSkyline, knightTape],
 ];
 const scenePlates = scenes.map((scene) =>
   [scene.base, scene.clue, scene.inset, scene.strip ?? scene.macro].filter(
