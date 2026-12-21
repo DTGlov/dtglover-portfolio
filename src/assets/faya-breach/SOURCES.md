@@ -155,6 +155,20 @@ Episode 3 art is approved by David for the public portfolio. Earlier clearance n
 | …/YouTube_Release_v01/03_Short_2/02_97_Emails_Cover.png | faya-breach/ep11/shorts/short-2.jpg | 1080x1920 | PNG→JPEG q92 | Episode 11 Short 2 cover | b007ee9fb1e7 |
 | …/YouTube_Release_v01/04_Short_3/03_100_Shares_Cover.png | faya-breach/ep11/shorts/short-3.jpg | 1080x1920 | PNG→JPEG q92 | Episode 11 Short 3 cover | 6ec3dc860a41 |
 | …/YouTube_Release_v01/05_Short_4/04_The_Rollback_Cover.png | faya-breach/ep11/shorts/short-4.jpg | 1080x1920 | PNG→JPEG q92 | Episode 11 Short 4 cover | 6780c585d0f9 |
+| …/FBR-012_CALLER_102/Opening_v01/Art/booth.png | faya-breach/ep12/booth.webp | 1672x941 | full frame; PNG→WebP q94 | Episode 12 scene art, approved for public portfolio by David (20 Jan 2027 release) | 7ae36565bf88 |
+| …/FBR-012_CALLER_102/Opening_v01/Art/car.png | faya-breach/ep12/car.webp | 1672x941 | full frame; PNG→WebP q94 | Episode 12 scene art, approved for public portfolio by David (20 Jan 2027 release) | cba61f6992ac |
+| …/FBR-012_CALLER_102/Opening_v01/Art/cord.png | faya-breach/ep12/cord.webp | 1672x941 | full frame; PNG→WebP q94 | Episode 12 scene art, approved for public portfolio by David (20 Jan 2027 release) | 75292b08d66b |
+| …/FBR-012_CALLER_102/Opening_v01/Art/dial.png | faya-breach/ep12/dial.webp | 1672x941 | full frame; PNG→WebP q94 | Episode 12 scene art, approved for public portfolio by David (20 Jan 2027 release) | 76da54ba54f5 |
+| …/FBR-012_CALLER_102/Opening_v01/Art/lights.png | faya-breach/ep12/lights.webp | 1672x941 | full frame; PNG→WebP q94 | Episode 12 scene art, approved for public portfolio by David (20 Jan 2027 release) | 5673d0d461df |
+| …/FBR-012_CALLER_102/Opening_v01/Art/listener.png | faya-breach/ep12/listener.webp | 1672x941 | full frame; PNG→WebP q94 | Episode 12 scene art, approved for public portfolio by David (20 Jan 2027 release) | b8545e3adeb4 |
+| …/FBR-012_CALLER_102/Opening_v01/Art/meters.png | faya-breach/ep12/meters.webp | 1672x941 | full frame; PNG→WebP q94 | Episode 12 scene art, approved for public portfolio by David (20 Jan 2027 release) | 99996aa7b611 |
+| …/FBR-012_CALLER_102/Opening_v01/Art/night.png | faya-breach/ep12/night.webp | 1672x941 | full frame; PNG→WebP q94 | Episode 12 scene art, approved for public portfolio by David (20 Jan 2027 release) | 9ef2b529919b |
+| …/FBR-012_CALLER_102/Opening_v01/Art/phone.png | faya-breach/ep12/phone.webp | 1672x941 | full frame; PNG→WebP q94 | Episode 12 scene art, approved for public portfolio by David (20 Jan 2027 release) | 5d8abbabd43e |
+| …/YouTube_Release_v01/01_Episode/FBR-012_Caller_102_He_Won_Now_What_Final.jpg | faya-breach/ep12/thumbnail.jpg | 1280x720 | unchanged | Episode 12 cover | 25bf3cd3ff38 |
+| …/YouTube_Release_v01/02_Short_1/01_Caller_102_Cover.png | faya-breach/ep12/shorts/short-1.jpg | 1080x1920 | PNG→JPEG q92 | Episode 12 Short 1 cover | ae15bf69eb3b |
+| …/YouTube_Release_v01/03_Short_2/02_The_FBI_and_the_Porsche_Cover.png | faya-breach/ep12/shorts/short-2.jpg | 1080x1920 | PNG→JPEG q92 | Episode 12 Short 2 cover | 19090ca92bb2 |
+| …/YouTube_Release_v01/04_Short_3/03_Three_Songs_Cover.png | faya-breach/ep12/shorts/short-3.jpg | 1080x1920 | PNG→JPEG q92 | Episode 12 Short 3 cover | 2da842a540c6 |
+| …/YouTube_Release_v01/05_Short_4/04_The_Second_Visit_Cover.png | faya-breach/ep12/shorts/short-4.jpg | 1080x1920 | PNG→JPEG q92 | Episode 12 Short 4 cover | b3d50844cc0c |
 
 ## Website framing
 
