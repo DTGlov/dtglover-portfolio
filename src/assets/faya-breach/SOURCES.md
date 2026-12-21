@@ -143,6 +143,18 @@ Episode 3 art is approved by David for the public portfolio. Earlier clearance n
 | …/YouTube_Release_v01/03_Short_2/02_Keep_Him_Talking_Cover.png | faya-breach/ep10/shorts/short-2.jpg | 1080x1920 | PNG→JPEG q92 | Episode 10 Short 2 cover | 39b4b794cdc6 |
 | …/YouTube_Release_v01/04_Short_3/03_The_Thiefs_Safe_Deposit_Box_Cover.png | faya-breach/ep10/shorts/short-3.jpg | 1080x1920 | PNG→JPEG q92 | Episode 10 Short 3 cover | 56d5fef00645 |
 | …/YouTube_Release_v01/05_Short_4/04_The_Vault_Lights_Cover.png | faya-breach/ep10/shorts/short-4.jpg | 1080x1920 | PNG→JPEG q92 | Episode 10 Short 4 cover | 6d5e9a33f514 |
+| …/FBR-011_KNIGHT_CAPITAL/Opening_v01/Art/aisle.png | faya-breach/ep11/aisle.webp | 1672x941 | full frame; PNG→WebP q94 | Episode 11 scene art, approved for public portfolio by David (17 Jan 2027 release) | 3816861632d8 |
+| …/FBR-011_KNIGHT_CAPITAL/Opening_v01/Art/analyst.png | faya-breach/ep11/analyst.webp | 1672x941 | full frame; PNG→WebP q94 | Episode 11 scene art, approved for public portfolio by David (17 Jan 2027 release) | 12de5edda2e6 |
+| …/FBR-011_KNIGHT_CAPITAL/Opening_v01/Art/customer.png | faya-breach/ep11/customer.webp | 1672x941 | full frame; PNG→WebP q94 | Episode 11 scene art, approved for public portfolio by David (17 Jan 2027 release) | 6f5019d59313 |
+| …/FBR-011_KNIGHT_CAPITAL/Opening_v01/Art/floor.png | faya-breach/ep11/floor.webp | 1672x941 | full frame; PNG→WebP q94 | Episode 11 scene art, approved for public portfolio by David (17 Jan 2027 release) | 514250975723 |
+| …/FBR-011_KNIGHT_CAPITAL/Opening_v01/Art/rack.png | faya-breach/ep11/rack.webp | 1672x941 | full frame; PNG→WebP q94 | Episode 11 scene art, approved for public portfolio by David (17 Jan 2027 release) | b4c3fd39b163 |
+| …/FBR-011_KNIGHT_CAPITAL/Opening_v01/Art/skyline.png | faya-breach/ep11/skyline.webp | 1672x941 | full frame; PNG→WebP q94 | Episode 11 scene art, approved for public portfolio by David (17 Jan 2027 release) | b245c48e50ea |
+| …/FBR-011_KNIGHT_CAPITAL/Opening_v01/Art/tape.png | faya-breach/ep11/tape.webp | 1672x941 | full frame; PNG→WebP q94 | Episode 11 scene art, approved for public portfolio by David (17 Jan 2027 release) | 903abc808cfc |
+| …/YouTube_Release_v01/01_Episode/FBR-011_Knight_Capital_460M_Gone_Final.jpg | faya-breach/ep11/thumbnail.jpg | 1280x720 | unchanged | Episode 11 cover | aa7de08355af |
+| …/YouTube_Release_v01/02_Short_1/01_Too_Late_to_Stop_Cover.png | faya-breach/ep11/shorts/short-1.jpg | 1080x1920 | PNG→JPEG q92 | Episode 11 Short 1 cover | fb3122cb9238 |
+| …/YouTube_Release_v01/03_Short_2/02_97_Emails_Cover.png | faya-breach/ep11/shorts/short-2.jpg | 1080x1920 | PNG→JPEG q92 | Episode 11 Short 2 cover | b007ee9fb1e7 |
+| …/YouTube_Release_v01/04_Short_3/03_100_Shares_Cover.png | faya-breach/ep11/shorts/short-3.jpg | 1080x1920 | PNG→JPEG q92 | Episode 11 Short 3 cover | 6ec3dc860a41 |
+| …/YouTube_Release_v01/05_Short_4/04_The_Rollback_Cover.png | faya-breach/ep11/shorts/short-4.jpg | 1080x1920 | PNG→JPEG q92 | Episode 11 Short 4 cover | 6780c585d0f9 |
 
 ## Website framing
 
