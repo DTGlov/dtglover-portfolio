@@ -35,6 +35,7 @@ test("every episode unlocks only at its authorised instant", () => {
     ["FBR-006", "2027-01-02T16:00:00+00:00"],
     ["FBR-007", "2027-01-05T16:00:00+00:00"],
     ["FBR-008", "2027-01-08T16:00:00+00:00"],
+    ["FBR-009", "2027-01-11T16:00:00+00:00"],
   ];
   assert.deepEqual(
     episodes.map((item) => [item.id, item.publishAt]),
@@ -187,7 +188,7 @@ test("dist guard rejects private paths and AppleDouble filenames", () => {
 
 test("Shorts carry their 16:00 GMT schedule but never unlock Watch without a URL", () => {
   const times = episodes.flatMap((ep) => ep.shorts.map((s) => s.publishAt));
-  assert.equal(times.length, 32);
+  assert.equal(times.length, 36);
   assert.deepEqual(times, [
     "2026-12-19T16:00:00+00:00",
     "2026-12-22T16:00:00+00:00",
@@ -221,6 +222,10 @@ test("Shorts carry their 16:00 GMT schedule but never unlock Watch without a URL
     "2027-01-10T16:00:00+00:00",
     "2027-01-13T16:00:00+00:00",
     "2027-01-16T16:00:00+00:00",
+    "2027-01-11T16:00:00+00:00",
+    "2027-01-13T16:00:00+00:00",
+    "2027-01-17T16:00:00+00:00",
+    "2027-01-20T16:00:00+00:00",
   ]);
   const afterAll = new Date("2027-01-31T00:00:00Z");
   // Only FBR-001-S1 has been confirmed live (David, 19 Dec 2026).
@@ -292,7 +297,7 @@ test("velocity tilt is limited to six degrees and preserves the scissor vertices
   assert.equal(cutoutPolygon(0, 6).match(/var\(--mx\)/g).length, 9);
 });
 
-test("dist guard allows exactly the eight approved episode URLs plus the confirmed live Short, nothing else", () => {
+test("dist guard allows exactly the nine approved episode URLs plus the confirmed live Short, nothing else", () => {
   const approved = [
     "https://youtu.be/9QhW_kqJn1k",
     "https://youtu.be/K3QxGHDY4yc",
@@ -302,6 +307,7 @@ test("dist guard allows exactly the eight approved episode URLs plus the confirm
     "https://youtu.be/YKUDpKP9hrY",
     "https://youtu.be/jP81qyYhAbQ",
     "https://youtu.be/aNPIaxiV1lU",
+    "https://youtu.be/EBDHRowkvB0",
   ];
   assert.deepEqual(
     episodes.map((episode) => episode.youtubeUrl),
@@ -375,6 +381,8 @@ test("case board defaults to newest Watch, otherwise earliest upcoming", () => {
     new Date("2027-01-05T16:00:00Z"),
     new Date("2027-01-08T15:59:59Z"),
     new Date("2027-01-08T16:00:00Z"),
+    new Date("2027-01-11T15:59:59Z"),
+    new Date("2027-01-11T16:00:00Z"),
   ]) {
     const views = episodes.map((item) => ({
       key: item.id,
@@ -419,7 +427,16 @@ test("archive appears only above eight episodes", () => {
     assert.equal(shouldShowArchive(count), true);
 });
 test("film hashes accept only known, correctly encoded keys", () => {
-  const keys = ["heist", "cash-out", "75-cents", "cryptoqueen", "banco-rio"];
+  const keys = [
+    "heist",
+    "cash-out",
+    "75-cents",
+    "cryptoqueen",
+    "banco-rio",
+    "twitter-heist",
+    "mirai",
+  ];
+  assert.equal(parseFilmHash("#film-mirai", keys), "mirai");
   assert.equal(parseFilmHash("#film-banco-rio", keys), "banco-rio");
   assert.equal(parseFilmHash("#film-cryptoqueen", keys), "cryptoqueen");
   assert.equal(parseFilmHash("#film-75-cents", keys), "75-cents");
@@ -457,6 +474,7 @@ const {
 test("wide boards chunk without losing or reordering cases", () => {
   for (const [count, lengths] of [
     [7, [7]],
+    [9, [9]],
     [12, [12]],
     [13, [12, 1]],
     [24, [12, 12]],
@@ -510,6 +528,7 @@ test("wide slot geometry uses fixed offsets and fills one, two or three rows", (
 });
 test("string follows occupied snake slots, and highlights adjacent segments only", () => {
   assert.deepEqual(snakeOrder(7), [0, 1, 2, 3, 6, 5, 4]);
+  assert.deepEqual(snakeOrder(9), [0, 1, 2, 3, 7, 6, 5, 4, 8]);
   assert.deepEqual(snakeOrder(12), [0, 1, 2, 3, 7, 6, 5, 4, 8, 9, 10, 11]);
   assert.deepEqual(stringSegments(0), []);
   assert.deepEqual(stringSegments(1), []);
@@ -517,7 +536,7 @@ test("string follows occupied snake slots, and highlights adjacent segments only
   assert.deepEqual(hotSegments(7, 3), [2, 3]);
   assert.deepEqual(hotSegments(7, 4), [5]);
   assert.deepEqual(hotSegments(7, 10), []);
-  for (const n of [1, 7, 12]) {
+  for (const n of [1, 7, 9, 12]) {
     const segments = stringSegments(n),
       order = snakeOrder(n);
     assert.equal(segments.length, n - 1);
@@ -563,6 +582,14 @@ test("noir web keeps the snake and adds only occupied cross-ties", () => {
       7,
       [
         [0, 5],
+        [3, 6],
+      ],
+    ],
+    [
+      9,
+      [
+        [0, 5],
+        [2, 7],
         [3, 6],
       ],
     ],

@@ -69,6 +69,15 @@ import s81 from "../assets/faya-breach/ep08/shorts/short-1.jpg";
 import s82 from "../assets/faya-breach/ep08/shorts/short-2.jpg";
 import s83 from "../assets/faya-breach/ep08/shorts/short-3.jpg";
 import s84 from "../assets/faya-breach/ep08/shorts/short-4.jpg";
+import house from "../assets/faya-breach/ep09/house.webp";
+import lens from "../assets/faya-breach/ep09/lens.webp";
+import tvWait from "../assets/faya-breach/ep09/room.webp";
+import press from "../assets/faya-breach/ep09/press.webp";
+import cover9 from "../assets/faya-breach/ep09/thumbnail.jpg";
+import s91 from "../assets/faya-breach/ep09/shorts/short-1.jpg";
+import s92 from "../assets/faya-breach/ep09/shorts/short-2.jpg";
+import s93 from "../assets/faya-breach/ep09/shorts/short-3.jpg";
+import s94 from "../assets/faya-breach/ep09/shorts/short-4.jpg";
 export interface Scene {
   key: string;
   number: string;
@@ -230,6 +239,25 @@ export const scenes: Scene[] = [
     // Plate coordinates: the cyan window of the middle house.
     hotspot: [0.41, 0.68],
   },
+  {
+    key: "mirai",
+    number: "09",
+    label: "Mirai",
+    base: house,
+    baseAlt:
+      "An autumn street: a blue house with a red front door and a tree shedding yellow leaves.",
+    clue: lens,
+    clueAlt:
+      "A security camera under the eaves, its dark lens glinting beside the red door.",
+    inset: tvWait,
+    insetAlt: "A television showing a loading spinner over a desert sunset.",
+    strip: press,
+    stripAlt: "A hand pressing play on a remote control on a yellow sofa.",
+    before: "Looks like any house.",
+    after: "What was it sending?",
+    // Plate coordinates: the red front door.
+    hotspot: [0.5, 0.45],
+  },
 ];
 export const episodeArt = [
   { label: "The heist", cover: cover1, shorts: [s11, s12, s13, s14] },
@@ -305,6 +333,20 @@ export const episodeArt = [
       "Illustrated cover: a storm cloud over a cornfield and a silo, a laptop at the edge of the frame. Tornado warning, why couldn’t they tweet?",
       "Illustrated cover: a single letter W on a card beside a coffee cup. One letter, worth thousands?",
       "Illustrated cover: a blue verified tick on a profile, above a man in a red shirt looking at his phone. The blue tick, what did it prove?",
+    ],
+  },
+
+  {
+    label: "Mirai",
+    cover: cover9,
+    coverAlt:
+      "Illustrated cover: a man’s glasses and worried eyes beside an unplugged power cord and the words Evidence gone?",
+    shorts: [s91, s92, s93, s94],
+    shortAlts: [
+      "Illustrated cover: a figure in a dark coat carrying a parcel down an office corridor above a small plane over an Alaskan river. The FBI had it, why did it disappear?",
+      "Illustrated cover: a game controller on a bed above a remote control on a sofa. The target was PlayStation, so why did Netflix fail?",
+      "Illustrated cover: two players at monitors showing a blocky village above a quiet fountain square. 100 players on Friday, gone by Monday?",
+      "Illustrated cover: a close-up of a security camera lens above a house with a red door. Your security camera, what was it sending?",
     ],
   },
 ];

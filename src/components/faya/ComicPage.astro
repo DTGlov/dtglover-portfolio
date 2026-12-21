@@ -23,10 +23,18 @@ import twitterRoom from "../../assets/faya-breach/ep08/room.webp";
 import twitterTap from "../../assets/faya-breach/ep08/tap.webp";
 import twitterTick from "../../assets/faya-breach/ep08/tick.webp";
 import twitterTrain from "../../assets/faya-breach/ep08/train.webp";
+import miraiFeed from "../../assets/faya-breach/ep09/feed.webp";
+import miraiFriend from "../../assets/faya-breach/ep09/friend.webp";
+import miraiOrders from "../../assets/faya-breach/ep09/orders.webp";
+import miraiPad from "../../assets/faya-breach/ep09/pad.webp";
+import miraiPhone from "../../assets/faya-breach/ep09/phone.webp";
+import miraiPorch from "../../assets/faya-breach/ep09/porch.webp";
+import miraiPress from "../../assets/faya-breach/ep09/press.webp";
+import miraiRoom from "../../assets/faya-breach/ep09/room.webp";
 // Deterministic round-robin: all scene plates first, then selected supporting
-// plates. Eight episodes contribute 30 scene + 21 supporting plates (51 total):
-// two supports for Episodes 1–7 and all seven remaining Episode 8 plates.
-// Interleave each group in episode order; retain all eleven Episode 8 plates.
+// plates. Nine episodes contribute 34 scene + 29 supporting plates (63 total):
+// two supports for Episodes 1–7 and all remaining Episode 8–9 plates.
+// Interleave each group in episode order; retain all eleven Episode 8 and twelve Episode 9 plates.
 const supporting = [
   [key, phone],
   [hand, pass],
@@ -44,6 +52,16 @@ const supporting = [
     twitterTick,
     twitterTrain,
   ],
+  [
+    miraiFeed,
+    miraiFriend,
+    miraiOrders,
+    miraiPad,
+    miraiPhone,
+    miraiPorch,
+    miraiPress,
+    miraiRoom,
+  ],
 ];
 const scenePlates = scenes.map((scene) =>
   [scene.base, scene.clue, scene.inset, scene.strip ?? scene.macro].filter(
@@ -57,7 +75,7 @@ const interleave = <T,>(groups: T[][]): T[] =>
   ).flat();
 const plates = [...interleave(scenePlates), ...interleave(supporting)].slice(
   0,
-  51,
+  63,
 );
 const captions = [
   "FRIDAY. NOTHING.",

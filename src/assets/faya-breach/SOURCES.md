@@ -113,6 +113,23 @@ Episode 3 art is approved by David for the public portfolio. Earlier clearance n
 | …/YouTube_Release_v01/03_Short_2/02_The_Tornado_Warning_Cover.png | faya-breach/ep08/shorts/short-2.jpg | 1080x1920 | PNG→JPEG q92 | Episode 8 Short 2 cover | e38b2f1397cf |
 | …/YouTube_Release_v01/04_Short_3/03_One_Letter_Twitter_Names_Cover.png | faya-breach/ep08/shorts/short-3.jpg | 1080x1920 | PNG→JPEG q92 | Episode 8 Short 3 cover | 4a9dd2b510cb |
 | …/YouTube_Release_v01/05_Short_4/04_The_Blue_Check_Was_Real_Cover.png | faya-breach/ep08/shorts/short-4.jpg | 1080x1920 | PNG→JPEG q92 | Episode 8 Short 4 cover | 6e0a169f08ca |
+| …/FBR-009_MIRAI/Opening_v01/Art/feed.png | faya-breach/ep09/feed.webp | 1672x941 | full frame; PNG→WebP q94 | Episode 9 scene art, approved for public portfolio by David (11 Jan 2027 release) | df7cbd39aa19 |
+| …/FBR-009_MIRAI/Opening_v01/Art/friend.png | faya-breach/ep09/friend.webp | 1672x941 | full frame; PNG→WebP q94 | Episode 9 scene art, approved for public portfolio by David (11 Jan 2027 release) | c09a94b7ec64 |
+| …/FBR-009_MIRAI/Opening_v01/Art/house.png | faya-breach/ep09/house.webp | 1672x941 | full frame; PNG→WebP q94 | Episode 9 scene art, approved for public portfolio by David (11 Jan 2027 release) | 912416f490dc |
+| …/FBR-009_MIRAI/Opening_v01/Art/lens.png | faya-breach/ep09/lens.webp | 1672x941 | full frame; PNG→WebP q94 | Episode 9 scene art, approved for public portfolio by David (11 Jan 2027 release) | 4a4a6b3b82e6 |
+| …/FBR-009_MIRAI/Opening_v01/Art/orders.png | faya-breach/ep09/orders.webp | 1672x941 | full frame; PNG→WebP q94 | Episode 9 scene art, approved for public portfolio by David (11 Jan 2027 release) | e9ee9476448f |
+| …/FBR-009_MIRAI/Opening_v01/Art/pad.png | faya-breach/ep09/pad.webp | 1672x941 | full frame; PNG→WebP q94 | Episode 9 scene art, approved for public portfolio by David (11 Jan 2027 release) | 4c10da367bf1 |
+| …/FBR-009_MIRAI/Opening_v01/Art/phone.png | faya-breach/ep09/phone.webp | 1672x941 | full frame; PNG→WebP q94 | Episode 9 scene art, approved for public portfolio by David (11 Jan 2027 release) | 71b5ba4d5c69 |
+| …/FBR-009_MIRAI/Opening_v01/Art/porch.png | faya-breach/ep09/porch.webp | 1672x941 | full frame; PNG→WebP q94 | Episode 9 scene art, approved for public portfolio by David (11 Jan 2027 release) | c79d62d28f2e |
+| …/FBR-009_MIRAI/Opening_v01/Art/press.png | faya-breach/ep09/press.webp | 1672x941 | full frame; PNG→WebP q94 | Episode 9 scene art, approved for public portfolio by David (11 Jan 2027 release) | 87e508163d49 |
+| …/FBR-009_MIRAI/Opening_v01/Art/remote.png | faya-breach/ep09/remote.webp | 1672x941 | full frame; PNG→WebP q94 | Episode 9 scene art, approved for public portfolio by David (11 Jan 2027 release) | f2ad9699c167 |
+| …/FBR-009_MIRAI/Opening_v01/Art/room.png | faya-breach/ep09/room.webp | 1672x941 | full frame; PNG→WebP q94 | Episode 9 scene art, approved for public portfolio by David (11 Jan 2027 release) | 873c0e4d51f6 |
+| …/FBR-009_MIRAI/Opening_v01/Art/wait.png | faya-breach/ep09/wait.webp | 1672x941 | full frame; PNG→WebP q94 | Episode 9 scene art, approved for public portfolio by David (11 Jan 2027 release) | 481a3b3c97a5 |
+| …/YouTube_Release_v01/01_Episode/FBR-009_Evidence_Gone_Final.jpg | faya-breach/ep09/thumbnail.jpg | 1280x720 | unchanged | Episode 9 cover | 3d8986b7e579 |
+| …/YouTube_Release_v01/02_Short_1/01_Why_Did_the_FBIs_Evidence_Disappear_in_Alaska_Cover.png | faya-breach/ep09/shorts/short-1.jpg | 1080x1920 | PNG→JPEG q92 | Episode 9 Short 1 cover | e52488e98844 |
+| …/YouTube_Release_v01/03_Short_2/02_PlayStation_and_Netflix_Cover.png | faya-breach/ep09/shorts/short-2.jpg | 1080x1920 | PNG→JPEG q92 | Episode 9 Short 2 cover | be574228293f |
+| …/YouTube_Release_v01/04_Short_3/03_Minecraft_Rivalry_Cover.png | faya-breach/ep09/shorts/short-3.jpg | 1080x1920 | PNG→JPEG q92 | Episode 9 Short 3 cover | 03ee715bd164 |
+| …/YouTube_Release_v01/05_Short_4/04_Your_Security_Camera_Cover.png | faya-breach/ep09/shorts/short-4.jpg | 1080x1920 | PNG→JPEG q92 | Episode 9 Short 4 cover | c24f0e2faa1b |
 
 ## Website framing
 
