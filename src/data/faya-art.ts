@@ -78,6 +78,15 @@ import s91 from "../assets/faya-breach/ep09/shorts/short-1.jpg";
 import s92 from "../assets/faya-breach/ep09/shorts/short-2.jpg";
 import s93 from "../assets/faya-breach/ep09/shorts/short-3.jpg";
 import s94 from "../assets/faya-breach/ep09/shorts/short-4.jpg";
+import litter from "../assets/faya-breach/ep10/litter.webp";
+import vault from "../assets/faya-breach/ep10/vault.webp";
+import antwerpPaper from "../assets/faya-breach/ep10/paper.webp";
+import antwerpPhone from "../assets/faya-breach/ep10/phone.webp";
+import cover10 from "../assets/faya-breach/ep10/thumbnail.jpg";
+import s101 from "../assets/faya-breach/ep10/shorts/short-1.jpg";
+import s102 from "../assets/faya-breach/ep10/shorts/short-2.jpg";
+import s103 from "../assets/faya-breach/ep10/shorts/short-3.jpg";
+import s104 from "../assets/faya-breach/ep10/shorts/short-4.jpg";
 export interface Scene {
   key: string;
   number: string;
@@ -258,6 +267,25 @@ export const scenes: Scene[] = [
     // Plate coordinates: the red front door.
     hotspot: [0.5, 0.45],
   },
+  {
+    key: "antwerp",
+    number: "10",
+    label: "Antwerp",
+    base: litter,
+    baseAlt:
+      "A torn black bin bag spills envelopes and a bottle across frosty leaves beside a motorway.",
+    clue: vault,
+    clueAlt:
+      "A steel vault door with a six-spoke wheel and a red alarm button.",
+    inset: antwerpPaper,
+    insetAlt: "A gloved hand picks up a cream envelope from the frosty leaves.",
+    strip: antwerpPhone,
+    stripAlt: "A dark desk phone on a wooden counter beside a jug of apples.",
+    before: "Just rubbish.",
+    after: "What was inside?",
+    // Plate coordinates: the torn mouth of the bin bag.
+    hotspot: [0.32, 0.45],
+  },
 ];
 export const episodeArt = [
   { label: "The heist", cover: cover1, shorts: [s11, s12, s13, s14] },
@@ -347,6 +375,19 @@ export const episodeArt = [
       "Illustrated cover: a game controller on a bed above a remote control on a sofa. The target was PlayStation, so why did Netflix fail?",
       "Illustrated cover: two players at monitors showing a blocky village above a quiet fountain square. 100 players on Friday, gone by Monday?",
       "Illustrated cover: a close-up of a security camera lens above a house with a red door. Your security camera, what was it sending?",
+    ],
+  },
+  {
+    label: "Antwerp",
+    cover: cover10,
+    coverAlt:
+      "Illustrated cover: an open bank vault with a red jewellery box and a glittering diamond on the floor beside the words $100 million gone",
+    shorts: [s101, s102, s103, s104],
+    shortAlts: [
+      "Illustrated cover: an angry man in a flat cap and red scarf above a torn bag spilling envelopes. A $100 million heist, he called about rubbish.",
+      "Illustrated cover: a smiling man in glasses glancing sideways in a bank lobby above two men talking. Keep him talking until the police arrive.",
+      "Illustrated cover: a grey-haired man in a dark coat in profile in a bank lobby above rows of safe deposit boxes. The thief was a tenant, why rent a box?",
+      "Illustrated cover: fluorescent ceiling lights above a vault door. The lights were on, what did the guard find?",
     ],
   },
 ];

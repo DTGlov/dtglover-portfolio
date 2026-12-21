@@ -130,6 +130,19 @@ Episode 3 art is approved by David for the public portfolio. Earlier clearance n
 | …/YouTube_Release_v01/03_Short_2/02_PlayStation_and_Netflix_Cover.png | faya-breach/ep09/shorts/short-2.jpg | 1080x1920 | PNG→JPEG q92 | Episode 9 Short 2 cover | be574228293f |
 | …/YouTube_Release_v01/04_Short_3/03_Minecraft_Rivalry_Cover.png | faya-breach/ep09/shorts/short-3.jpg | 1080x1920 | PNG→JPEG q92 | Episode 9 Short 3 cover | 03ee715bd164 |
 | …/YouTube_Release_v01/05_Short_4/04_Your_Security_Camera_Cover.png | faya-breach/ep09/shorts/short-4.jpg | 1080x1920 | PNG→JPEG q92 | Episode 9 Short 4 cover | c24f0e2faa1b |
+| …/FBR-010_ANTWERP_DIAMOND_HEIST/Opening_v01/Art/august.png | faya-breach/ep10/august.webp | 1672x941 | full frame; PNG→WebP q94 | Episode 10 scene art, approved for public portfolio by David (14 Jan 2027 release) | d7006c87484c |
+| …/FBR-010_ANTWERP_DIAMOND_HEIST/Opening_v01/Art/boots.png | faya-breach/ep10/boots.webp | 1672x941 | full frame; PNG→WebP q94 | Episode 10 scene art, approved for public portfolio by David (14 Jan 2027 release) | bcb9e3e398e2 |
+| …/FBR-010_ANTWERP_DIAMOND_HEIST/Opening_v01/Art/call.png | faya-breach/ep10/call.webp | 1672x941 | full frame; PNG→WebP q94 | Episode 10 scene art, approved for public portfolio by David (14 Jan 2027 release) | 5076f2baf7e5 |
+| …/FBR-010_ANTWERP_DIAMOND_HEIST/Opening_v01/Art/litter.png | faya-breach/ep10/litter.webp | 1672x941 | full frame; PNG→WebP q94 | Episode 10 scene art, approved for public portfolio by David (14 Jan 2027 release) | 76c9d7ce2689 |
+| …/FBR-010_ANTWERP_DIAMOND_HEIST/Opening_v01/Art/paper.png | faya-breach/ep10/paper.webp | 1672x941 | full frame; PNG→WebP q94 | Episode 10 scene art, approved for public portfolio by David (14 Jan 2027 release) | 9bc2845a46fc |
+| …/FBR-010_ANTWERP_DIAMOND_HEIST/Opening_v01/Art/phone.png | faya-breach/ep10/phone.webp | 1672x941 | full frame; PNG→WebP q94 | Episode 10 scene art, approved for public portfolio by David (14 Jan 2027 release) | b890ce00a9ee |
+| …/FBR-010_ANTWERP_DIAMOND_HEIST/Opening_v01/Art/road.png | faya-breach/ep10/road.webp | 1672x941 | full frame; PNG→WebP q94 | Episode 10 scene art, approved for public portfolio by David (14 Jan 2027 release) | 0c20c4e33555 |
+| …/FBR-010_ANTWERP_DIAMOND_HEIST/Opening_v01/Art/vault.png | faya-breach/ep10/vault.webp | 1672x941 | full frame; PNG→WebP q94 | Episode 10 scene art, approved for public portfolio by David (14 Jan 2027 release) | 6ec6f930f7a8 |
+| …/YouTube_Release_v01/01_Episode/FBR-010_Antwerp_100_Million_Gone_Final.jpg | faya-breach/ep10/thumbnail.jpg | 1280x720 | unchanged | Episode 10 cover | e07f7707f5c3 |
+| …/YouTube_Release_v01/02_Short_1/01_The_Rubbish_Complaint_and_the_Diamond_Heist_Cover.png | faya-breach/ep10/shorts/short-1.jpg | 1080x1920 | PNG→JPEG q92 | Episode 10 Short 1 cover | 42d7a1d70fd6 |
+| …/YouTube_Release_v01/03_Short_2/02_Keep_Him_Talking_Cover.png | faya-breach/ep10/shorts/short-2.jpg | 1080x1920 | PNG→JPEG q92 | Episode 10 Short 2 cover | 39b4b794cdc6 |
+| …/YouTube_Release_v01/04_Short_3/03_The_Thiefs_Safe_Deposit_Box_Cover.png | faya-breach/ep10/shorts/short-3.jpg | 1080x1920 | PNG→JPEG q92 | Episode 10 Short 3 cover | 56d5fef00645 |
+| …/YouTube_Release_v01/05_Short_4/04_The_Vault_Lights_Cover.png | faya-breach/ep10/shorts/short-4.jpg | 1080x1920 | PNG→JPEG q92 | Episode 10 Short 4 cover | 6d5e9a33f514 |
 
 ## Website framing
 

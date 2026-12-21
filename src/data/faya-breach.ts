@@ -282,6 +282,29 @@ export const episodes: Episode[] = [
       ["What Was Your Security Camera Sending Out?", "2027-01-20"],
     ]),
   },
+  {
+    id: "FBR-010",
+    number: "10",
+    title: "How a Bag of Trash Exposed a $100 Million Diamond Heist",
+    hook: "August Van Camp wanted to know who kept dumping rubbish on his land. On a Monday morning in Belgium, he found an envelope bearing three words. Antwerp Diamond Center.",
+    status: "scheduled",
+    youtubeUrl: "https://youtu.be/e2aGNCHZ8R8",
+    publishAt: "2027-01-14T16:00:00+00:00",
+    verifiedPublic: false,
+    autoRelease: true,
+    shorts: shorts("FBR-010", [
+      [
+        "How Did a Rubbish Complaint Help Crack a $100 Million Diamond Heist?",
+        "2027-01-14",
+      ],
+      [
+        "How Do You Keep a Diamond Heist Suspect Talking Until Police Arrive?",
+        "2027-01-16",
+      ],
+      ["Why Did a Diamond Thief Rent His Own Safe Deposit Box?", "2027-01-19"],
+      ["Why Were the Lights On Inside the Antwerp Vault?", "2027-01-21"],
+    ]),
+  },
 ];
 export function releaseWarnings(items: ReleaseItem[]): string[] {
   return items.flatMap((item) => [

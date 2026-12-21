@@ -18,6 +18,7 @@ const authorisedEpisodeUrls = new Set([
   "https://youtu.be/jP81qyYhAbQ",
   "https://youtu.be/aNPIaxiV1lU",
   "https://youtu.be/EBDHRowkvB0",
+  "https://youtu.be/e2aGNCHZ8R8",
   // Shorts, added once each is confirmed public.
   "https://youtube.com/shorts/pGiQdkw6gCM",
 ]);

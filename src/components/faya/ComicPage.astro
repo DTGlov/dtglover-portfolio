@@ -31,10 +31,14 @@ import miraiPhone from "../../assets/faya-breach/ep09/phone.webp";
 import miraiPorch from "../../assets/faya-breach/ep09/porch.webp";
 import miraiPress from "../../assets/faya-breach/ep09/press.webp";
 import miraiRoom from "../../assets/faya-breach/ep09/room.webp";
+import antwerpAugust from "../../assets/faya-breach/ep10/august.webp";
+import antwerpBoots from "../../assets/faya-breach/ep10/boots.webp";
+import antwerpCall from "../../assets/faya-breach/ep10/call.webp";
+import antwerpRoad from "../../assets/faya-breach/ep10/road.webp";
 // Deterministic round-robin: all scene plates first, then selected supporting
-// plates. Nine episodes contribute 34 scene + 29 supporting plates (63 total):
-// two supports for Episodes 1–7 and all remaining Episode 8–9 plates.
-// Interleave each group in episode order; retain all eleven Episode 8 and twelve Episode 9 plates.
+// plates. Ten episodes contribute 38 scene + 33 supporting plates (71 total):
+// two supports for Episodes 1–7 and all remaining Episode 8–10 plates.
+// Interleave each group in episode order; retain all plates from Episodes 8–10.
 const supporting = [
   [key, phone],
   [hand, pass],
@@ -62,6 +66,7 @@ const supporting = [
     miraiPress,
     miraiRoom,
   ],
+  [antwerpAugust, antwerpBoots, antwerpCall, antwerpRoad],
 ];
 const scenePlates = scenes.map((scene) =>
   [scene.base, scene.clue, scene.inset, scene.strip ?? scene.macro].filter(
@@ -73,10 +78,7 @@ const interleave = <T,>(groups: T[][]): T[] =>
     { length: Math.max(...groups.map((group) => group.length)) },
     (_, index) => groups.flatMap((group) => group.slice(index, index + 1)),
   ).flat();
-const plates = [...interleave(scenePlates), ...interleave(supporting)].slice(
-  0,
-  63,
-);
+const plates = [...interleave(scenePlates), ...interleave(supporting)];
 const captions = [
   "FRIDAY. NOTHING.",
   "A CONTAINER MOVES.",
