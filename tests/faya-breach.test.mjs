@@ -38,6 +38,7 @@ test("every episode unlocks only at its authorised instant", () => {
     ["FBR-009", "2027-01-11T16:00:00+00:00"],
     ["FBR-010", "2027-01-14T16:00:00+00:00"],
     ["FBR-011", "2027-01-17T16:00:00+00:00"],
+    ["FBR-012", "2027-01-20T16:00:00+00:00"],
   ];
   assert.deepEqual(
     episodes.map((item) => [item.id, item.publishAt]),
@@ -236,6 +237,10 @@ test("Shorts carry their 16:00 GMT schedule but never unlock Watch without a URL
     "2027-01-19T16:00:00+00:00",
     "2027-01-22T16:00:00+00:00",
     "2027-01-25T16:00:00+00:00",
+    "2027-01-20T16:00:00+00:00",
+    "2027-01-23T16:00:00+00:00",
+    "2027-01-26T16:00:00+00:00",
+    "2027-01-30T16:00:00+00:00",
   ]);
   const afterAll = new Date("2027-01-31T00:00:00Z");
   // Only FBR-001-S1 has been confirmed live (David, 19 Dec 2026).
@@ -320,6 +325,7 @@ test("dist guard allows exactly the approved episode URLs plus the confirmed liv
     "https://youtu.be/EBDHRowkvB0",
     "https://youtu.be/e2aGNCHZ8R8",
     "https://youtu.be/zftWzS1kA5A",
+    "https://youtu.be/ABtPGTJnOmM",
   ];
   assert.deepEqual(
     episodes.map((episode) => episode.youtubeUrl),
@@ -397,6 +403,8 @@ test("case board defaults to newest Watch, otherwise earliest upcoming", () => {
     new Date("2027-01-11T16:00:00Z"),
     new Date("2027-01-17T15:59:59Z"),
     new Date("2027-01-17T16:00:00Z"),
+    new Date("2027-01-20T15:59:59Z"),
+    new Date("2027-01-20T16:00:00Z"),
   ]) {
     const views = episodes.map((item) => ({
       key: item.id,
@@ -451,7 +459,9 @@ test("film hashes accept only known, correctly encoded keys", () => {
     "mirai",
     "antwerp",
     "knight-capital",
+    "caller-102",
   ];
+  assert.equal(parseFilmHash("#film-caller-102", keys), "caller-102");
   assert.equal(parseFilmHash("#film-knight-capital", keys), "knight-capital");
   assert.equal(parseFilmHash("#film-mirai", keys), "mirai");
   assert.equal(parseFilmHash("#film-banco-rio", keys), "banco-rio");

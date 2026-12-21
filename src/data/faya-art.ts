@@ -96,6 +96,15 @@ import s111 from "../assets/faya-breach/ep11/shorts/short-1.jpg";
 import s112 from "../assets/faya-breach/ep11/shorts/short-2.jpg";
 import s113 from "../assets/faya-breach/ep11/shorts/short-3.jpg";
 import s114 from "../assets/faya-breach/ep11/shorts/short-4.jpg";
+import callerBooth from "../assets/faya-breach/ep12/booth.webp";
+import callerCar from "../assets/faya-breach/ep12/car.webp";
+import callerListener from "../assets/faya-breach/ep12/listener.webp";
+import callerLights from "../assets/faya-breach/ep12/lights.webp";
+import cover12 from "../assets/faya-breach/ep12/thumbnail.jpg";
+import s121 from "../assets/faya-breach/ep12/shorts/short-1.jpg";
+import s122 from "../assets/faya-breach/ep12/shorts/short-2.jpg";
+import s123 from "../assets/faya-breach/ep12/shorts/short-3.jpg";
+import s124 from "../assets/faya-breach/ep12/shorts/short-4.jpg";
 export interface Scene {
   key: string;
   number: string;
@@ -316,6 +325,26 @@ export const scenes: Scene[] = [
     // Plate coordinates: over the trading floor crowd and screens.
     hotspot: [0.5, 0.4],
   },
+  {
+    key: "caller-102",
+    number: "12",
+    label: "Caller 102",
+    base: callerBooth,
+    baseAlt:
+      "A radio host in headphones works a mixing desk with a row of cream telephones above a Los Angeles skyline.",
+    clue: callerCar,
+    clueAlt: "A red convertible sports car parked on a palm-lined street.",
+    inset: callerListener,
+    insetAlt:
+      "A woman in a yellow shirt holds a cream phone to her ear in a green kitchen.",
+    strip: callerLights,
+    stripAlt:
+      "A row of lit red and amber studio phone buttons beside a microphone.",
+    before: "You’re caller 101.",
+    after: "Who controls the lines?",
+    // Plate coordinates: over the row of phones on the desk.
+    hotspot: [0.35, 0.55],
+  },
 ];
 export const episodeArt = [
   { label: "The heist", cover: cover1, shorts: [s11, s12, s13, s14] },
@@ -431,6 +460,19 @@ export const episodeArt = [
       "Illustrated cover: a wide-eyed sweating man in glasses above a desk with a keyboard and email window. 97 emails before the bell.",
       "Illustrated cover: a woman in profile by a window above a scrolling table of trades. 100 shares, why is it still buying?",
       "Illustrated cover: a worried woman and a man with his hand at his chin above rows of server racks. One missed update, the fix made it worse.",
+    ],
+  },
+  {
+    label: "Caller 102",
+    cover: cover12,
+    coverAlt:
+      "Illustrated cover: a figure in an FBI jacket seen from behind beside a red convertible under palm trees, beneath the words He won. Now what?",
+    shorts: [s121, s122, s123, s124],
+    shortAlts: [
+      "Illustrated cover: a worried woman in a yellow shirt on a kitchen phone above a red sports car. Caller 101, one call from a Porsche.",
+      "Illustrated cover: a red convertible on a palm-lined street above a tied manila envelope. He won a Porsche, the FBI wanted him.",
+      "Illustrated cover: a record turntable above a red sports car. Three songs, one Porsche.",
+      "Illustrated cover: a tense man in a white shirt and teal tie above a supermarket entrance. He got away, then he came back.",
     ],
   },
 ];

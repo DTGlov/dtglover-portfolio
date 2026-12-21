@@ -331,6 +331,26 @@ export const episodes: Episode[] = [
       ],
     ]),
   },
+  {
+    id: "FBR-012",
+    number: "12",
+    title: "How a Hacker Made Sure He Was Caller 102",
+    hook: "Imagine finally getting through to a radio station. You’re caller 101. Caller 102 wins a brand-new Porsche.",
+    status: "scheduled",
+    youtubeUrl: "https://youtu.be/ABtPGTJnOmM",
+    publishAt: "2027-01-20T16:00:00+00:00",
+    verifiedPublic: false,
+    autoRelease: true,
+    shorts: shorts("FBR-012", [
+      ["How Did a Hacker Make Sure He Was Caller 102?", "2027-01-20"],
+      [
+        "He Won a Porsche. Why Was the FBI Already Looking for Him?",
+        "2027-01-23",
+      ],
+      ["Which Three Songs Could Win You a Porsche?", "2027-01-26"],
+      ["How Did a Supermarket Clerk Catch a Wanted Hacker?", "2027-01-30"],
+    ]),
+  },
 ];
 export function releaseWarnings(items: ReleaseItem[]): string[] {
   return items.flatMap((item) => [
