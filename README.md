@@ -41,11 +41,11 @@ Edit `src/data/faya-breach.ts`. Each episode and Short has its own HTTPS YouTube
 
 ### Timed release
 
-David authorised automatic release for the eight episodes: Bangladesh Bank on **19 December 2026 at 16:00 GMT**, Maersk on **20 December 2026 at 16:00 GMT**, the dark web takeover on **25 December 2026 at 16:00 GMT**, the ATM cash-out on **28 December 2026 at 16:00 GMT**, The Cuckoo’s Egg on **30 December 2026 at 16:00 GMT**, The Cryptoqueen on **2 January 2027 at 16:00 GMT**, Banco Río on **5 January 2027 at 16:00 GMT**, and The Twitter heist on **8 January 2027 at 16:00 GMT**. Their `autoRelease: true` setting makes the build clock render Watch once due. In an already-built page, a small client timer creates the Watch link at the specified instant, including after a sleeping tab resumes. It uses the visitor's device clock and makes no network request to verify YouTube availability. The scheduled URLs are intentionally present in data attributes for these authorised items.
+David authorised automatic release for the nine episodes: Bangladesh Bank on **19 December 2026 at 16:00 GMT**, Maersk on **20 December 2026 at 16:00 GMT**, the dark web takeover on **25 December 2026 at 16:00 GMT**, the ATM cash-out on **28 December 2026 at 16:00 GMT**, The Cuckoo’s Egg on **30 December 2026 at 16:00 GMT**, The Cryptoqueen on **2 January 2027 at 16:00 GMT**, Banco Río on **5 January 2027 at 16:00 GMT**, The Twitter heist on **8 January 2027 at 16:00 GMT**, and Mirai on **11 January 2027 at 16:00 GMT**. Their `autoRelease: true` setting makes the build clock render Watch once due. In an already-built page, a small client timer creates the Watch link at the specified instant, including after a sleeping tab resumes. It uses the visitor's device clock and makes no network request to verify YouTube availability. The scheduled URLs are intentionally present in data attributes for these authorised items.
 
-Without JavaScript, visitors see Coming soon until the next rebuild after release. To add a release later, enter a direct `https://youtu.be/…`, `https://www.youtube.com/watch?v=…` or YouTube Shorts URL and an ISO time with a timezone (for example `2026-12-22T16:00:00+00:00`), explicitly enable `autoRelease` if desired, and rebuild. Items without this opt-in continue to require `verifiedPublic`. All 32 Shorts have their schedule (19 Dec 2026 to 16 Jan 2027, 16:00 GMT). FBR-001-S1 is live (`https://youtube.com/shorts/pGiQdkw6gCM`, no tracking query); the others have no URLs yet and remain Coming soon even after their dates. Publishing a Short later requires David’s URL approval, updating the guard’s explicit allowlist, and opting into timed release or marking it verified public.
+Without JavaScript, visitors see Coming soon until the next rebuild after release. To add a release later, enter a direct `https://youtu.be/…`, `https://www.youtube.com/watch?v=…` or YouTube Shorts URL and an ISO time with a timezone (for example `2026-12-22T16:00:00+00:00`), explicitly enable `autoRelease` if desired, and rebuild. Items without this opt-in continue to require `verifiedPublic`. All 36 Shorts have their schedule (19 Dec 2026 to 20 Jan 2027, 16:00 GMT). FBR-001-S1 is live (`https://youtube.com/shorts/pGiQdkw6gCM`, no tracking query); the others have no URLs yet and remain Coming soon even after their dates. Publishing a Short later requires David’s URL approval, updating the guard’s explicit allowlist, and opting into timed release or marking it verified public.
 
-All dates below are at **16:00 GMT**. The eight films have authorised URLs and automatic release enabled; FBR-001-S1 is the only live Short.
+All dates below are at **16:00 GMT**. The nine films have authorised URLs and automatic release enabled; FBR-001-S1 is the only live Short.
 
 | ID         | Title                                                       | Date       |
 | ---------- | ----------------------------------------------------------- | ---------- |
@@ -89,6 +89,11 @@ All dates below are at **16:00 GMT**. The eight films have authorised URLs and a
 | FBR-008-S2 | Why Couldn’t the Weather Service Tweet a Tornado Warning? | 2027-01-10 |
 | FBR-008-S3 | Why Were One-Letter Twitter Names Worth Thousands? | 2027-01-13 |
 | FBR-008-S4 | The Blue Check Was Real. So Why Was It a Scam? | 2027-01-16 |
+| FBR-009    | How a Video Game Rivalry Broke the Internet | 2027-01-11 |
+| FBR-009-S1 | Why Did the FBI’s Evidence Disappear in Alaska? | 2027-01-11 |
+| FBR-009-S2 | How Did an Attack Aimed at PlayStation Disrupt Netflix? | 2027-01-13 |
+| FBR-009-S3 | How Could You Steal a Minecraft Server’s Players in One Weekend? | 2027-01-17 |
+| FBR-009-S4 | What Was Your Security Camera Sending Out? | 2027-01-20 |
 
 Use Node 22, then run:
 
@@ -100,9 +105,9 @@ npm run build # includes the output privacy guard
 rg -n '/Volumes/|file://|faya-breach-local' dist
 ```
 
-The guard accepts exactly the eight authorised episode URLs plus the confirmed live Short and rejects other YouTube URLs, private paths and AppleDouble filenames. Do not import the raw catalogue into client code. `publicEpisodes()` supplies render-safe views. All eight chapters and their public art are included in production; Episodes 3–8 were approved by David for the public site. Asset provenance and display crops are recorded in `src/assets/faya-breach/SOURCES.md`.
+The guard accepts exactly the nine authorised episode URLs plus the confirmed live Short and rejects other YouTube URLs, private paths and AppleDouble filenames. Do not import the raw catalogue into client code. `publicEpisodes()` supplies render-safe views. All nine chapters and their public art are included in production; Episodes 3–9 were approved by David for the public site. Asset provenance and display crops are recorded in `src/assets/faya-breach/SOURCES.md`.
 
-The decorative spread uses a 51-plate pool across twelve inert page slots, with eleven lazy panels per page. Selection is deterministic: include every episode’s scene plates (base, clue, inset and optional strip/macro; 30 total), then two explicitly selected supporting plates for each of Episodes 1–7 and all seven remaining Episode 8 plates (21 supporting plates). Each group is interleaved in episode order; all eleven Episode 8 plates participate in the round-robin mosaic. Inert templates keep offscreen work bounded. The single decorative window remains hidden from assistive technology, clear of clickable content, and supports calm mode, keyboard and touch without layout shifts. The mosaic grid and image sizes are unchanged, with no upscaling. Eight cases currently fill two board rows.
+The decorative spread uses a 63-plate pool across twelve inert page slots, with eleven lazy panels per page. Selection is deterministic: include every episode’s scene plates (base, clue, inset and optional strip/macro; 34 total), then two explicitly selected supporting plates for each of Episodes 1–7 and all seven remaining Episode 8 plates and eight remaining Episode 9 plates (29 supporting plates). Each group is interleaved in episode order; all eleven Episode 8 plates and twelve Episode 9 plates participate in the round-robin mosaic. Inert templates keep offscreen work bounded. The single decorative window remains hidden from assistive technology, clear of clickable content, and supports calm mode, keyboard and touch without layout shifts. The mosaic grid and image sizes are unchanged, with no upscaling. Nine cases currently fill three board rows.
 
 
 ### Wide-screen case board

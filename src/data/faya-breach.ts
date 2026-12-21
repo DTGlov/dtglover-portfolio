@@ -262,6 +262,26 @@ export const episodes: Episode[] = [
       ["The Blue Check Was Real. So Why Was It a Scam?", "2027-01-16"],
     ]),
   },
+  {
+    id: "FBR-009",
+    number: "09",
+    title: "How a Video Game Rivalry Broke the Internet",
+    hook: "Someone wanted to knock the PlayStation Network offline. So why were people who didn’t even own a PlayStation struggling to watch Netflix?",
+    status: "scheduled",
+    youtubeUrl: "https://youtu.be/EBDHRowkvB0",
+    publishAt: "2027-01-11T16:00:00+00:00",
+    verifiedPublic: false,
+    autoRelease: true,
+    shorts: shorts("FBR-009", [
+      ["Why Did the FBI’s Evidence Disappear in Alaska?", "2027-01-11"],
+      ["How Did an Attack Aimed at PlayStation Disrupt Netflix?", "2027-01-13"],
+      [
+        "How Could You Steal a Minecraft Server’s Players in One Weekend?",
+        "2027-01-17",
+      ],
+      ["What Was Your Security Camera Sending Out?", "2027-01-20"],
+    ]),
+  },
 ];
 export function releaseWarnings(items: ReleaseItem[]): string[] {
   return items.flatMap((item) => [
