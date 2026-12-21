@@ -36,6 +36,7 @@ test("every episode unlocks only at its authorised instant", () => {
     ["FBR-007", "2027-01-05T16:00:00+00:00"],
     ["FBR-008", "2027-01-08T16:00:00+00:00"],
     ["FBR-009", "2027-01-11T16:00:00+00:00"],
+    ["FBR-010", "2027-01-14T16:00:00+00:00"],
   ];
   assert.deepEqual(
     episodes.map((item) => [item.id, item.publishAt]),
@@ -188,7 +189,7 @@ test("dist guard rejects private paths and AppleDouble filenames", () => {
 
 test("Shorts carry their 16:00 GMT schedule but never unlock Watch without a URL", () => {
   const times = episodes.flatMap((ep) => ep.shorts.map((s) => s.publishAt));
-  assert.equal(times.length, 36);
+  assert.equal(times.length, episodes.length * 4);
   assert.deepEqual(times, [
     "2026-12-19T16:00:00+00:00",
     "2026-12-22T16:00:00+00:00",
@@ -226,6 +227,10 @@ test("Shorts carry their 16:00 GMT schedule but never unlock Watch without a URL
     "2027-01-13T16:00:00+00:00",
     "2027-01-17T16:00:00+00:00",
     "2027-01-20T16:00:00+00:00",
+    "2027-01-14T16:00:00+00:00",
+    "2027-01-16T16:00:00+00:00",
+    "2027-01-19T16:00:00+00:00",
+    "2027-01-21T16:00:00+00:00",
   ]);
   const afterAll = new Date("2027-01-31T00:00:00Z");
   // Only FBR-001-S1 has been confirmed live (David, 19 Dec 2026).
@@ -297,7 +302,7 @@ test("velocity tilt is limited to six degrees and preserves the scissor vertices
   assert.equal(cutoutPolygon(0, 6).match(/var\(--mx\)/g).length, 9);
 });
 
-test("dist guard allows exactly the nine approved episode URLs plus the confirmed live Short, nothing else", () => {
+test("dist guard allows exactly the ten approved episode URLs plus the confirmed live Short, nothing else", () => {
   const approved = [
     "https://youtu.be/9QhW_kqJn1k",
     "https://youtu.be/K3QxGHDY4yc",
@@ -308,6 +313,7 @@ test("dist guard allows exactly the nine approved episode URLs plus the confirme
     "https://youtu.be/jP81qyYhAbQ",
     "https://youtu.be/aNPIaxiV1lU",
     "https://youtu.be/EBDHRowkvB0",
+    "https://youtu.be/e2aGNCHZ8R8",
   ];
   assert.deepEqual(
     episodes.map((episode) => episode.youtubeUrl),
@@ -529,6 +535,7 @@ test("wide slot geometry uses fixed offsets and fills one, two or three rows", (
 test("string follows occupied snake slots, and highlights adjacent segments only", () => {
   assert.deepEqual(snakeOrder(7), [0, 1, 2, 3, 6, 5, 4]);
   assert.deepEqual(snakeOrder(9), [0, 1, 2, 3, 7, 6, 5, 4, 8]);
+  assert.deepEqual(snakeOrder(10), [0, 1, 2, 3, 7, 6, 5, 4, 8, 9]);
   assert.deepEqual(snakeOrder(12), [0, 1, 2, 3, 7, 6, 5, 4, 8, 9, 10, 11]);
   assert.deepEqual(stringSegments(0), []);
   assert.deepEqual(stringSegments(1), []);
@@ -536,7 +543,7 @@ test("string follows occupied snake slots, and highlights adjacent segments only
   assert.deepEqual(hotSegments(7, 3), [2, 3]);
   assert.deepEqual(hotSegments(7, 4), [5]);
   assert.deepEqual(hotSegments(7, 10), []);
-  for (const n of [1, 7, 9, 12]) {
+  for (const n of [1, 7, 9, 10, 12]) {
     const segments = stringSegments(n),
       order = snakeOrder(n);
     assert.equal(segments.length, n - 1);
@@ -587,6 +594,14 @@ test("noir web keeps the snake and adds only occupied cross-ties", () => {
     ],
     [
       9,
+      [
+        [0, 5],
+        [2, 7],
+        [3, 6],
+      ],
+    ],
+    [
+      10,
       [
         [0, 5],
         [2, 7],
@@ -753,6 +768,7 @@ test("board height grows only when episodes require another row", () => {
     [1, 409.2],
     [5, 679.64],
     [9, 950.08],
+    [10, 950.08],
   ]) {
     assert.equal(
       Number((boardInnerHeight(1296, count) + 20).toFixed(2)),
