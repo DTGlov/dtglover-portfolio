@@ -39,6 +39,7 @@ test("every episode unlocks only at its authorised instant", () => {
     ["FBR-010", "2027-01-14T16:00:00+00:00"],
     ["FBR-011", "2027-01-17T16:00:00+00:00"],
     ["FBR-012", "2027-01-20T16:00:00+00:00"],
+    ["FBR-013", "2027-01-23T16:00:00+00:00"],
   ];
   assert.deepEqual(
     episodes.map((item) => [item.id, item.publishAt]),
@@ -241,6 +242,10 @@ test("Shorts carry their 16:00 GMT schedule but never unlock Watch without a URL
     "2027-01-23T16:00:00+00:00",
     "2027-01-26T16:00:00+00:00",
     "2027-01-30T16:00:00+00:00",
+    "2027-01-23T16:00:00+00:00",
+    "2027-01-25T16:00:00+00:00",
+    "2027-01-27T16:00:00+00:00",
+    "2027-01-30T16:00:00+00:00",
   ]);
   const afterAll = new Date("2027-01-31T00:00:00Z");
   // Only FBR-001-S1 has been confirmed live (David, 19 Dec 2026).
@@ -326,6 +331,7 @@ test("dist guard allows exactly the approved episode URLs plus the confirmed liv
     "https://youtu.be/e2aGNCHZ8R8",
     "https://youtu.be/zftWzS1kA5A",
     "https://youtu.be/ABtPGTJnOmM",
+    "https://youtu.be/pguB1sEOqi8",
   ];
   assert.deepEqual(
     episodes.map((episode) => episode.youtubeUrl),
@@ -460,7 +466,9 @@ test("film hashes accept only known, correctly encoded keys", () => {
     "antwerp",
     "knight-capital",
     "caller-102",
+    "norco",
   ];
+  assert.equal(parseFilmHash("#film-norco", keys), "norco");
   assert.equal(parseFilmHash("#film-caller-102", keys), "caller-102");
   assert.equal(parseFilmHash("#film-knight-capital", keys), "knight-capital");
   assert.equal(parseFilmHash("#film-mirai", keys), "mirai");
@@ -482,6 +490,7 @@ test("film hashes accept only known, correctly encoded keys", () => {
 
 const {
   chunkBoards,
+  boardLabels,
   boardIndex,
   boardRows,
   boardHeightFactor,
@@ -594,6 +603,14 @@ test("wide keyboard clamps arrows and crosses boards, with board-local Home/End"
     [17, 24, "Home", 12],
     [17, 24, "End", 23],
     [12, 13, "End", 12],
+    [12, 13, "Home", 12],
+    [11, 13, "ArrowRight", 12],
+    [12, 13, "ArrowRight", 12],
+    [12, 13, "ArrowLeft", 11],
+    [8, 13, "ArrowDown", 12],
+    [12, 13, "ArrowUp", 8],
+    [11, 13, "Home", 0],
+    [0, 13, "End", 11],
     [3, 7, "End", 6],
     [0, 0, "Home", -1],
     [1, 7, "Enter", 1],
@@ -798,4 +815,39 @@ test("board height grows only when episodes require another row", () => {
     );
   }
   assert.equal(boardRows(13), 3);
+});
+
+test("Norco occupies a single-row second board with singular labels", () => {
+  const boards = chunkBoards(episodes);
+  assert.deepEqual(
+    boards.map((board) => board.length),
+    [12, 1],
+  );
+  assert.equal(boards[1][0].id, "FBR-013");
+  assert.equal(boardRows(boards[1].length), 1);
+  assert.deepEqual(stringPairs(boards[1].length), []);
+  assert.ok(Number.isFinite(pinPoint(0, boards[1].length).x));
+  assert.deepEqual(boardLabels(0, boards[0].length), {
+    range: "01–12",
+    label: "Cases 1 to 12",
+    status: "Showing cases 1 to 12",
+  });
+  assert.deepEqual(boardLabels(1, boards[1].length), {
+    range: "13",
+    label: "Case 13",
+    status: "Showing case 13",
+  });
+  for (const [now, expectedBoard] of [
+    ["2027-01-23T15:59:59Z", 0],
+    ["2027-01-23T16:00:00Z", 1],
+  ]) {
+    const selected = defaultCaseIndex(
+      episodes.map((episode) => ({
+        key: episode.id,
+        publishAt: episode.publishAt,
+        released: getReleaseState(episode, new Date(now)).kind === "watch",
+      })),
+    );
+    assert.equal(boardIndex(selected), expectedBoard);
+  }
 });

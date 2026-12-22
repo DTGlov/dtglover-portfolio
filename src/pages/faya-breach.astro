@@ -9,6 +9,8 @@ import { publicEpisodes, channelUrl } from "../data/faya-breach";
 import "../styles/faya.css";
 import {
   boardIndex,
+  boardLabels,
+  CASES_PER_BOARD,
   boardRows,
   chunkBoards,
   slotGeometry,
@@ -156,10 +158,9 @@ const initialCase = defaultCaseIndex(
                     b === boardIndex(initialCase) ? "true" : "false"
                   }
                   aria-controls={`case-wall-${b}`}
-                  aria-label={`Cases ${b * 12 + 1} to ${b * 12 + cases.length}`}
+                  aria-label={boardLabels(b, cases.length).label}
                 >
-                  {String(b * 12 + 1).padStart(2, "0")}–
-                  {String(b * 12 + cases.length).padStart(2, "0")}
+                  {boardLabels(b, cases.length).range}
                 </button>
               ))}
             </div>
@@ -178,12 +179,11 @@ const initialCase = defaultCaseIndex(
                 data-wall-board={b}
                 hidden={b !== boardIndex(initialCase)}
                 role="tablist"
-                aria-label={`Cases ${b * 12 + 1} to ${b * 12 + cases.length}`}
+                aria-label={boardLabels(b, cases.length).label}
                 style={`--board-rows:${boardRows(cases.length)};--board-bottom-inset:calc(${BOARD_BOTTOM_INSET}px + 6cqw)`}
               >
                 <span class="faya-wall-label" aria-hidden="true">
-                  CASE FILES {String(b * 12 + 1).padStart(2, "0")}–
-                  {String(b * 12 + cases.length).padStart(2, "0")}
+                  CASE FILES {boardLabels(b, cases.length).range}
                 </span>
                 <svg class="faya-wall-string" aria-hidden="true">
                   {stringPairs(cases.length).map((pair) => (
@@ -202,7 +202,7 @@ const initialCase = defaultCaseIndex(
                   return (
                     <span
                       class="faya-wall-pin"
-                      data-wall-pin={b * 12 + slot}
+                      data-wall-pin={b * CASES_PER_BOARD + slot}
                       aria-hidden="true"
                       style={`left:${geometry.left + CARD_WIDTH / 2}%;top:calc(${(geometry.top * boardRows(cases.length)) / 90} * var(--board-row-pitch) + 9px)`}
                     ></span>

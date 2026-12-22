@@ -1,5 +1,7 @@
 import {
   boardIndex,
+  boardLabels,
+  CASES_PER_BOARD,
   boardKeyStep,
   pixelPinPoint,
   lampCentre,
@@ -151,7 +153,7 @@ export function initCaseWall(options: {
     if (!visible.some((card) => card.tabIndex === 0)) visible[0].tabIndex = 0;
     if (previous !== destination)
       wall.querySelector<HTMLElement>("[data-wall-live]")!.textContent =
-        `Showing cases ${index * 12 + 1} to ${index * 12 + visible.length}`;
+        boardLabels(index, visible.length).status;
     if (focusPending) {
       visible
         .find((card) => card.tabIndex === 0)
@@ -241,7 +243,7 @@ export function initCaseWall(options: {
   };
   const measure = (board: HTMLElement) => {
     const count = board.querySelectorAll("[data-wall-case]").length;
-    const slot = selected - Number(board.dataset.wallBoard) * 12;
+    const slot = selected - Number(board.dataset.wallBoard) * CASES_PER_BOARD;
     board.classList.toggle("has-spotlight", slot >= 0 && slot < count);
     if (board.hidden || !wide.matches) return;
     const width = board.clientWidth,
@@ -308,7 +310,7 @@ export function initCaseWall(options: {
         ),
       );
     boards.forEach((board, b) => {
-      const slot = index - b * 12;
+      const slot = index - b * CASES_PER_BOARD;
       const svg = board.querySelector(".faya-wall-string")!;
       const groups = Array.from(
         svg.querySelectorAll<SVGGElement>("[data-string-from]"),
@@ -359,7 +361,7 @@ export function initCaseWall(options: {
   switches.forEach((button, b) =>
     button.addEventListener("click", (event) => {
       focusPending = event.detail === 0;
-      select(boardIndex(selected) === b ? selected : b * 12);
+      select(boardIndex(selected) === b ? selected : b * CASES_PER_BOARD);
       if (requested === shown && focusPending) {
         cards[selected].focus({ preventScroll: true });
         focusPending = false;

@@ -43,10 +43,18 @@ import callerDial from "../../assets/faya-breach/ep12/dial.webp";
 import callerMeters from "../../assets/faya-breach/ep12/meters.webp";
 import callerNight from "../../assets/faya-breach/ep12/night.webp";
 import callerPhone from "../../assets/faya-breach/ep12/phone.webp";
+import norcoAir from "../../assets/faya-breach/ep13/air.webp";
+import norcoBank from "../../assets/faya-breach/ep13/bank.webp";
+import norcoCockpit from "../../assets/faya-breach/ep13/cockpit.webp";
+import norcoEye from "../../assets/faya-breach/ep13/eye.webp";
+import norcoMall from "../../assets/faya-breach/ep13/mall.webp";
+import norcoMirror from "../../assets/faya-breach/ep13/mirror.webp";
+import norcoRoad from "../../assets/faya-breach/ep13/road.webp";
+import norcoRunway from "../../assets/faya-breach/ep13/runway.webp";
 // Deterministic round-robin: all scene plates first, then selected supporting
-// plates. Twelve episodes contribute 46 scene + 41 supporting plates (87 total):
-// two supports for Episodes 1–7 and all remaining Episode 8–12 plates.
-// Interleave each group in episode order; retain all plates from Episodes 8–12.
+// plates. Thirteen episodes contribute 50 scene + 49 supporting plates (99 total):
+// two supports for Episodes 1–7 and all remaining Episode 8–13 plates.
+// Interleave each group in episode order; retain all plates from Episodes 8–13.
 const supporting = [
   [key, phone],
   [hand, pass],
@@ -77,6 +85,16 @@ const supporting = [
   [antwerpAugust, antwerpBoots, antwerpCall, antwerpRoad],
   [knightAisle, knightSkyline, knightTape],
   [callerCord, callerDial, callerMeters, callerNight, callerPhone],
+  [
+    norcoAir,
+    norcoBank,
+    norcoCockpit,
+    norcoEye,
+    norcoMall,
+    norcoMirror,
+    norcoRoad,
+    norcoRunway,
+  ],
 ];
 const scenePlates = scenes.map((scene) =>
   [scene.base, scene.clue, scene.inset, scene.strip ?? scene.macro].filter(

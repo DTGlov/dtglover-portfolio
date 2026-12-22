@@ -351,6 +351,26 @@ export const episodes: Episode[] = [
       ["How Did a Supermarket Clerk Catch a Wanted Hacker?", "2027-01-30"],
     ]),
   },
+  {
+    id: "FBR-013",
+    number: "13",
+    title: "The Bank Robbery That Forced a Police Helicopter Down",
+    hook: "On May 9, 1980, five men robbed a bank in Norco, California. Police chased a yellow pickup toward the mountains. Then the men in the truck opened fire on the helicopter tracking them.",
+    status: "scheduled",
+    youtubeUrl: "https://youtu.be/pguB1sEOqi8",
+    publishAt: "2027-01-23T16:00:00+00:00",
+    verifiedPublic: false,
+    autoRelease: true,
+    shorts: shorts("FBR-013", [
+      ["Did the $20,000 Ever Make It Into the Getaway Truck?", "2027-01-23"],
+      ["How Did a Bank Teller Call Police in Plain Sight?", "2027-01-25"],
+      ["Why Did Bank Robbers Fire at a Police Helicopter?", "2027-01-27"],
+      [
+        "He Stopped to Fix a Mirror. How Did He End Up in a Bank Heist?",
+        "2027-01-30",
+      ],
+    ]),
+  },
 ];
 export function releaseWarnings(items: ReleaseItem[]): string[] {
   return items.flatMap((item) => [

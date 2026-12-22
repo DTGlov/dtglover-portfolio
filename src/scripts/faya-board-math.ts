@@ -69,6 +69,22 @@ export function chunkBoards<T>(cases: readonly T[]): T[][] {
 }
 export const boardIndex = (index: number) =>
   index < 0 ? -1 : Math.floor(index / CASES_PER_BOARD);
+export function boardLabels(index: number, count: number) {
+  const first = index * CASES_PER_BOARD + 1;
+  const last = first + count - 1;
+  const range =
+    count === 1
+      ? String(first).padStart(2, "0")
+      : `${String(first).padStart(2, "0")}–${String(last).padStart(2, "0")}`;
+  return {
+    range,
+    label: count === 1 ? `Case ${first}` : `Cases ${first} to ${last}`,
+    status:
+      count === 1
+        ? `Showing case ${first}`
+        : `Showing cases ${first} to ${last}`,
+  };
+}
 export const boardRows = (count: number) =>
   Math.max(1, Math.ceil(Math.min(12, Math.max(0, count)) / 4));
 export const boardHeightFactor = (count: number) => boardRows(count) / 3;
