@@ -105,6 +105,15 @@ import s121 from "../assets/faya-breach/ep12/shorts/short-1.jpg";
 import s122 from "../assets/faya-breach/ep12/shorts/short-2.jpg";
 import s123 from "../assets/faya-breach/ep12/shorts/short-3.jpg";
 import s124 from "../assets/faya-breach/ep12/shorts/short-4.jpg";
+import norcoChase from "../assets/faya-breach/ep13/chase.webp";
+import norcoDamage from "../assets/faya-breach/ep13/damage.webp";
+import norcoPilot from "../assets/faya-breach/ep13/pilot.webp";
+import norcoTruck from "../assets/faya-breach/ep13/truck.webp";
+import cover13 from "../assets/faya-breach/ep13/thumbnail.jpg";
+import s131 from "../assets/faya-breach/ep13/shorts/short-1.jpg";
+import s132 from "../assets/faya-breach/ep13/shorts/short-2.jpg";
+import s133 from "../assets/faya-breach/ep13/shorts/short-3.jpg";
+import s134 from "../assets/faya-breach/ep13/shorts/short-4.jpg";
 export interface Scene {
   key: string;
   number: string;
@@ -345,6 +354,27 @@ export const scenes: Scene[] = [
     // Plate coordinates: over the row of phones on the desk.
     hotspot: [0.35, 0.55],
   },
+  {
+    key: "norco",
+    number: "13",
+    label: "Norco",
+    base: norcoChase,
+    baseAlt:
+      "Police cars chase a yellow pickup along a highway toward dry mountains.",
+    clue: norcoDamage,
+    clueAlt:
+      "A cracked side mirror on a green van reflects two figures in a car park.",
+    inset: norcoPilot,
+    insetAlt:
+      "A sheriff's pilot in a helmet and mirrored glasses looks out from a helicopter cockpit.",
+    strip: norcoTruck,
+    stripAlt:
+      "A yellow pickup kicks up dust with two armed silhouettes in its bed.",
+    before: "Stop the pickup.",
+    after: "Who is firing?",
+    // Plate coordinates: over the police cars, inside the visible crop.
+    hotspot: [0.55, 0.5],
+  },
 ];
 export const episodeArt = [
   { label: "The heist", cover: cover1, shorts: [s11, s12, s13, s14] },
@@ -473,6 +503,19 @@ export const episodeArt = [
       "Illustrated cover: a red convertible on a palm-lined street above a tied manila envelope. He won a Porsche, the FBI wanted him.",
       "Illustrated cover: a record turntable above a red sports car. Three songs, one Porsche.",
       "Illustrated cover: a tense man in a white shirt and teal tie above a supermarket entrance. He got away, then he came back.",
+    ],
+  },
+  {
+    label: "Norco",
+    cover: cover13,
+    coverAlt:
+      "Illustrated cover: a masked gunman in the bed of a yellow pickup aims a rifle at a police helicopter beside the words $20,000 heist",
+    shorts: [s131, s132, s133, s134],
+    shortAlts: [
+      "Illustrated cover: a yellow pickup above stacks of banknotes on a bank counter. Where's the $20,000?",
+      "Illustrated cover: a worried woman on a cream telephone above a small bank beneath mountains. She saw the robbery, how could she call?",
+      "Illustrated cover: a sheriff's helicopter above a yellow pickup kicking up dust. They hit the chopper, but why?",
+      "Illustrated cover: a cracked van mirror showing two figures, above a man glancing sideways at the wheel. A broken mirror, a stolen van.",
     ],
   },
 ];

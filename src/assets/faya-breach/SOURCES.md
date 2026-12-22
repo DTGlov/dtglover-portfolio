@@ -169,6 +169,23 @@ Episode 3 art is approved by David for the public portfolio. Earlier clearance n
 | …/YouTube_Release_v01/03_Short_2/02_The_FBI_and_the_Porsche_Cover.png | faya-breach/ep12/shorts/short-2.jpg | 1080x1920 | PNG→JPEG q92 | Episode 12 Short 2 cover | 19090ca92bb2 |
 | …/YouTube_Release_v01/04_Short_3/03_Three_Songs_Cover.png | faya-breach/ep12/shorts/short-3.jpg | 1080x1920 | PNG→JPEG q92 | Episode 12 Short 3 cover | 2da842a540c6 |
 | …/YouTube_Release_v01/05_Short_4/04_The_Second_Visit_Cover.png | faya-breach/ep12/shorts/short-4.jpg | 1080x1920 | PNG→JPEG q92 | Episode 12 Short 4 cover | b3d50844cc0c |
+| …/FBR-013_NORCO/Opening_v01/Art/air.png | faya-breach/ep13/air.webp | 1672x941 | full frame; PNG→WebP q94 | Episode 13 scene art, approved for public portfolio by David (23 Jan 2027 release) | 56e1ee1d2d3c |
+| …/FBR-013_NORCO/Opening_v01/Art/bank.png | faya-breach/ep13/bank.webp | 1672x941 | full frame; PNG→WebP q94 | Episode 13 scene art, approved for public portfolio by David (23 Jan 2027 release) | 479bbff903aa |
+| …/FBR-013_NORCO/Opening_v01/Art/chase.png | faya-breach/ep13/chase.webp | 1672x941 | full frame; PNG→WebP q94 | Episode 13 scene art, approved for public portfolio by David (23 Jan 2027 release) | dd84e4f38533 |
+| …/FBR-013_NORCO/Opening_v01/Art/cockpit.png | faya-breach/ep13/cockpit.webp | 1672x941 | full frame; PNG→WebP q94 | Episode 13 scene art, approved for public portfolio by David (23 Jan 2027 release) | 01e44a162c91 |
+| …/FBR-013_NORCO/Opening_v01/Art/damage.png | faya-breach/ep13/damage.webp | 1672x941 | full frame; PNG→WebP q94 | Episode 13 scene art, approved for public portfolio by David (23 Jan 2027 release) | cfcb478eb4c8 |
+| …/FBR-013_NORCO/Opening_v01/Art/eye.png | faya-breach/ep13/eye.webp | 1672x941 | full frame; PNG→WebP q94 | Episode 13 scene art, approved for public portfolio by David (23 Jan 2027 release) | ec16cf224171 |
+| …/FBR-013_NORCO/Opening_v01/Art/mall.png | faya-breach/ep13/mall.webp | 1672x941 | full frame; PNG→WebP q94 | Episode 13 scene art, approved for public portfolio by David (23 Jan 2027 release) | a3c695672cf0 |
+| …/FBR-013_NORCO/Opening_v01/Art/mirror.png | faya-breach/ep13/mirror.webp | 1672x941 | full frame; PNG→WebP q94 | Episode 13 scene art, approved for public portfolio by David (23 Jan 2027 release) | fe5a22234d35 |
+| …/FBR-013_NORCO/Opening_v01/Art/pilot.png | faya-breach/ep13/pilot.webp | 1672x941 | full frame; PNG→WebP q94 | Episode 13 scene art, approved for public portfolio by David (23 Jan 2027 release) | 8fc1111da639 |
+| …/FBR-013_NORCO/Opening_v01/Art/road.png | faya-breach/ep13/road.webp | 1672x941 | full frame; PNG→WebP q94 | Episode 13 scene art, approved for public portfolio by David (23 Jan 2027 release) | afecd566b4e4 |
+| …/FBR-013_NORCO/Opening_v01/Art/runway.png | faya-breach/ep13/runway.webp | 1672x941 | full frame; PNG→WebP q94 | Episode 13 scene art, approved for public portfolio by David (23 Jan 2027 release) | 6727067d3853 |
+| …/FBR-013_NORCO/Opening_v01/Art/truck.png | faya-breach/ep13/truck.webp | 1672x941 | full frame; PNG→WebP q94 | Episode 13 scene art, approved for public portfolio by David (23 Jan 2027 release) | ebdf70738a36 |
+| …/YouTube_Release_v01/01_Episode/FBR-013_Norco_20000_Heist_Final.jpg | faya-breach/ep13/thumbnail.jpg | 1280x720 | unchanged | Episode 13 cover | eeadf1d08dd2 |
+| …/YouTube_Release_v01/02_Short_1/01_The_Getaway_Truck_Cover.png | faya-breach/ep13/shorts/short-1.jpg | 1080x1920 | PNG→JPEG q92 | Episode 13 Short 1 cover | 1bb2249a777f |
+| …/YouTube_Release_v01/03_Short_2/02_The_Bank_Teller_Cover.png | faya-breach/ep13/shorts/short-2.jpg | 1080x1920 | PNG→JPEG q92 | Episode 13 Short 2 cover | cd1994dc5e3b |
+| …/YouTube_Release_v01/04_Short_3/03_The_Helicopter_Cover.png | faya-breach/ep13/shorts/short-3.jpg | 1080x1920 | PNG→JPEG q92 | Episode 13 Short 3 cover | 2cb3b0df3871 |
+| …/YouTube_Release_v01/05_Short_4/04_The_Broken_Mirror_Cover.png | faya-breach/ep13/shorts/short-4.jpg | 1080x1920 | PNG→JPEG q92 | Episode 13 Short 4 cover | f687062191ce |
 
 ## Website framing
 
