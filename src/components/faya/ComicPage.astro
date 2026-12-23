@@ -51,10 +51,16 @@ import norcoMall from "../../assets/faya-breach/ep13/mall.webp";
 import norcoMirror from "../../assets/faya-breach/ep13/mirror.webp";
 import norcoRoad from "../../assets/faya-breach/ep13/road.webp";
 import norcoRunway from "../../assets/faya-breach/ep13/runway.webp";
+import mackleMotel from "../../assets/faya-breach/ep14/motel.webp";
+import mackleRoad from "../../assets/faya-breach/ep14/road.webp";
+import macklePines from "../../assets/faya-breach/ep14/pines.webp";
+import mackleBay from "../../assets/faya-breach/ep14/bay.webp";
+import macklePhone from "../../assets/faya-breach/ep14/phone.webp";
+import mackleRinging from "../../assets/faya-breach/ep14/ringing.webp";
 // Deterministic round-robin: all scene plates first, then selected supporting
-// plates. Thirteen episodes contribute 50 scene + 49 supporting plates (99 total):
-// two supports for Episodes 1–7 and all remaining Episode 8–13 plates.
-// Interleave each group in episode order; retain all plates from Episodes 8–13.
+// plates. Fourteen episodes contribute 54 scene + 55 supporting plates (109 total):
+// two supports for Episodes 1–7 and all remaining Episode 8–14 plates.
+// Interleave each group in episode order; retain all plates from Episodes 8–14.
 const supporting = [
   [key, phone],
   [hand, pass],
@@ -95,6 +101,7 @@ const supporting = [
     norcoRoad,
     norcoRunway,
   ],
+  [mackleMotel, mackleRoad, macklePines, mackleBay, macklePhone, mackleRinging],
 ];
 const scenePlates = scenes.map((scene) =>
   [scene.base, scene.clue, scene.inset, scene.strip ?? scene.macro].filter(

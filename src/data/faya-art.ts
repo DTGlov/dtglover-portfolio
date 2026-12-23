@@ -114,6 +114,15 @@ import s131 from "../assets/faya-breach/ep13/shorts/short-1.jpg";
 import s132 from "../assets/faya-breach/ep13/shorts/short-2.jpg";
 import s133 from "../assets/faya-breach/ep13/shorts/short-3.jpg";
 import s134 from "../assets/faya-breach/ep13/shorts/short-4.jpg";
+import mackleFord from "../assets/faya-breach/ep14/ford.webp";
+import mackleKnock from "../assets/faya-breach/ep14/knock.webp";
+import mackleRansom from "../assets/faya-breach/ep14/ransom.webp";
+import mackleSearch from "../assets/faya-breach/ep14/search.webp";
+import cover14 from "../assets/faya-breach/ep14/thumbnail.jpg";
+import s141 from "../assets/faya-breach/ep14/shorts/short-1.jpg";
+import s142 from "../assets/faya-breach/ep14/shorts/short-2.jpg";
+import s143 from "../assets/faya-breach/ep14/shorts/short-3.jpg";
+import s144 from "../assets/faya-breach/ep14/shorts/short-4.jpg";
 export interface Scene {
   key: string;
   number: string;
@@ -375,6 +384,25 @@ export const scenes: Scene[] = [
     // Plate coordinates: over the police cars, inside the visible crop.
     hotspot: [0.55, 0.5],
   },
+  {
+    key: "mackle",
+    number: "14",
+    label: "Mackle",
+    base: mackleFord,
+    baseAlt:
+      "A white sedan parked outside a brick motel at dusk, one window lit.",
+    clue: mackleKnock,
+    clueAlt: "A hand in a dark suit knocks on a green motel door.",
+    inset: mackleRansom,
+    insetAlt: "An open brown suitcase packed with bundles of banknotes.",
+    strip: mackleSearch,
+    stripAlt:
+      "Men in shirts and ties search a pine forest among orange leaves.",
+    before: "A knock at the door.",
+    after: "Where is Barbara?",
+    // Plate coordinates: on the front of the car, inside the visible crop.
+    hotspot: [0.55, 0.5],
+  },
 ];
 export const episodeArt = [
   { label: "The heist", cover: cover1, shorts: [s11, s12, s13, s14] },
@@ -516,6 +544,19 @@ export const episodeArt = [
       "Illustrated cover: a worried woman on a cream telephone above a small bank beneath mountains. She saw the robbery, how could she call?",
       "Illustrated cover: a sheriff's helicopter above a yellow pickup kicking up dust. They hit the chopper, but why?",
       "Illustrated cover: a cracked van mirror showing two figures, above a man glancing sideways at the wheel. A broken mirror, a stolen van.",
+    ],
+  },
+  {
+    label: "Mackle",
+    cover: cover14,
+    coverAlt:
+      "Illustrated cover: a young woman in a red collar lies looking up at a shaft of light between wooden boards beside the words 3 days underground",
+    shorts: [s141, s142, s143, s144],
+    shortAlts: [
+      "Illustrated cover: a close view of a wide hazel eye above wooden boards. Buried alive, why did it get quieter?",
+      "Illustrated cover: a white sedan outside a lit motel above a worried woman. The white Ford, why she opened the door.",
+      "Illustrated cover: a young woman in profile looking upward above a red dirt road through pine woods. $500,000 recovered, where was Barbara?",
+      "Illustrated cover: a face looking up in blue shadow above fallen oak leaves. After three days, she had one question.",
     ],
   },
 ];

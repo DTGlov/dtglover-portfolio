@@ -371,6 +371,26 @@ export const episodes: Episode[] = [
       ],
     ]),
   },
+  {
+    id: "FBR-014",
+    number: "14",
+    title: "She Was Buried Alive. The FBI Had to Find Her.",
+    hook: "Police recovered the entire $500,000 ransom. They still had no idea where Barbara Mackle was buried.",
+    status: "scheduled",
+    youtubeUrl: "https://youtu.be/q0doFVutCd4",
+    publishAt: "2027-01-26T16:00:00+00:00",
+    verifiedPublic: false,
+    autoRelease: true,
+    shorts: shorts("FBR-014", [
+      ["Why Did It Get Quieter as They Buried Her Alive?", "2027-01-26"],
+      ["Why Did a White Ford Make Her Mother Open the Door?", "2027-01-28"],
+      ["Police Found the $500,000. Where Was Barbara?", "2027-01-30"],
+      [
+        "What Did Barbara Mackle Ask After Three Days Underground?",
+        "2027-02-02",
+      ],
+    ]),
+  },
 ];
 export function releaseWarnings(items: ReleaseItem[]): string[] {
   return items.flatMap((item) => [
