@@ -186,6 +186,21 @@ Episode 3 art is approved by David for the public portfolio. Earlier clearance n
 | …/YouTube_Release_v01/03_Short_2/02_The_Bank_Teller_Cover.png | faya-breach/ep13/shorts/short-2.jpg | 1080x1920 | PNG→JPEG q92 | Episode 13 Short 2 cover | cd1994dc5e3b |
 | …/YouTube_Release_v01/04_Short_3/03_The_Helicopter_Cover.png | faya-breach/ep13/shorts/short-3.jpg | 1080x1920 | PNG→JPEG q92 | Episode 13 Short 3 cover | 2cb3b0df3871 |
 | …/YouTube_Release_v01/05_Short_4/04_The_Broken_Mirror_Cover.png | faya-breach/ep13/shorts/short-4.jpg | 1080x1920 | PNG→JPEG q92 | Episode 13 Short 4 cover | f687062191ce |
+| …/FBR-014_BARBARA_MACKLE/Prelock_v01/Art/a06.png | faya-breach/ep14/motel.webp | 1672x941 | full frame; PNG→WebP q94 | Episode 14 scene art, approved for public portfolio by David (26 Jan 2027 release) | 9409c6140adf |
+| …/FBR-014_BARBARA_MACKLE/Prelock_v01/Art/a09.png | faya-breach/ep14/ford.webp | 1672x941 | full frame; PNG→WebP q94 | Episode 14 scene art, approved for public portfolio by David (26 Jan 2027 release) | f8400c302e44 |
+| …/FBR-014_BARBARA_MACKLE/Prelock_v01/Art/a11.png | faya-breach/ep14/knock.webp | 1672x941 | full frame; PNG→WebP q94 | Episode 14 scene art, approved for public portfolio by David (26 Jan 2027 release) | 6d2661d358c7 |
+| …/FBR-014_BARBARA_MACKLE/Prelock_v01/Art/a16.png | faya-breach/ep14/road.webp | 1672x941 | full frame; PNG→WebP q94 | Episode 14 scene art, approved for public portfolio by David (26 Jan 2027 release) | 52bd0735f8bc |
+| …/FBR-014_BARBARA_MACKLE/Prelock_v01/Art/a19.png | faya-breach/ep14/ransom.webp | 1672x941 | full frame; PNG→WebP q94 | Episode 14 scene art, approved for public portfolio by David (26 Jan 2027 release) | 83a44382788f |
+| …/FBR-014_BARBARA_MACKLE/Prelock_v01/Art/a21.png | faya-breach/ep14/pines.webp | 1672x941 | full frame; PNG→WebP q94 | Episode 14 scene art, approved for public portfolio by David (26 Jan 2027 release) | 74354ddd240f |
+| …/FBR-014_BARBARA_MACKLE/Prelock_v01/Art/a23.png | faya-breach/ep14/bay.webp | 1672x941 | full frame; PNG→WebP q94 | Episode 14 scene art, approved for public portfolio by David (26 Jan 2027 release) | 4e6c7085bb9d |
+| …/FBR-014_BARBARA_MACKLE/Prelock_v01/Art/a27.png | faya-breach/ep14/phone.webp | 1672x941 | full frame; PNG→WebP q94 | Episode 14 scene art, approved for public portfolio by David (26 Jan 2027 release) | b5d340efd638 |
+| …/FBR-014_BARBARA_MACKLE/Prelock_v01/Art/a38.png | faya-breach/ep14/ringing.webp | 1672x941 | full frame; PNG→WebP q94 | Episode 14 scene art, approved for public portfolio by David (26 Jan 2027 release) | c0c93ffe99f2 |
+| …/FBR-014_BARBARA_MACKLE/Prelock_v01/Art/a40.png | faya-breach/ep14/search.webp | 1672x941 | full frame; PNG→WebP q94 | Episode 14 scene art, approved for public portfolio by David (26 Jan 2027 release) | c6ae3bdca7b7 |
+| …/YouTube_Release_v01/01_Episode/FBR-014_Barbara_Mackle_3_Days_Underground_Final.jpg | faya-breach/ep14/thumbnail.jpg | 1280x720 | unchanged | Episode 14 cover | c174ba1eba4e |
+| …/YouTube_Release_v01/02_Short_1/01_The_Sound_Above_Her_Cover.png | faya-breach/ep14/shorts/short-1.jpg | 1080x1920 | PNG→JPEG q92 | Episode 14 Short 1 cover | bae09fcf372c |
+| …/YouTube_Release_v01/03_Short_2/02_The_White_Ford_Cover.png | faya-breach/ep14/shorts/short-2.jpg | 1080x1920 | PNG→JPEG q92 | Episode 14 Short 2 cover | 653179c2957a |
+| …/YouTube_Release_v01/04_Short_3/03_The_Recovered_Ransom_Cover.png | faya-breach/ep14/shorts/short-3.jpg | 1080x1920 | PNG→JPEG q92 | Episode 14 Short 3 cover | 39ebfa728515 |
+| …/YouTube_Release_v01/05_Short_4/04_One_Question_Cover.png | faya-breach/ep14/shorts/short-4.jpg | 1080x1920 | PNG→JPEG q92 | Episode 14 Short 4 cover | 1d31d9860e33 |
 
 ## Website framing
 

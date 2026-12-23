@@ -40,6 +40,7 @@ test("every episode unlocks only at its authorised instant", () => {
     ["FBR-011", "2027-01-17T16:00:00+00:00"],
     ["FBR-012", "2027-01-20T16:00:00+00:00"],
     ["FBR-013", "2027-01-23T16:00:00+00:00"],
+    ["FBR-014", "2027-01-26T16:00:00+00:00"],
   ];
   assert.deepEqual(
     episodes.map((item) => [item.id, item.publishAt]),
@@ -246,8 +247,12 @@ test("Shorts carry their 16:00 GMT schedule but never unlock Watch without a URL
     "2027-01-25T16:00:00+00:00",
     "2027-01-27T16:00:00+00:00",
     "2027-01-30T16:00:00+00:00",
+    "2027-01-26T16:00:00+00:00",
+    "2027-01-28T16:00:00+00:00",
+    "2027-01-30T16:00:00+00:00",
+    "2027-02-02T16:00:00+00:00",
   ]);
-  const afterAll = new Date("2027-01-31T00:00:00Z");
+  const afterAll = new Date(Math.max(...times.map(Date.parse)) + 1);
   // Only FBR-001-S1 has been confirmed live (David, 19 Dec 2026).
   const liveShorts = episodes
     .flatMap((ep) => ep.shorts)
@@ -332,6 +337,7 @@ test("dist guard allows exactly the approved episode URLs plus the confirmed liv
     "https://youtu.be/zftWzS1kA5A",
     "https://youtu.be/ABtPGTJnOmM",
     "https://youtu.be/pguB1sEOqi8",
+    "https://youtu.be/q0doFVutCd4",
   ];
   assert.deepEqual(
     episodes.map((episode) => episode.youtubeUrl),
@@ -513,6 +519,7 @@ test("wide boards chunk without losing or reordering cases", () => {
     [9, [9]],
     [12, [12]],
     [13, [12, 1]],
+    [14, [12, 2]],
     [24, [12, 12]],
     [50, [12, 12, 12, 12, 2]],
   ]) {
@@ -817,8 +824,8 @@ test("board height grows only when episodes require another row", () => {
   assert.equal(boardRows(13), 3);
 });
 
-test("Norco occupies a single-row second board with singular labels", () => {
-  const boards = chunkBoards(episodes);
+test("single-case boards retain singular labels", () => {
+  const boards = chunkBoards(episodes.slice(0, 13));
   assert.deepEqual(
     boards.map((board) => board.length),
     [12, 1],
@@ -850,4 +857,48 @@ test("Norco occupies a single-row second board with singular labels", () => {
     );
     assert.equal(boardIndex(selected), expectedBoard);
   }
+});
+
+test("Mackle joins Norco on board 2 with range labels and keyboard navigation", () => {
+  const boards = chunkBoards(episodes);
+  assert.deepEqual(
+    boards.map((board) => board.length),
+    [12, 2],
+  );
+  assert.deepEqual(
+    boards[1].map((episode) => episode.id),
+    ["FBR-013", "FBR-014"],
+  );
+  assert.equal(boardRows(boards[1].length), 1);
+  assert.deepEqual(boardLabels(1, boards[1].length), {
+    range: "13–14",
+    label: "Cases 13 to 14",
+    status: "Showing cases 13 to 14",
+  });
+  assert.deepEqual(stringPairs(2), [{ from: 0, to: 1 }]);
+  assert.equal(boardKeyStep(11, 14, "ArrowRight"), 12);
+  assert.equal(boardKeyStep(12, 14, "ArrowRight"), 13);
+  assert.equal(boardKeyStep(13, 14, "ArrowRight"), 13);
+  assert.equal(boardKeyStep(13, 14, "Home"), 12);
+  assert.equal(boardKeyStep(12, 14, "End"), 13);
+  assert.equal(parseFilmHash("#film-mackle", ["norco", "mackle"]), "mackle");
+});
+
+test("the February Short formats and sorts after January; shared dates remain intact", () => {
+  const shorts = episodes.flatMap((episode) => episode.shorts);
+  assert.equal(shorts.length, 56);
+  const sorted = [...shorts].sort(
+    (a, b) => Date.parse(a.publishAt) - Date.parse(b.publishAt),
+  );
+  assert.equal(sorted.at(-1).id, "FBR-014-S4");
+  assert.equal(
+    getReleaseState(sorted.at(-1), before).label,
+    "Tue 2 Feb, 16:00 GMT",
+  );
+  assert.deepEqual(
+    shorts
+      .filter((short) => short.publishAt.startsWith("2027-01-30"))
+      .map((short) => short.id),
+    ["FBR-012-S4", "FBR-013-S4", "FBR-014-S3"],
+  );
 });
