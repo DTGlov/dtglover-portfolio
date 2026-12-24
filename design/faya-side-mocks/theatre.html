@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mock 1 · Shadow theatre</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+  .stage { --lx: 62%; --ly: 38%; --dx: 0; --dy: 0; position: relative; height: max(560px, calc(100svh - 250px)); overflow: hidden; touch-action: pan-y;
+    background: radial-gradient(circle at var(--lx) var(--ly), var(--sky-hi) 0, var(--sky) 24%, var(--sky-lo) 52%, var(--ink-2) 92%); }
+  /* the frame of the paper screen */
+  .stage::before { content: ""; position: absolute; inset: 14px; z-index: 8; pointer-events: none; border: 2px solid var(--ink); box-shadow: 0 0 0 16px var(--ink), inset 0 0 90px #0008; }
+  .layer { position: absolute; inset: 0; width: 100%; height: 100%; transform: translate(calc(var(--dx) * var(--depth) * 1px), calc(var(--dy) * var(--depth) * .4px)) scale(1.06); transform-origin: bottom; }
+  .far { color: var(--far); --depth: -8; opacity: .85; }
+  .mid { color: var(--mid); --depth: -18; }
+  .near { color: var(--ink); --depth: -34; z-index: 3; transform-origin: bottom; }
+  /* the shadow each paper layer throws on the screen, leaning away from the lantern */
+  .cast { color: var(--ink); --depth: -70; opacity: .24; filter: blur(9px); }
+  .scene { position: absolute; inset: 0; }
+  .scene > svg { animation: rise .9s cubic-bezier(.2,.9,.25,1.05) backwards; }
+  .scene > .mid { animation-delay: .09s; } .scene > .near { animation-delay: .18s; }
+  @keyframes rise { from { translate: 0 62%; } }
+  .picture { position: absolute; z-index: 2; right: 6%; top: 12%; width: min(50%, 760px); aspect-ratio: 16/9; filter: drop-shadow(calc(var(--dx) * -.5px) calc(var(--dy) * -.4px + 18px) 16px #000a); }
+  .picture img { width: 100%; height: 100%; object-fit: cover; clip-path: polygon(.6% 2.5%, 24% .4%, 52% 1.8%, 77% 0, 99.4% 1.6%, 100% 48%, 98.8% 98%, 71% 100%, 45% 98.4%, 20% 100%, 0 97.6%, 1.2% 52%); animation: unveil .8s ease both; }
+  @keyframes unveil { from { opacity: 0; scale: 1.06; } }
+  .copy { position: absolute; z-index: 5; left: 6%; top: 11%; width: min(33%, 470px); padding: 24px 28px 28px; background: color-mix(in srgb, var(--ink) 90%, transparent); clip-path: polygon(0 1%, 100% 0, 98.5% 99%, 1% 100%); }
+  .copy h1 { font-size: clamp(30px, 3.3vw, 50px); margin: 8px 0 14px; }
+  .copy p { margin-bottom: 20px; }
+  .eyes { position: absolute; z-index: 4; display: flex; gap: 14px; opacity: 0; transition: opacity .7s; pointer-events: none; }
+  .eyes i { width: 15px; height: 7px; background: var(--ivory); border-radius: 100% 0; box-shadow: 0 0 12px var(--sky-hi); animation: blink 5s infinite; }
+  .eyes i:last-child { border-radius: 0 100%; }
+  .eyes.awake { opacity: .95; }
+  @keyframes blink { 0%, 93%, 100% { scale: 1 1; } 96% { scale: 1 .08; } }
+  .lamp { position: absolute; z-index: 9; left: var(--lx); top: var(--ly); width: 130px; height: 130px; translate: -50% -50%; border-radius: 50%; background: radial-gradient(circle, #fff3cf66, transparent 65%); mix-blend-mode: screen; pointer-events: none; }
+  .hint { position: absolute; z-index: 9; right: 34px; bottom: 26px; font-size: 14px; background: var(--ink); padding: 6px 12px; }
+  .rope { position: relative; padding: 0 3% 34px; background: var(--ink); }
+  .rope ul { list-style: none; padding: 0; display: flex; justify-content: center; gap: clamp(8px, 3vw, 46px); border-top: 2px solid #6b4526; }
+  .rope button { background: none; border: 0; padding: 0 4px; width: 132px; display: grid; justify-items: center; gap: 8px; transform-origin: top; }
+  .rope button::before { content: ""; width: 2px; height: 26px; background: #6b4526; }
+  .orb { width: 66px; height: 84px; margin-top: -8px; border-radius: 46% / 42%; background: repeating-linear-gradient(180deg, transparent 0 11px, #0004 11px 13px), radial-gradient(circle at 50% 55%, #5d3c22, #2a1a10); transition: .4s; }
+  .rope button:hover { animation: sway 1.6s ease-in-out infinite; }
+  .rope [aria-selected="true"] .orb { background: repeating-linear-gradient(180deg, transparent 0 11px, #7a2a0855 11px 13px), radial-gradient(circle at 50% 55%, #fff0c2, #f0962c 48%, #9c2c14); box-shadow: 0 0 46px 10px #f0962c66; }
+  @keyframes sway { 25% { rotate: 3deg; } 75% { rotate: -3deg; } }
+  .rope small { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; opacity: .7; }
+  .rope span { font-family: var(--serif); font-size: 16px; line-height: 1.2; }
+  .after { background: var(--ink); padding: 28px 6% 80px; display: flex; flex-wrap: wrap; gap: 40px 56px; justify-content: center; align-items: flex-start; }
+  .after h2 { font-size: 30px; max-width: 260px; }
+  .hang { display: flex; gap: 34px; }
+  .hang .short { rotate: -2deg; animation: drop .7s ease backwards; } .hang .short:last-child { rotate: 2.4deg; animation-delay: .12s; }
+  @keyframes drop { from { translate: 0 -30px; opacity: 0; } }
+  @media (max-width: 900px) {
+    .stage { height: auto; min-height: 0; display: flex; flex-direction: column; padding: 30px 30px 190px; }
+    .picture { position: relative; right: auto; top: auto; width: 100%; }
+    .copy { position: relative; left: auto; top: auto; width: 100%; margin-top: 16px; padding: 18px; }
+    .layer { height: 240px; top: auto; }
+    .hint { display: none; }
+    .rope { padding: 0; } .rope ul { justify-content: flex-start; overflow-x: auto; scrollbar-width: none; gap: 4px; padding: 0 18px 24px; scroll-snap-type: x mandatory; }
+    .rope li { flex: none; scroll-snap-align: center; }
+    .short { width: 140px; } .hang { gap: 18px; }
+  }
+</style>
+<body>
+<main>
+  <section class="stage" aria-labelledby="t">
+    <div class="scene" id="scene"></div>
+    <div class="picture" id="picture"></div>
+    <div class="copy" id="copy" aria-live="polite"></div>
+    <div class="eyes" style="left:7%;bottom:9%"><i></i><i></i></div>
+    <div class="eyes" style="left:47%;bottom:6%"><i></i><i></i></div>
+    <div class="eyes" style="right:9%;bottom:14%"><i></i><i></i></div>
+    <div class="lamp"></div>
+    <p class="hint">Move your lantern. Watch the edges of the dark.</p>
+  </section>
+  <div class="rope"><ul role="tablist" aria-label="Choose a story" id="tabs"></ul></div>
+  <section class="after"><h2>Two doors into this story</h2><div class="hang" id="shorts"></div></section>
+</main>
+<script src="shared.js"></script>
+<script>
+  mountBar("theatre");
+  const stage = document.querySelector(".stage"), tabs = document.getElementById("tabs");
+  let current = 0;
+  tabs.innerHTML = STORIES.map((s, i) => `<li role="presentation"><button role="tab" id="tab${i}" aria-selected="false" tabindex="-1"><i class="orb"></i><small>${s.place}</small><span>${s.short}</span></button></li>`).join("");
+  const buttons = [...tabs.querySelectorAll("button")];
+  function show(i, focus) {
+    current = (i + STORIES.length) % STORIES.length;
+    const s = STORIES[current];
+    buttons.forEach((b, j) => { b.setAttribute("aria-selected", j === current); b.tabIndex = j === current ? 0 : -1; });
+    document.getElementById("scene").innerHTML =
+      Scenery.svg(s.scene, "mid", "layer cast") + ["far", "mid", "near"].map((l) => Scenery.svg(s.scene, l, "layer " + l)).join("");
+    document.getElementById("picture").innerHTML = `<img src="${art(s, "cover")}" alt="${s.alt[0]}">`;
+    document.getElementById("copy").innerHTML = `<p class="eyebrow">${s.tradition} · ${s.status}</p><h1 id="t">${s.title}</h1><p>${s.hook}</p><button class="watch" ${current ? "disabled" : ""}>${current ? "Date to be announced" : "▶ Watch the story"}</button>`;
+    document.getElementById("shorts").innerHTML = shortsHTML(s);
+    if (focus) buttons[current].focus();
+  }
+  buttons.forEach((b, i) => (b.onclick = () => show(i)));
+  tabs.onkeydown = (e) => {
+    const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+    if (step) { e.preventDefault(); show(current + step, true); }
+  };
+  const eyes = [...document.querySelectorAll(".eyes")];
+  function lantern(x, y) {
+    const r = stage.getBoundingClientRect(), px = (x - r.left) / r.width, py = (y - r.top) / r.height;
+    stage.style.setProperty("--lx", px * 100 + "%"); stage.style.setProperty("--ly", py * 100 + "%");
+    stage.style.setProperty("--dx", (px - 0.5) * 2); stage.style.setProperty("--dy", (py - 0.5) * 2);
+    // eyes open where the light is not
+    eyes.forEach((el) => { const b = el.getBoundingClientRect(); el.classList.toggle("awake", Math.hypot(b.x - x, b.y - y) > r.width * 0.45); });
+  }
+  stage.addEventListener("pointermove", (e) => lantern(e.clientX, e.clientY));
+  stage.addEventListener("pointerdown", (e) => lantern(e.clientX, e.clientY));
+  show(0);
+  const r = stage.getBoundingClientRect();
+  lantern(r.left + r.width * 0.68, r.top + r.height * 0.34);
+</script>
+</body>
+</html>

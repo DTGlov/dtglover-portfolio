@@ -1,0 +1,696 @@
+/* The approved paper theatre palette is local to this page and home feature. */
+.faya-side {
+  --ink: #140d09;
+  --ink-2: #24150d;
+  --ivory: #f8e6c0;
+  --rust: #9c2c14;
+  --sky-hi: #ffd68a;
+  --sky: #ec9631;
+  --sky-lo: #a9521a;
+  --far: #a85a20;
+  --mid: #5c2a12;
+  --serif: "Iowan Old Style", Baskerville, "Palatino Linotype", Georgia, serif;
+  position: relative;
+  isolation: isolate;
+  background: var(--ink);
+  color: var(--ivory);
+  font-size: 16px;
+  line-height: 1.55;
+}
+[data-theme="dark"] .faya-side {
+  --ink: #070b14;
+  --ink-2: #111a2c;
+  --ivory: #eef0e6;
+  --rust: #b0452c;
+  --sky-hi: #b9d0ee;
+  --sky: #426497;
+  --sky-lo: #1d2f52;
+  --far: #273c63;
+  --mid: #152341;
+}
+.faya-side::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;
+  opacity: 0.14;
+  mix-blend-mode: overlay;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.faya-side :is(h1, h2, h3) {
+  font-family: var(--serif);
+  font-weight: 700;
+  line-height: 1.08;
+  text-wrap: balance;
+  color: inherit;
+}
+.faya-side :is(a, button) {
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.faya-side :focus-visible {
+  outline: 3px solid var(--sky-hi);
+  outline-offset: 4px;
+}
+.faya-side img {
+  display: block;
+  max-width: 100%;
+}
+.faya-side .eyebrow {
+  font-size: 13px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: inherit;
+}
+.faya-side .channel-heading {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  padding: 30px 6%;
+}
+.faya-side .channel-heading h1 {
+  font-size: clamp(28px, 4vw, 42px);
+  margin-top: 8px;
+}
+.faya-side .channel-heading a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-underline-offset: 5px;
+}
+.faya-side .faya-action {
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  padding: 10px 20px;
+  background: var(--ivory);
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: none;
+}
+.faya-side .faya-release {
+  display: grid;
+  gap: 8px;
+}
+.faya-side .faya-status {
+  display: inline-block;
+  width: fit-content;
+  padding: 10px 20px;
+  border: 1px solid currentColor;
+}
+.faya-side .short {
+  width: 170px;
+  margin: 0;
+}
+.faya-side .short img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 9/16;
+  object-fit: cover;
+  box-shadow: 0 14px 30px #0009;
+}
+.faya-side .short a {
+  display: block;
+  text-decoration: none;
+}
+.faya-side .short figcaption {
+  font-size: 16px;
+  line-height: 1.4;
+  margin-top: 12px;
+}
+.faya-side .short-link {
+  display: block;
+  margin-top: 12px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.faya-side .stage {
+  --lx: 62%;
+  --ly: 38%;
+  --dx: 0;
+  --dy: 0;
+  position: relative;
+  height: max(560px, calc(100svh - 250px));
+  overflow: hidden;
+  touch-action: pan-y;
+  background: radial-gradient(
+    circle at var(--lx) var(--ly),
+    var(--sky-hi) 0,
+    var(--sky) 24%,
+    var(--sky-lo) 52%,
+    var(--ink-2) 92%
+  );
+}
+.faya-side .stage::before {
+  content: "";
+  position: absolute;
+  inset: 14px;
+  z-index: 8;
+  pointer-events: none;
+  border: 2px solid var(--ink);
+  box-shadow:
+    0 0 0 16px var(--ink),
+    inset 0 0 90px #0008;
+}
+.faya-side .layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: translate(
+      calc(var(--dx) * var(--depth) * 1px),
+      calc(var(--dy) * var(--depth) * 0.4px)
+    )
+    scale(1.06);
+  transform-origin: bottom;
+}
+.faya-side .far {
+  color: var(--far);
+  --depth: -8;
+  opacity: 0.85;
+}
+.faya-side .mid {
+  color: var(--mid);
+  --depth: -18;
+}
+.faya-side .near {
+  color: var(--ink);
+  --depth: -34;
+  z-index: 3;
+  transform-origin: bottom;
+}
+.faya-side .cast {
+  color: var(--ink);
+  --depth: -70;
+  opacity: 0.24;
+  filter: blur(9px);
+}
+.faya-side .scene {
+  position: absolute;
+  inset: 0;
+}
+.faya-side .scene > svg {
+  animation: side-rise 0.9s cubic-bezier(0.2, 0.9, 0.25, 1.05) backwards;
+}
+.faya-side .scene > .mid {
+  animation-delay: 0.09s;
+}
+.faya-side .scene > .near {
+  animation-delay: 0.18s;
+}
+@keyframes side-rise {
+  from {
+    translate: 0 62%;
+  }
+}
+.faya-side .picture {
+  position: absolute;
+  z-index: 2;
+  right: 6%;
+  top: 12%;
+  width: min(50%, 760px);
+  aspect-ratio: 16/9;
+  filter: drop-shadow(
+    calc(var(--dx) * -0.5px) calc(var(--dy) * -0.4px + 18px) 16px #000a
+  );
+}
+.faya-side .picture img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  clip-path: polygon(
+    0.6% 2.5%,
+    24% 0.4%,
+    52% 1.8%,
+    77% 0,
+    99.4% 1.6%,
+    100% 48%,
+    98.8% 98%,
+    71% 100%,
+    45% 98.4%,
+    20% 100%,
+    0 97.6%,
+    1.2% 52%
+  );
+  animation: side-unveil 0.8s ease both;
+}
+@keyframes side-unveil {
+  from {
+    opacity: 0;
+    scale: 1.06;
+  }
+}
+.faya-side .copy {
+  position: absolute;
+  z-index: 5;
+  left: 6%;
+  top: 11%;
+  width: min(33%, 470px);
+  padding: 24px 28px 28px;
+  background: color-mix(in srgb, var(--ink) 90%, transparent);
+  clip-path: polygon(0 1%, 100% 0, 98.5% 99%, 1% 100%);
+}
+.faya-side .copy h2 {
+  font-size: clamp(30px, 3.3vw, 50px);
+  margin: 8px 0 14px;
+}
+.faya-side .copy p {
+  margin-bottom: 20px;
+}
+.faya-side .eyes {
+  position: absolute;
+  z-index: 4;
+  display: flex;
+  gap: 14px;
+  opacity: 0;
+  transition: opacity 0.7s;
+  pointer-events: none;
+}
+.faya-side .eyes i {
+  width: 15px;
+  height: 7px;
+  background: var(--ivory);
+  border-radius: 100% 0;
+  box-shadow: 0 0 12px var(--sky-hi);
+  animation: side-blink 5s infinite;
+}
+.faya-side .eyes i:last-child {
+  border-radius: 0 100%;
+}
+.faya-side .eyes.awake {
+  opacity: 0.95;
+}
+@keyframes side-blink {
+  0%,
+  93%,
+  100% {
+    scale: 1 1;
+  }
+  96% {
+    scale: 1 0.08;
+  }
+}
+.faya-side .lamp {
+  position: absolute;
+  z-index: 9;
+  left: var(--lx);
+  top: var(--ly);
+  width: 130px;
+  height: 130px;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff3cf66, transparent 65%);
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+.faya-side .hint {
+  position: absolute;
+  z-index: 9;
+  right: 34px;
+  bottom: 26px;
+  font-size: 14px;
+  background: var(--ink);
+  padding: 6px 12px;
+}
+.faya-side .rope {
+  position: relative;
+  padding: 0 3% 34px;
+  background: var(--ink);
+}
+.faya-side .rope ul {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  gap: clamp(8px, 3vw, 46px);
+  border-top: 2px solid #6b4526;
+}
+.faya-side .rope [data-story-tab] {
+  background: none;
+  border: 0;
+  padding: 0 4px;
+  width: 132px;
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  transform-origin: top;
+}
+.faya-side .rope [data-story-tab]::before {
+  content: "";
+  width: 2px;
+  height: 26px;
+  background: #6b4526;
+}
+.faya-side .orb {
+  width: 66px;
+  height: 84px;
+  margin-top: -8px;
+  border-radius: 46% / 42%;
+  background:
+    repeating-linear-gradient(180deg, transparent 0 11px, #0004 11px 13px),
+    radial-gradient(circle at 50% 55%, #5d3c22, #2a1a10);
+  transition: 0.4s;
+}
+.faya-side .rope [data-story-tab]:hover {
+  animation: side-sway 1.6s ease-in-out infinite;
+}
+.faya-side .rope [aria-selected="true"] .orb {
+  background:
+    repeating-linear-gradient(180deg, transparent 0 11px, #7a2a0855 11px 13px),
+    radial-gradient(circle at 50% 55%, #fff0c2, #f0962c 48%, #9c2c14);
+  box-shadow: 0 0 46px 10px #f0962c66;
+}
+@keyframes side-sway {
+  25% {
+    rotate: 3deg;
+  }
+  75% {
+    rotate: -3deg;
+  }
+}
+.faya-side .rope small {
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0.7;
+}
+.faya-side .rope span {
+  font-family: var(--serif);
+  font-size: 16px;
+  line-height: 1.2;
+}
+.faya-side .after {
+  background: var(--ink);
+  padding: 28px 6% 80px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px 56px;
+  justify-content: center;
+  align-items: flex-start;
+}
+.faya-side .after h3 {
+  font-size: 30px;
+  max-width: 260px;
+}
+.faya-side .hang {
+  display: flex;
+  gap: 34px;
+}
+.faya-side .hang .short {
+  rotate: -2deg;
+  animation: side-drop 0.7s ease backwards;
+}
+.faya-side .hang > a:nth-child(2) .short {
+  rotate: 2.4deg;
+  animation-delay: 0.12s;
+}
+@keyframes side-drop {
+  from {
+    translate: 0 -30px;
+    opacity: 0;
+  }
+}
+@media (max-width: 900px) {
+  .faya-side .stage {
+    height: auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    padding: 30px 30px 190px;
+  }
+  .faya-side .picture {
+    position: relative;
+    right: auto;
+    top: auto;
+    width: 100%;
+  }
+  .faya-side .copy {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: 100%;
+    margin-top: 16px;
+    padding: 18px;
+  }
+  .faya-side .layer {
+    height: 240px;
+    top: auto;
+  }
+  .faya-side .hint {
+    display: none;
+  }
+  .faya-side .rope {
+    padding: 0;
+  }
+  .faya-side .rope ul {
+    justify-content: flex-start;
+    overflow-x: auto;
+    scrollbar-width: none;
+    gap: 4px;
+    padding: 0 18px 24px;
+    scroll-snap-type: x mandatory;
+  }
+  .faya-side .rope li {
+    flex: none;
+    scroll-snap-align: center;
+  }
+  .faya-side .short {
+    width: 140px;
+  }
+  .faya-side .hang {
+    gap: 18px;
+  }
+}
+
+/* Only enhancement hides stories. With no script, the lanterns are anchor links. */
+.faya-side [hidden] {
+  display: none !important;
+}
+.faya-side.enhanced .theatre {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+.faya-side.enhanced .story-panel {
+  display: grid;
+  grid-template-rows: subgrid;
+  grid-row: 1 / 4;
+  grid-column: 1;
+  min-width: 0;
+}
+.faya-side.enhanced .stage {
+  grid-row: 1;
+  grid-column: 1;
+}
+.faya-side.enhanced .rope {
+  grid-row: 2;
+  grid-column: 1;
+}
+.faya-side.enhanced .after {
+  grid-row: 3;
+  grid-column: 1;
+}
+.faya-side .story-panel:focus-visible .stage {
+  outline: 3px solid var(--sky-hi);
+  outline-offset: -20px;
+}
+.faya-side .stage {
+  height: max(650px, calc(100svh - 250px));
+}
+.faya-side .copy {
+  background: var(--ink);
+  clip-path: none;
+  border-radius: 1% 0 1.5% 1%;
+}
+.faya-side .copy .eyebrow {
+  margin-bottom: 8px;
+}
+.faya-side .rope ul {
+  overflow-x: auto;
+  margin: 0;
+  padding: 0 8px 24px;
+  justify-content: safe center;
+}
+.faya-side .rope li {
+  flex: none;
+}
+.faya-side .rope [data-story-tab] {
+  text-decoration: none;
+  min-height: 44px;
+}
+.faya-side .rope small {
+  opacity: 1;
+  color: var(--ivory);
+}
+.faya-side .string-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: center;
+  justify-content: center;
+}
+.faya-side .string-controls button {
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 1px solid currentColor;
+  background: var(--ink);
+}
+.faya-side .hint {
+  font-size: 16px;
+}
+.faya-side .lamp {
+  z-index: 4;
+}
+/* Text stays on opaque paper so the moving light cannot wash out contrast. */
+.faya-side .channel-heading,
+.faya-side .copy,
+.faya-side .rope,
+.faya-side .after {
+  z-index: 11;
+}
+.faya-side .channel-heading,
+.faya-side .after {
+  position: relative;
+}
+.faya-side .side-feature {
+  position: relative;
+  overflow: hidden;
+  padding: 54px 6%;
+  background: radial-gradient(
+    ellipse at 65% 20%,
+    var(--sky-hi),
+    var(--sky) 35%,
+    var(--sky-lo) 70%,
+    var(--ink)
+  );
+}
+.faya-side .feature-inner {
+  position: relative;
+  z-index: 11;
+  max-width: 1100px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 32px;
+}
+.faya-side .feature-copy {
+  padding: 28px;
+  background: var(--ink);
+}
+.faya-side .feature-copy h2 {
+  font-size: clamp(30px, 4vw, 46px);
+  margin: 12px 0 18px;
+}
+.faya-side .feature-copy p {
+  margin-bottom: 20px;
+}
+.faya-side .feature-art img {
+  width: 100%;
+  height: auto;
+  box-shadow: 12px 18px 0 #0006;
+}
+.faya-side .feature-scenery {
+  position: absolute;
+  inset: 0;
+  color: var(--ink);
+  pointer-events: none;
+}
+.faya-side .feature-scenery svg {
+  width: 100%;
+  height: 100%;
+}
+@media (max-width: 1100px) {
+  .faya-side .stage {
+    height: auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    padding: 30px 30px 190px;
+  }
+  .faya-side .picture {
+    position: relative;
+    right: auto;
+    top: auto;
+    width: 100%;
+  }
+  .faya-side .copy {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: 100%;
+    margin-top: 16px;
+    padding: 18px;
+  }
+  .faya-side .layer {
+    height: 240px;
+    top: auto;
+  }
+  .faya-side .hint {
+    display: none;
+  }
+}
+@media (max-width: 600px) {
+  .faya-side .rope {
+    padding: 0;
+  }
+  .faya-side .rope ul {
+    justify-content: flex-start;
+    padding-inline: 18px;
+    gap: 4px;
+  }
+  .faya-side .hang {
+    gap: 18px;
+  }
+  .faya-side .short {
+    width: min(140px, 38vw);
+  }
+  .faya-side .feature-inner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .faya-side .after {
+    padding-inline: 24px;
+  }
+}
+body.calm .faya-side *,
+body.calm .faya-side *::before,
+body.calm .faya-side *::after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+body.calm .faya-side .stage {
+  --dx: 0 !important;
+  --dy: 0 !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .faya-side *,
+  .faya-side *::before,
+  .faya-side *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .faya-side .stage {
+    --dx: 0 !important;
+    --dy: 0 !important;
+  }
+}
+@media (pointer: fine) {
+  body.cursor-enabled .faya-side,
+  body.cursor-enabled .faya-side * {
+    cursor: auto;
+  }
+  body.cursor-enabled .faya-side :is(a, button) {
+    cursor: pointer;
+  }
+}
+
+.faya-side .hang > a {
+  display: block;
+  text-decoration: none;
+}

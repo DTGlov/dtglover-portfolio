@@ -144,3 +144,27 @@ On `/faya-breach/`, viewports of **1100px and wider** use pinned paper cards and
 The wide board is a classroom chalkboard: recessed green-grey slate `#2d3a35`, a warm oak/pine frame `#6e4a2a` with fine wood grain, subtle procedural SVG grain, blurred chalk-dust smudges and faint curved eraser wipes, pinned and taped polaroids, and a soft warm radial lamp glow following the selected case. Pixel-space yarn follows the snake chain plus occupied cross-ties, with layered twists and glowing selected connections. Pins stay above the web; the selected case number gets a drawn red marker circle. The label is chalk-colored lettering directly on the slate with a short imperfect underline. Wooden file tabs become light manila when active. A decorative 16px wooden tray holds three chalk sticks and a felt eraser outside the card layout; 24px extra wrapper spacing keeps it clear of following content. The 10px structural border plus 2px outer wood rim preserves all card positions and board heights. There are no chalk drawings or handwritten annotations. Labels and tabs use the existing Faya fonts; no fonts, raster textures, dependencies or animation libraries were added. Layer order is **slate and dark inset vignette → wide feathered radial pool → opaque cards → strings → label and pins**. The pool fades continuously to transparent, with no shaft, cone, hard edge or tap flash. The slate pool has a horizontal radius of 45% of the inner board width and a vertical radius of 1.7 times the scaled card height. Its warm `rgba(255,214,140,.5)` centre composites through the 0.75 lamp opacity to 0.375 alpha, smoothly feathering to transparent. Only the selected card carries layered 28px/70px amber halos (0.55/0.32 alpha) and a gentle radial lift clipped to its cover. All light layers ignore pointer input and remain clipped to the frame. Resting cover brightness is **0.45** with saturation **0.85**, fine-pointer hover restores **0.88** brightness with saturation 0.95, and selected covers use **1.06** brightness and 1.08 saturation. A 60% black inset vignette and darker inner edge recess the slate while leaving its centre visible. Surface, frame, tray and tab colors are fixed across light and dark page themes. Opaque paper `#eee6d2` and ink `#211a14` retain **13.81:1** calculated caption contrast: image filters and light overlays do not affect captions. Selected connections use 4.2px bright-red yarn, a wider 50% glow and cream comet highlights; the selected pin has a soft red halo.
 
 First paint shows the selected glow instantly. A new selection smoothly slides the pool’s registered `--lx`/`--ly` coordinates over 900ms; standard breathing varies light opacity from 0.72 to 0.75 (4%). A board without its selected case fades the light out. Board entry lands cards and pins before drawing the yarn. Board changes fade the strings, drop the old evidence, then flicker the lamp on; interrupted switches settle on the latest selection. Calm mode and reduced motion disable all entry, exit, comet, breathing, flicker, lamp-slide and marker-draw animation, with complete strings and marker circles visible immediately. Below 1100px the existing rail is unchanged. Browser verification of corner captions, 375px/1099px layouts, keyboard focus and rapid board switching remains part of the visual review.
+
+### Faya Side Studios
+
+`/faya-side/` is the Shadow theatre for David’s folklore channel. Its catalogue
+lives in `src/data/faya-side.ts` (build/server only), with imported artwork in
+`src/assets/faya-side/<folder>/`. Cut-paper scenery is generated at build time;
+all stories and channel links remain readable without JavaScript. The shared
+header switches amber dusk / blue night. Calm mode and reduced motion disable
+animation and parallax.
+
+To schedule a main film, add its confirmed `youtubeUrl`, an offset-aware ISO
+`publishAt`, and `autoRelease: true`. The shared release-state function and
+`ReleaseLink` then expose the timed link at that instant, including in an open
+tab. For an already public film, set `verifiedPublic: true`. A date known only
+to the day belongs in `publishedDate`, never a fabricated timestamp. Keep
+unknown dates and URLs null. Hōichi is public; the other four switch on at
+00:00 GMT on 27 Dec 2026, 30 Dec 2026, 2 Jan 2027 and 4 Jan 2027. All Shorts link to the channel with no release
+labels. Add each newly approved video URL to the explicit allowlist in
+`scripts/check-faya-dist.mjs`; catalogue edits alone cannot authorise a video.
+
+New stories need a unique folder/id, a supported scene, accurate copy, and
+`cover.jpg`, `short-1.jpg`, `short-2.jpg` with alt text. Lanterns automatically
+form strings of at most ten. Run `npm run test:faya`, `npm run check`,
+`npm run build`, and `npm run format:astro:check` before review.

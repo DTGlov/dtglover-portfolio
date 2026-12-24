@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mock 3 · Pop-up book</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+  body { min-height: 100vh; background: radial-gradient(ellipse at 50% 30%, var(--sky-lo), var(--ink) 68%); }
+  .intro { text-align: center; padding: 22px 16px 0; }
+  .intro h1 { font-size: clamp(32px, 4.4vw, 60px); }
+  .desk { max-width: 1240px; margin: 0 auto; padding: 14px 24px 70px; }
+  .tabs { display: flex; justify-content: flex-end; gap: 3px; padding-right: 28px; }
+  .tabs button { border: 0; background: var(--mid); min-height: 46px; padding: 4px 16px 0; border-radius: 10px 10px 0 0; font-family: var(--serif); font-size: 15px; translate: 0 5px; transition: translate .25s; }
+  .tabs button:hover { translate: 0 0; }
+  .tabs [aria-selected="true"] { background: var(--ivory); color: var(--ink); translate: 0 0; }
+  .book { position: relative; display: grid; grid-template-columns: 2fr 3fr; min-height: 620px; padding: 12px; background: var(--rust); border-radius: 8px; box-shadow: 0 40px 70px #000b; perspective: 1800px; }
+  .page { position: relative; color: #24150d; background: #f1dcaf; }
+  .left { padding: 40px 36px; box-shadow: inset -34px 0 40px -26px #5a2f1099; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
+  .left h2 { font-size: clamp(28px, 3.2vw, 46px); margin: 10px 0 16px; }
+  .left h2::after { content: "❦"; display: block; font-size: 22px; color: #9c2c14; margin-top: 10px; }
+  .left p { margin-bottom: 20px; }
+  .left .watch { background: #24150d; color: #f8e6c0; }
+  .left .watch[disabled] { background: none; color: #24150d; }
+  .num { position: absolute; bottom: 14px; left: 36px; font-family: var(--serif); }
+  .right { box-shadow: inset 34px 0 40px -26px #5a2f1099; perspective: 1100px; perspective-origin: 50% 10%; overflow: hidden; }
+  .world { position: absolute; inset: 0; transform-style: preserve-3d; --tx: 0; --ty: 0; transform: rotateX(calc(var(--ty) * -3deg)) rotateY(calc(var(--tx) * 5deg)); transition: transform .25s ease-out; }
+  .flat { position: absolute; transform-origin: bottom; animation: unfold 1s cubic-bezier(.2,.9,.3,1.2) backwards; }
+  @keyframes unfold { from { transform: translateZ(var(--z)) rotateX(-92deg); } }
+  .back { left: 7%; right: 7%; bottom: 150px; transform: translateZ(var(--z)); --z: -70px; }
+  .back img { width: 100%; aspect-ratio: 16/9; object-fit: cover; border: 7px solid #24150d; border-radius: 46% 46% 0 0 / 26% 26% 0 0; box-shadow: 0 20px 30px #0007; }
+  .cut { left: -6%; width: 112%; height: 62%; bottom: 0; transform: translateZ(var(--z)); filter: drop-shadow(0 -4px 0 #f1dcaf55) drop-shadow(0 12px 10px #0007); pointer-events: none; }
+  .c-far { --z: -40px; bottom: 90px; color: #b86a2b; animation-delay: .1s; }
+  .c-mid { --z: 10px; bottom: 36px; color: #6b3015; animation-delay: .2s; }
+  .c-near { --z: 70px; bottom: -26px; color: #1b100a; height: 46%; animation-delay: .32s; }
+  .c-near .branch { display: none; }
+  .floor { position: absolute; left: 0; right: 0; bottom: 0; height: 56px; background: #1b100a; }
+  .leaf { position: absolute; top: 12px; bottom: 12px; right: 12px; width: calc((100% - 24px) * .6); transform-origin: left; background: linear-gradient(90deg, #d8bc85, #f4e2ba 30%, #e6cd99); z-index: 6; backface-visibility: hidden; pointer-events: none; visibility: hidden; }
+  .leaf.turn { animation: turn .8s ease-in; }
+  .leaf.back-turn { animation: turn .8s ease-in reverse; }
+  @keyframes turn { from { visibility: visible; transform: rotateY(0); } to { visibility: visible; transform: rotateY(-178deg); } }
+  .corner { position: absolute; bottom: 24px; z-index: 7; width: 52px; height: 52px; border-radius: 50%; border: 0; background: #f1dcaf; color: #24150d; font-size: 22px; box-shadow: 0 6px 14px #0008; }
+  .prev { left: -6px; } .next { right: -6px; }
+  .marks { display: flex; gap: 30px; justify-content: center; margin-top: 34px; }
+  .marks .short { padding: 8px 8px 14px; width: 176px; background: #f1dcaf; color: #24150d; rotate: -1.6deg; }
+  .marks .short:last-child { rotate: 1.8deg; }
+  @media (max-width: 800px) {
+    .desk { padding: 14px 12px 50px; }
+    .tabs { justify-content: flex-start; overflow-x: auto; padding: 0 4px 5px; margin-bottom: -5px; scrollbar-width: none; }
+    .tabs button { flex: none; }
+    .book { grid-template-columns: 1fr; padding: 8px; }
+    .right { grid-row: 1; height: 340px; box-shadow: none; }
+    .back { bottom: 110px; } .c-far { bottom: 50px; } .c-mid { bottom: 14px; }
+    .left { padding: 24px 20px 56px; box-shadow: inset 0 30px 30px -24px #5a2f1099; }
+    .num { left: 50%; translate: -50%; bottom: 24px; }
+    .leaf { width: calc(100% - 16px); right: 8px; top: 8px; bottom: 8px; }
+    .prev { left: 4px; bottom: 12px; } .next { right: 4px; bottom: 12px; }
+    .marks { gap: 16px; } .marks .short { width: 150px; }
+  }
+</style>
+<body>
+<main>
+  <div class="intro"><h1>Stories that stand up in the dark</h1><p>Turn a page. The world unfolds.</p></div>
+  <div class="desk">
+    <div class="tabs" role="tablist" aria-label="Contents" id="tabs"></div>
+    <div class="book">
+      <section class="page left" id="left" aria-live="polite"></section>
+      <section class="page right" id="right"></section>
+      <div class="leaf" id="leaf"></div>
+      <button class="corner prev" aria-label="Previous story">‹</button>
+      <button class="corner next" aria-label="Next story">›</button>
+    </div>
+    <div class="marks" id="shorts"></div>
+  </div>
+</main>
+<script src="shared.js"></script>
+<script>
+  mountBar("popup");
+  const tabs = document.getElementById("tabs"), leaf = document.getElementById("leaf"), right = document.getElementById("right");
+  tabs.innerHTML = STORIES.map((s) => `<button role="tab" aria-selected="false" tabindex="-1">${s.short}</button>`).join("");
+  const buttons = [...tabs.children];
+  let current = -1;
+  function show(i, focus) {
+    i = (i + STORIES.length) % STORIES.length;
+    if (i === current) return;
+    const first = current < 0, forward = i > current;
+    current = i;
+    const s = STORIES[i];
+    buttons.forEach((b, j) => { b.setAttribute("aria-selected", j === i); b.tabIndex = j === i ? 0 : -1; });
+    if (!first) { leaf.className = "leaf"; void leaf.offsetWidth; leaf.classList.add(forward ? "turn" : "back-turn"); }
+    const fill = () => {
+      document.getElementById("left").innerHTML = `<p class="eyebrow">${s.tradition} · ${s.status}</p><h2>${s.title}</h2><p>${s.hook}</p><button class="watch" ${i ? "disabled" : ""}>${i ? "Date to be announced" : "▶ Watch the story"}</button><span class="num">${i + 1} of ${STORIES.length}</span>`;
+      right.innerHTML = `<div class="world"><div class="flat back"><img src="${art(s, "cover")}" alt="${s.alt[0]}"></div>${["far", "mid", "near"].map((l) => Scenery.svg(s.scene, l, "flat cut c-" + l)).join("")}<div class="floor"></div></div>`;
+      document.getElementById("shorts").innerHTML = shortsHTML(s);
+    };
+    first || matchMedia("(prefers-reduced-motion: reduce)").matches ? fill() : setTimeout(fill, 330);
+    if (focus) buttons[i].focus();
+  }
+  buttons.forEach((b, i) => (b.onclick = () => show(i)));
+  document.querySelector(".prev").onclick = () => show(current - 1);
+  document.querySelector(".next").onclick = () => show(current + 1);
+  tabs.onkeydown = (e) => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); show(current + d, true); } };
+  right.addEventListener("pointermove", (e) => {
+    const r = right.getBoundingClientRect(), w = right.querySelector(".world");
+    if (!w) return;
+    w.style.setProperty("--tx", ((e.clientX - r.left) / r.width - 0.5) * 2);
+    w.style.setProperty("--ty", ((e.clientY - r.top) / r.height - 0.5) * 2);
+  });
+  let sx = null;
+  right.addEventListener("pointerdown", (e) => (sx = e.clientX));
+  addEventListener("pointerup", (e) => { if (sx !== null && Math.abs(e.clientX - sx) > 60) show(current + (e.clientX < sx ? 1 : -1)); sx = null; });
+  show(0);
+</script>
+</body>
+</html>

@@ -1,6 +1,7 @@
 ---
 import { Image } from "astro:assets";
 import Layout from "../layouts/Layout.astro";
+import FayaSideFeature from "../components/FayaSideFeature.astro";
 import FayaBreachFeature from "../components/FayaBreachFeature.astro";
 import ProjectCard from "../components/ProjectCard.astro";
 import { projects } from "../data/projects";
@@ -26,7 +27,8 @@ import tripmorSplash from "../assets/projects/tripmor/splash.png";
           <a href="https://hubtel.com">Hubtel</a>, and my own apps with AI
           agents: money, health and travel, each with its own personality. I
           also make <a href="/faya-breach/">Faya Breach</a>, an illustrated
-          documentary series about cybercrime and heists.
+          documentary series about cybercrime and heists, and{" "}
+          <a href="/faya-side/">Faya Side Studios</a>, my folklore channel.
         </p>
         <div class="cta-row reveal">
           <a class="btn" href="#work">
@@ -105,6 +107,7 @@ import tripmorSplash from "../assets/projects/tripmor/splash.png";
     </section>
   </div>
   <FayaBreachFeature />
+  <FayaSideFeature />
   <div class="wrap">
     <section id="about" class="home-section" aria-labelledby="about-heading">
       <h2 class="section-title reveal" id="about-heading">
