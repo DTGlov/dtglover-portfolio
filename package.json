@@ -11,7 +11,7 @@
     "format:astro": "prettier --write \"src/**/*.astro\"",
     "format:astro:check": "prettier --check \"src/**/*.astro\"",
     "postbuild": "npm run check:faya-dist",
-    "test:faya": "node --experimental-strip-types --test tests/faya-breach.test.mjs",
+    "test:faya": "node --experimental-strip-types --test tests/faya-breach.test.mjs tests/faya-side.test.mjs",
     "check:faya-dist": "node --experimental-strip-types scripts/check-faya-dist.mjs"
   },
   "dependencies": {

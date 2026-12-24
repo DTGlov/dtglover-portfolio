@@ -1,0 +1,42 @@
+---
+import { Image } from "astro:assets";
+import cover from "../assets/faya-side/hoichi/cover.jpg";
+import { Scenery } from "../lib/faya-side-scenery";
+import "../styles/faya-side.css";
+---
+
+<section class="faya-side" aria-labelledby="faya-side-feature-title">
+  <div class="side-feature">
+    <div
+      class="feature-scenery"
+      aria-hidden="true"
+      set:html={Scenery.svg("japan", "near")}
+    />
+    <div class="feature-inner">
+      <div class="feature-copy">
+        <p class="eyebrow">Folklore from around the world</p>
+        <h2 id="faya-side-feature-title">Faya Side Studios</h2>
+        <p>
+          My second YouTube channel: folklore films, from Hōichi’s ghostly
+          audience in Japan to the creatures of the Lincolnshire fens.
+        </p>
+        <a class="faya-action" href="/faya-side/">
+          Enter the shadow theatre →
+        </a>
+      </div>
+      <a
+        class="feature-art"
+        href="/faya-side/#story-hoichi"
+        aria-label="Explore The Blind Musician Who Played for the Dead"
+      >
+        <Image
+          src={cover}
+          alt="Hōichi plays the biwa before a faceless audience"
+          width={800}
+          height={450}
+          loading="lazy"
+        />
+      </a>
+    </div>
+  </div>
+</section>

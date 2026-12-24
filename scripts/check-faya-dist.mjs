@@ -7,6 +7,8 @@ import {
   validPublishAt,
 } from "../src/data/faya-breach.ts";
 
+import { stories } from "../src/data/faya-side.ts";
+
 // Explicit approval list: catalogue edits alone cannot authorise another video.
 const authorisedEpisodeUrls = new Set([
   "https://youtu.be/9QhW_kqJn1k",
@@ -23,6 +25,12 @@ const authorisedEpisodeUrls = new Set([
   "https://youtu.be/ABtPGTJnOmM",
   "https://youtu.be/pguB1sEOqi8",
   "https://youtu.be/q0doFVutCd4",
+  // Faya Side Studios
+  "https://youtu.be/ZAed0gW2Ktg",
+  "https://youtu.be/axlWgDO1SRg",
+  "https://youtu.be/Dmn55oDVqu4",
+  "https://youtu.be/p5OtQJxw_sk",
+  "https://youtu.be/nfw-8EyIh4E",
   // Shorts, added once each is confirmed public.
   "https://youtube.com/shorts/pGiQdkw6gCM",
 ]);
@@ -49,6 +57,8 @@ export function inspectOutput(text, filename, items) {
       .map((item) => directYoutubeUrl(item.youtubeUrl))
       .filter((url) => authorisedEpisodeUrls.has(url)),
   );
+  // This exact channel page is approved independently of video release dates.
+  allowed.add("https://www.youtube.com/@FayaSideStudios");
   for (const match of text.matchAll(
     /https?:\/\/(?:[\w-]+\.)?(?:youtube\.com|youtu\.be)(?:[/?#][^\s"'<>]*)?/gi,
   )) {
@@ -70,7 +80,10 @@ export function inspectOutput(text, filename, items) {
 
 async function checkDist() {
   const root = resolve("dist");
-  const items = episodes.flatMap((episode) => [episode, ...episode.shorts]);
+  const items = [
+    ...episodes.flatMap((episode) => [episode, ...episode.shorts]),
+    ...stories,
+  ];
   let count = 0;
   async function walk(directory) {
     for (const entry of await readdir(directory, { withFileTypes: true })) {

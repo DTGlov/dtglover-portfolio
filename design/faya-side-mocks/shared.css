@@ -1,0 +1,39 @@
+@font-face { font-family: Geist; src: url("../../public/fonts/Geist.ttf"); }
+:root {
+  --ink: #140d09; --ink-2: #24150d; --ivory: #f8e6c0; --rust: #9c2c14;
+  --sky-hi: #ffd68a; --sky: #ec9631; --sky-lo: #a9521a;
+  --far: #a85a20; --mid: #5c2a12;
+  --serif: "Iowan Old Style", Baskerville, "Palatino Linotype", Georgia, serif;
+}
+:root[data-theme="dark"] {
+  --ink: #070b14; --ink-2: #111a2c; --ivory: #eef0e6; --rust: #b0452c;
+  --sky-hi: #b9d0ee; --sky: #426497; --sky-lo: #1d2f52;
+  --far: #273c63; --mid: #152341;
+}
+* { box-sizing: border-box; margin: 0; }
+html { background: var(--ink); color: var(--ivory); font: 16px/1.55 Geist, system-ui, sans-serif; }
+body { overflow-x: hidden; }
+/* paper grain over everything */
+body::after {
+  content: ""; position: fixed; inset: 0; z-index: 60; pointer-events: none; opacity: .22; mix-blend-mode: overlay;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1.2 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+h1, h2, h3 { font-family: var(--serif); font-weight: 700; line-height: 1.08; text-wrap: balance; }
+img { display: block; max-width: 100%; }
+button, a { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--sky-hi); outline-offset: 3px; }
+.bar { position: relative; z-index: 40; display: flex; gap: 16px; align-items: center; flex-wrap: wrap; padding: 10px 18px; background: var(--ink); }
+.bar b { font-family: var(--serif); letter-spacing: .18em; text-transform: uppercase; font-size: 14px; }
+.bar nav { display: flex; gap: 4px; margin-left: auto; }
+.bar a, .bar button { min-height: 40px; display: inline-flex; align-items: center; padding: 0 12px; border: 1px solid transparent; border-radius: 99px; background: none; text-decoration: none; font-size: 14px; white-space: nowrap; }
+.bar a[aria-current] { background: var(--ivory); color: var(--ink); }
+.bar button { border-color: color-mix(in srgb, var(--ivory) 35%, transparent); }
+.eyebrow { font-size: 13px; letter-spacing: .2em; text-transform: uppercase; }
+.watch { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 22px; background: var(--ivory); color: var(--ink); border: 0; font-weight: 600; clip-path: polygon(2% 8%, 99% 0, 97% 94%, 0 100%); }
+.watch[disabled] { background: none; color: var(--ivory); box-shadow: inset 0 0 0 1.5px currentColor; cursor: default; clip-path: none; }
+.short { width: 170px; }
+.short img { aspect-ratio: 9/16; object-fit: cover; box-shadow: 0 14px 30px #0009; }
+.short figcaption { font-size: 14px; line-height: 1.35; margin-top: 10px; }
+@media (max-width: 640px) { .bar nav { order: 3; width: 100%; margin: 0; } .bar .theme { margin-left: auto; } .bar a { padding: 0 9px; font-size: 13px; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }

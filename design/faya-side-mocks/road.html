@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mock 2 · The night road</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+  html { scroll-behavior: smooth; }
+  body { background: none; }
+  .sky { position: fixed; inset: 0; z-index: -1; background: linear-gradient(var(--ink) 0, var(--ink-2) 30%, var(--sky-lo) 72%, var(--sky) 100%); }
+  .moon { position: absolute; width: clamp(90px, 11vw, 160px); aspect-ratio: 1; border-radius: 50%; left: calc(6% + var(--p, 0) * 74%); top: calc(17% - sin(var(--p, 0) * 3.1416) * 8%); background: var(--ivory); box-shadow: 0 0 60px 14px color-mix(in srgb, var(--sky-hi) 60%, transparent); overflow: hidden; }
+  /* the moon waxes as you walk */
+  .moon::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--ink-2); translate: calc(-22% - var(--p, 0) * 90%) 0; }
+  .start { height: calc(100svh - 60px); min-height: 520px; display: grid; place-content: center; justify-items: center; text-align: center; padding: 0 20px; position: relative; }
+  .start h1 { font-size: clamp(46px, 9vw, 124px); position: relative; z-index: 2; }
+  .start p { max-width: 520px; margin: 18px 0 26px; position: relative; z-index: 2; }
+  .start .watch, .start a { position: relative; z-index: 2; }
+  .land { position: absolute; left: 0; bottom: -2px; width: 100%; height: 62%; }
+  .road { position: relative; }
+  .path { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; z-index: 1; }
+  .path path { fill: none; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+  .walker { position: absolute; z-index: 1; width: 44px; height: 66px; translate: -50% -88%; color: var(--ink); filter: drop-shadow(0 0 2px var(--ivory)); pointer-events: none; }
+  .walker::after { content: ""; position: absolute; width: 150px; height: 150px; right: -68px; top: -30px; border-radius: 50%; background: radial-gradient(circle, #ffd98a77, transparent 65%); mix-blend-mode: screen; }
+  .stop { position: relative; z-index: 2; min-height: 100svh; display: grid; grid-template-columns: repeat(12, 1fr); align-content: center; padding: 70px 4% 150px; }
+  .view { grid-column: 1 / 9; grid-row: 1; position: relative; }
+  .view img { width: 100%; aspect-ratio: 16/9; object-fit: cover; clip-path: polygon(0 3%, 8% 1%, 17% 3.4%, 29% .6%, 41% 2.6%, 55% 0, 68% 2.8%, 83% .8%, 100% 2%, 99% 34%, 100% 66%, 98.6% 98%, 86% 96.6%, 72% 100%, 60% 97%, 44% 99.4%, 31% 96.8%, 16% 99%, 0 97%, 1.2% 62%, 0 31%); }
+  .words { grid-column: 8 / 13; grid-row: 1; align-self: end; z-index: 2; margin-bottom: -60px; padding: 22px 26px; background: color-mix(in srgb, var(--ink) 93%, transparent); clip-path: polygon(0 0, 100% 1.5%, 99% 100%, 1.5% 98.5%); }
+  .words h2 { font-size: clamp(28px, 3vw, 44px); margin: 8px 0 12px; }
+  .words p { margin-bottom: 18px; }
+  .pair { grid-column: 9 / 13; grid-row: 1; align-self: start; display: flex; gap: 16px; justify-content: center; margin-top: -30px; }
+  .pair .short { width: min(130px, 46%); }
+  .pair figcaption { font-size: 12px; }
+  .stop.flip .view { grid-column: 5 / 13; }
+  .stop.flip .words { grid-column: 1 / 6; }
+  .stop.flip .pair { grid-column: 1 / 5; }
+  .view, .words, .pair { transition: opacity .9s, translate .9s cubic-bezier(.2,.8,.2,1); }
+  .js .stop:not(.seen) > * { opacity: 0; translate: 0 50px; }
+  .ground { position: absolute; left: 0; bottom: 0; width: 100%; height: 220px; z-index: -1; color: var(--ink); opacity: .85; }
+  .end { min-height: 70svh; display: grid; place-content: center; text-align: center; padding: 40px 20px; position: relative; z-index: 2; }
+  .end h2 { font-size: clamp(34px, 5vw, 64px); }
+  .miles { position: fixed; z-index: 30; right: 16px; top: 50%; translate: 0 -50%; display: grid; gap: 6px; list-style: none; padding: 0; }
+  .miles a { display: flex; justify-content: flex-end; align-items: center; gap: 10px; min-height: 34px; text-decoration: none; font-size: 13px; }
+  .miles span { background: var(--ink); padding: 2px 9px; opacity: 0; transition: opacity .2s; }
+  .miles i { width: 12px; height: 12px; border: 2px solid var(--ivory); rotate: 45deg; background: var(--ink); }
+  .miles a:hover span, .miles a:focus-visible span, .miles [aria-current] span { opacity: 1; }
+  .miles [aria-current] i { background: var(--ivory); }
+  @media (max-width: 800px) {
+    .stop { display: block; min-height: 0; padding: 50px 16px 90px 48px; }
+    .words { margin: -20px 0 0 0; position: relative; padding: 18px; }
+    .pair { margin: 26px 0 0; justify-content: flex-start; }
+    .miles { right: auto; left: 0; top: auto; bottom: 0; translate: none; width: 100%; grid-auto-flow: column; justify-content: center; gap: 22px; background: var(--ink); padding: 6px; }
+    .miles span { display: none; } .miles a { min-width: 34px; justify-content: center; }
+    .walker { width: 30px; height: 46px; }
+  }
+</style>
+<body>
+<div class="sky" aria-hidden="true"><div class="moon"></div></div>
+<main>
+  <section class="start" id="start">
+    <h1>Walk the night road</h1>
+    <p>Old stories wait along it, each from the people who first told them in the dark.</p>
+    <a class="watch" href="#stop0">Take the lantern ↓</a>
+  </section>
+  <div class="road" id="road">
+    <svg class="path" aria-hidden="true"></svg>
+    <svg class="walker" viewBox="0 0 44 66" aria-hidden="true" fill="currentColor"><circle cx="18" cy="9" r="8"/><path d="M8 20q10-6 20 0l5 30H26l2 16h-6l-4-15-5 15H7l3-20H3Z"/><path d="M27 24l9 6v5" stroke="currentColor" stroke-width="3" fill="none"/><rect x="31" y="35" width="11" height="13" rx="3" fill="#ffd98a"/></svg>
+  </div>
+  <section class="end"><h2>The road goes on.</h2><p>Each new story adds another stretch.</p></section>
+</main>
+<nav aria-label="Stops on the road"><ul class="miles" id="miles"></ul></nav>
+<script src="shared.js"></script>
+<script>
+  document.documentElement.classList.add("js");
+  mountBar("road");
+  const road = document.getElementById("road"), path = road.querySelector(".path"), walker = road.querySelector(".walker");
+  document.getElementById("start").insertAdjacentHTML("beforeend", Scenery.svg("fen", "mid", "land"));
+  document.querySelector(".land").style.cssText = "color:var(--ink)";
+  road.insertAdjacentHTML("beforeend", STORIES.map((s, i) => `
+    <section class="stop ${i % 2 ? "flip" : ""}" id="stop${i}" aria-labelledby="h${i}">
+      <div class="view"><img src="${art(s, "a")}" alt="${s.alt[1]}" loading="lazy"></div>
+      <div class="words"><p class="eyebrow">Stop ${i + 1} · ${s.place} · ${s.status}</p><h2 id="h${i}">${s.title}</h2><p>${s.hook}</p><button class="watch" ${i ? "disabled" : ""}>${i ? "Date to be announced" : "▶ Watch the story"}</button></div>
+      <div class="pair">${shortsHTML(s)}</div>
+      ${Scenery.svg(s.scene, "near", "ground")}
+    </section>`).join(""));
+  document.getElementById("miles").innerHTML = STORIES.map((s, i) => `<li><a href="#stop${i}" aria-label="${s.short}, ${s.place}"><span>${s.short}</span><i></i></a></li>`).join("");
+  const stops = [...road.querySelectorAll(".stop")], links = [...document.querySelectorAll(".miles a")];
+  let len = 0, lit;
+  function draw() {
+    const w = road.clientWidth, h = road.clientHeight, narrow = w < 800;
+    let d = `M${narrow ? 24 : w / 2} 0`, py = 0, px = narrow ? 24 : w / 2;
+    stops.forEach((s, i) => {
+      const x = narrow ? 24 : i % 2 ? w * 0.25 : w * 0.75, y = s.offsetTop + s.offsetHeight - (narrow ? 40 : 90);
+      d += ` C${px} ${(py + y) / 2} ${narrow ? 8 : x} ${(py + y) / 2} ${x} ${y}`; px = x; py = y;
+    });
+    d += ` L${px} ${h}`;
+    path.setAttribute("viewBox", `0 0 ${w} ${h}`);
+    path.innerHTML = `<path d="${d}" stroke="var(--ink)" stroke-width="${narrow ? 14 : 34}"/><path d="${d}" stroke="var(--ivory)" stroke-width="3" stroke-dasharray="2 13" opacity=".55"/><path class="done" d="${d}" stroke="var(--sky-hi)" stroke-width="4"/>`;
+    len = path.lastElementChild.getTotalLength();
+    lit = path.lastElementChild; lit.removeAttribute("vector-effect"); lit.style.vectorEffect = "none"; lit.style.strokeDasharray = len;
+    walk();
+  }
+  function walk() {
+    const total = document.documentElement.scrollHeight - innerHeight;
+    document.documentElement.style.setProperty("--p", Math.min(1, scrollY / total).toFixed(4));
+    const target = innerHeight * 0.66 - road.getBoundingClientRect().top;
+    // find how far along the path reaches that height
+    let lo = 0, hi = len;
+    for (let k = 0; k < 18; k++) { const m = (lo + hi) / 2; path.lastElementChild.getPointAtLength(m).y < target ? (lo = m) : (hi = m); }
+    const pt = path.lastElementChild.getPointAtLength(lo);
+    walker.style.left = pt.x + "px"; walker.style.top = pt.y + "px"; walker.style.opacity = target > 0 ? 1 : 0;
+    lit.style.strokeDashoffset = len - lo;
+    let now = -1;
+    stops.forEach((s, i) => { const t = s.getBoundingClientRect().top; if (t < innerHeight * 0.8) s.classList.add("seen"); if (t < innerHeight * 0.5) now = i; });
+    links.forEach((a, i) => (i === now ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current")));
+  }
+  addEventListener("scroll", walk, { passive: true });
+  new ResizeObserver(draw).observe(road);
+</script>
+</body>
+</html>
