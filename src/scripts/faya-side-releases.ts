@@ -3,6 +3,11 @@
 const releases = Array.from(
   document.querySelectorAll<HTMLElement>(".faya-side [data-release-at]"),
 );
+const shorts = Array.from(
+  document.querySelectorAll<HTMLAnchorElement>(
+    ".faya-side [data-short-release-at]",
+  ),
+);
 let releaseTimer: ReturnType<typeof setTimeout> | undefined;
 const refreshReleases = () => {
   clearTimeout(releaseTimer);
@@ -25,6 +30,22 @@ const refreshReleases = () => {
     element.replaceChildren(link);
     delete element.dataset.releaseAt;
     delete element.dataset.watchUrl;
+  });
+  shorts.forEach((link) => {
+    if (!link.dataset.shortReleaseAt) return;
+    const at = Date.parse(link.dataset.shortReleaseAt);
+    if (!Number.isFinite(at)) return;
+    if (at > now) {
+      next = Math.min(next, at - now);
+      return;
+    }
+    link.href = link.dataset.watchUrl!; // Build-validated, opt-in autoRelease URLs only.
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.removeAttribute("aria-disabled");
+    link.querySelector(".short-link")!.textContent = "Watch the Short ↗";
+    delete link.dataset.shortReleaseAt;
+    delete link.dataset.watchUrl;
   });
   if (Number.isFinite(next))
     releaseTimer = setTimeout(refreshReleases, Math.min(next, 2147483647));

@@ -154,17 +154,35 @@ all stories and channel links remain readable without JavaScript. The shared
 header switches amber dusk / blue night. Calm mode and reduced motion disable
 animation and parallax.
 
-To schedule a main film, add its confirmed `youtubeUrl`, an offset-aware ISO
-`publishAt`, and `autoRelease: true`. The shared release-state function and
-`ReleaseLink` then expose the timed link at that instant, including in an open
-tab. For an already public film, set `verifiedPublic: true`. A date known only
-to the day belongs in `publishedDate`, never a fabricated timestamp. Keep
-unknown dates and URLs null. Hōichi is public; the other four switch on at
-00:00 GMT on 27 Dec 2026, 30 Dec 2026, 2 Jan 2027 and 4 Jan 2027. All Shorts link to the channel with no release
-labels. Add each newly approved video URL to the explicit allowlist in
-`scripts/check-faya-dist.mjs`; catalogue edits alone cannot authorise a video.
+To add a story, append its unique id, accurate title, short label, place,
+tradition, hook and alt text to `src/data/faya-side.ts`. Add a `Scene` with
+far/mid/near layers in `src/lib/faya-side-scenery.ts`. Supply `cover.jpg`,
+`short-1.jpg` and `short-2.jpg` in its asset folder and document their sources
+in `src/assets/faya-side/SOURCES.md`. The Shorts array order matches those
+numbered images, even when their release dates run in the opposite order.
+Lanterns automatically form strings of at most ten (currently 10 + 7).
 
-New stories need a unique folder/id, a supported scene, accurate copy, and
-`cover.jpg`, `short-1.jpg`, `short-2.jpg` with alt text. Lanterns automatically
-form strings of at most ten. Run `npm run test:faya`, `npm run check`,
-`npm run build`, and `npm run format:astro:check` before review.
+For each main film or Short, add the approved direct `youtubeUrl`. A scheduled
+release uses `status: "scheduled"`, `verifiedPublic: false`, `autoRelease: true`
+and `publishAt: "YYYY-MM-DDT00:00:00+00:00"` (midnight GMT on its release date).
+An already public item uses `status: "public"`, `verifiedPublic: true`,
+`autoRelease: false` and `publishAt: null`. Main films also carry the supplied
+`publishedDate` or null. Each Short needs a unique id, title and alt text.
+Add every film and Short URL to the explicit allowlist in
+`scripts/check-faya-dist.mjs`; catalogue edits alone cannot authorise a URL.
+
+Scheduled Short cards have no `href`, `target` or `rel` and are marked
+`aria-disabled="true"`, so they cannot be opened or reached by keyboard focus.
+They retain their artwork, “Coming soon” caption and the same date wording as
+the main film’s `ReleaseLink`, with no pointer cursor or interactive hover effect.
+Only opted-in `autoRelease` items carry their validated URL in a data attribute.
+At midnight GMT on the release date, the client timer adds the link attributes,
+removes the disabled state and changes the caption to “Watch the Short ↗”
+without a date. It also refreshes on pageshow and visibility changes.
+Already-public Shorts render as links immediately. The caption reserves space
+to avoid shifting when the label changes. Without JavaScript, scheduled cards
+remain disabled until a rebuild after release. Main films retain the shared
+`ReleaseLink` presentation and are also unlinked while scheduled.
+
+Run `npm run test:faya`, `npm run check`, `npm run build`, and
+`npm run format:astro:check` before review.

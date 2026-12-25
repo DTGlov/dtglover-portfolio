@@ -125,8 +125,17 @@
 .faya-side .short-link {
   display: block;
   margin-top: 12px;
+  min-height: 7.25rem;
   text-decoration: underline;
   text-underline-offset: 4px;
+}
+
+.faya-side .short-link:has(.faya-release) {
+  text-decoration: none;
+}
+
+.faya-side .short-link .faya-status {
+  padding: 8px;
 }
 
 .faya-side .stage {
@@ -400,6 +409,9 @@
 .faya-side .hang {
   display: flex;
   gap: 34px;
+}
+.faya-side .hang > a[aria-disabled="true"] {
+  cursor: default;
 }
 .faya-side .hang .short {
   rotate: -2deg;
