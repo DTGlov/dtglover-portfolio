@@ -137,9 +137,30 @@ const picture = (id: string, file: string) =>
             <div class="hang">
               {story.shorts.map((short, i) => (
                 <a
-                  href={short.youtubeUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  href={
+                    short.release.kind === "watch"
+                      ? short.release.url
+                      : undefined
+                  }
+                  aria-disabled={
+                    short.release.kind !== "watch" ? "true" : undefined
+                  }
+                  data-watch-url={
+                    short.release.kind === "scheduled"
+                      ? short.release.timedUrl
+                      : undefined
+                  }
+                  data-short-release-at={
+                    short.release.kind === "scheduled" && short.release.timedUrl
+                      ? short.release.datetime
+                      : undefined
+                  }
+                  target={short.release.kind === "watch" ? "_blank" : undefined}
+                  rel={
+                    short.release.kind === "watch"
+                      ? "noopener noreferrer"
+                      : undefined
+                  }
                 >
                   <figure class="short">
                     <Image
@@ -151,7 +172,24 @@ const picture = (id: string, file: string) =>
                     />
                     <figcaption>
                       {short.title}
-                      <span class="short-link">Watch on the channel ↗</span>
+                      <span
+                        class="short-link"
+                        aria-live="polite"
+                        aria-atomic="true"
+                      >
+                        {short.release.kind === "watch" ? (
+                          "Watch the Short ↗"
+                        ) : (
+                          <span class="faya-release">
+                            <span class="faya-status">Coming soon</span>
+                            {short.release.kind === "scheduled" && (
+                              <time datetime={short.release.datetime}>
+                                {short.release.label}
+                              </time>
+                            )}
+                          </span>
+                        )}
+                      </span>
                     </figcaption>
                   </figure>
                 </a>
