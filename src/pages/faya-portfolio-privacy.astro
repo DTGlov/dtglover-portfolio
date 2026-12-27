@@ -59,6 +59,43 @@ import Layout from "../layouts/Layout.astro";
       without revoking analytics access. Re-enabling collection requires fresh
       approval. Disconnecting both channels also removes the catalogues.
     </p>
+    <h2>Optional video performance and discovery reports</h2>
+    <p>
+      These features are planned and remain off until I approve them for a specific channel.
+      Enabling the YouTube Reporting API in Google Cloud does not start collection. For a one-time
+      check, Faya may read analytics for one published film and one Short and list available
+      report types and existing reporting jobs. It processes the responses in memory, displays
+      coverage and validation results, then discards the responses. This check does not create a job.
+    </p>
+    <p>
+      I use these reports to compare releases, see where viewers stop watching and learn how they
+      find my videos. For selected uploads, Faya may read video IDs, duration, reporting dates,
+      views, engaged views, watch time, average view duration and percentage viewed, audience
+      retention, subscribers gained and lost, likes, comments and shares. It may also read traffic
+      sources, search terms, views from Shorts links, countries and aggregated age and gender
+      groups. I do not use these reports to identify individual viewers. Comparisons may cover
+      up to 56 completed days in Pacific time.
+    </p>
+
+    <h2>Optional thumbnail reach reports</h2>
+    <p>
+      Faya will ask separately before creating a recurring report on Google’s servers. I use these
+      reports to review thumbnail impressions and click-through rates. Google may supply files
+      covering the whole channel, including past dates and corrections, even if I select one
+      video. These files may contain reporting dates, channel and video IDs, traffic sources and
+      referral details, operating systems and device types. Faya processes the files locally and
+      does not change any video, thumbnail or publishing setting.
+    </p>
+    <p>
+      Recurring collection requires separate approval. If enabled, Faya will keep the latest
+      approved analytics and reach reports separately for each channel on my local drive. They
+      expire after seven days and are removed at the next cleanup with the drive connected.
+      I can request local deletion or cancellation of a Faya-created job using the contact below.
+      Deleting local files does not stop a job on Google’s servers. A remote job can continue
+      while my Mac is offline. Faya will ask for confirmation before stopping a job it created
+      and will leave other jobs alone.
+    </p>
+
     <h2>Storage and sharing</h2>
     <p>
       Refresh tokens stay in macOS Keychain. Access tokens are used in memory.
