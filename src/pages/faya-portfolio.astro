@@ -1,0 +1,96 @@
+---
+import Layout from "../layouts/Layout.astro";
+---
+
+<Layout
+  title="Faya Portfolio — Private YouTube analytics by David Glover"
+  description="How David Glover uses Faya Portfolio to review the performance of two YouTube channels on his Mac."
+>
+  <article>
+    <p class="label">
+      <span aria-hidden="true"></span> Private desktop app
+    </p>
+    <h1>Faya Portfolio</h1>
+    <p class="intro">
+      A daily view of how people watch Faya Side Studios and Faya Breach on
+      YouTube.
+    </p>
+    <section>
+      <h2>How it works</h2>
+      <p>
+        I built Faya Portfolio to review the performance of my two channels on
+        my Mac. Each channel has its own rolling 28-day report of views,
+        estimated minutes watched and subscribers gained.
+      </p>
+      <p>
+        The app uses YouTube API Services. Read-only access lets it confirm the
+        selected channel and retrieve its daily YouTube Analytics report in the
+        background. It cannot publish videos or change channel settings.
+      </p>
+      <p>
+        Only I use the app. This public page explains the integration. The
+        dashboard and channel reports stay on my devices.
+      </p>
+    </section>
+    <nav aria-label="Faya Portfolio resources">
+      <a href="/faya-portfolio-privacy/">
+        Privacy policy <span aria-hidden="true">→</span>
+      </a>
+      <a href="mailto:fayasidestudios@gmail.com">Contact David</a>
+      <a href="https://developers.google.com/youtube/terms/api-services-terms-of-service">
+        YouTube API Services Terms
+      </a>
+    </nav>
+  </article>
+</Layout>
+<style>
+  article {
+    width: min(740px, 89%);
+    margin: clamp(4rem, 9vw, 8rem) auto;
+  }
+  .label {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 1rem;
+    font-weight: 600;
+  }
+  .label span {
+    width: 1rem;
+    height: 1rem;
+    border-radius: 75% 10% 75% 75%;
+    background: var(--accent);
+    transform: rotate(-28deg);
+  }
+  h1 {
+    font-size: clamp(2.65rem, 9vw, 6.4rem);
+    margin: 1.4rem 0;
+  }
+  .intro {
+    font-size: clamp(1.3rem, 3vw, 1.9rem);
+    line-height: 1.35;
+    letter-spacing: -0.025em;
+    color: var(--muted);
+  }
+  section {
+    border-block: 1px solid var(--line);
+    margin: 2.5rem 0;
+    padding: 2.5rem 0;
+  }
+  h2 {
+    font-size: 1.8rem;
+  }
+  section p {
+    margin-top: 1.1rem;
+  }
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem 2rem;
+  }
+  a {
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+</style>
