@@ -24,6 +24,24 @@ import Layout from "../layouts/Layout.astro";
       The app records the requested dates, missing dates and check time
       separately for each channel.
     </p>
+    <h2>Optional catalogue check</h2>
+    <p>
+      After I accept this updated policy and separately approve a one-time
+      check for each channel, the app can use the existing read-only connection
+      to test whether it can find published and scheduled uploads and display
+      their thumbnails. It reads the uploads playlist, video IDs, channel IDs,
+      privacy status and scheduled publication times. It skips private drafts
+      and unlisted videos before requesting titles, publication dates and
+      thumbnail links for eligible videos.
+    </p>
+    <p>
+      The app requests still images from YouTube using the thumbnail links
+      returned by the API. It sends no Google access token with image requests.
+      The check processes catalogue details and images in memory and discards
+      them when it ends. Only summary counts and check results are reported.
+      No catalogue or image archive is saved. This check does not enable
+      recurring catalogue collection or change anything on YouTube.
+    </p>
     <h2>Storage and sharing</h2>
     <p>
       Refresh tokens stay in macOS Keychain. Access tokens are used in memory.
@@ -64,7 +82,9 @@ import Layout from "../layouts/Layout.astro";
       <code>scripts/api-sync disconnect all</code> from the app folder to delete
       both local reports and Keychain grants and request revocation. Revoking
       project access can affect both channels. Sync removes the affected report
-      and saved grant when Google reports an invalid grant.
+      and saved grant when Google reports an invalid grant. Deleting local
+      data does not delete videos or other information on YouTube. To delete
+      content on YouTube, use YouTube’s own controls.
     </p>
     <p>
       For privacy or deletion requests, contact David at{" "}
