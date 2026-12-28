@@ -1,8 +1,55 @@
+---
+interface Props {
+  personalContact: boolean;
+}
+const { personalContact } = Astro.props;
+---
+
 <footer class="site-footer wrap" id="contact">
   <span>
     © {new Date().getFullYear()} David Tawiah Glover · Built with Astro
   </span>
-  <a class="btn ghost" href="https://www.linkedin.com/in/dtglover/">
-    Say hi on LinkedIn ↗
-  </a>
+  {personalContact ? (
+    <div class="contact-links">
+      <a class="btn" href="mailto:hello@dtglover.dev">
+        <svg
+          width="20"
+          height="20"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          aria-hidden="true"
+        >
+          <rect x="2" y="4" width="20" height="16" rx="3"></rect>
+          <path d="m3 6 9 7 9-7"></path>
+        </svg>
+        hello@dtglover.dev
+      </a>
+      <a class="btn ghost" href="https://www.linkedin.com/in/dtglover/">
+        LinkedIn ↗
+      </a>
+    </div>
+  ) : (
+    <a class="btn ghost" href="https://www.linkedin.com/in/dtglover/">
+      Say hi on LinkedIn ↗
+    </a>
+  )}
 </footer>
+<style>
+  .contact-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  @media (max-width: 520px) {
+    .contact-links {
+      width: 100%;
+      flex-direction: column;
+      order: -1;
+    }
+    .contact-links a {
+      justify-content: center;
+    }
+  }
+</style>
