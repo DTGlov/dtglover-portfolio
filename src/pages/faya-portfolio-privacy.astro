@@ -86,6 +86,23 @@ import Layout from "../layouts/Layout.astro";
       with the local catalogue for that channel, never a history of counts.
       It does not request counts for scheduled releases.
     </p>
+    <h3>Optional lifetime performance for films and Shorts</h3>
+    <p>
+      With my approval for each channel, Faya can use public film and Short
+      IDs to request estimated minutes watched and subscribers gained on each
+      video’s watch page from YouTube Analytics during manual and scheduled
+      catalogue refreshes. Episodes displays these totals in hours and
+      subscribers for ranking, comparison and release details. Faya does
+      not request subscriber identities.
+    </p>
+    <p>
+      This query extends beyond the 56-day reporting window. It uses the
+      channel creation date in memory and requests totals through the last
+      completed Pacific day. Recent days may still be processing. Faya keeps
+      only the latest totals per video in that channel’s private local
+      catalogue, with the same seven-day expiry and removal controls. It
+      does not download a lifetime history of daily readings.
+    </p>
     <p>
       Each successful catalogue refresh replaces the previous copy and removes
       unused images. Catalogue records, including lifetime views, expire after seven days. Cleanup runs
