@@ -148,6 +148,52 @@ import Layout from "../layouts/Layout.astro";
       and will leave other jobs alone.
     </p>
 
+    <h2>Optional public channel watchlists</h2>
+    <p>
+      With my approval, Faya uses the existing read-only connection to check
+      public reference channels I select for each studio. It looks up handles,
+      channel IDs, names, visible subscriber counts and upload playlists. For
+      up to five recent public uploads per channel it can read IDs, titles,
+      publication dates, views, likes and comment counts. It does not read
+      comments, private competitor analytics or viewer identities.
+    </p>
+    <p>
+      Faya checks the list when enabled and during existing catalogue runs
+      around the weekly review, retrying incomplete checks on later runs.
+      It displays channels separately. Each studio keeps its latest public
+      results on my drive for up to seven days. The next connected cleanup
+      removes expired results. My chosen handles stay until I remove them.
+    </p>
+    <h2>Community access check</h2>
+    <p>
+      With separate approval, Faya can make one read-only request per studio
+      to see whether Google permits access to the YouTube Posts API. It
+      requests only the response type. It keeps the check time and outcome
+      locally without collecting post text, images, statistics or identities.
+      This does not enable recurring post collection or publishing.
+      I can remove both the watchlist and the access check for a studio with
+      <code>scripts/api-watch clear side</code> or
+      <code>scripts/api-watch clear breach</code>. Clearing the catalogue
+      or disconnecting both studios also removes these settings and results.
+    </p>
+    <h2>Local reviews and Earn readings</h2>
+    <p>
+      I use current reports to review weekly performance. Faya records local
+      decisions and the first observed title or image change for an active
+      test with the release in the expiring catalogue. It does not save extra
+      copies of earlier titles or images. Weekly completion markers contain
+      no channel metrics.
+    </p>
+    <p>
+      I can manually enter the reporting date, qualified watch hours and
+      qualified Shorts views shown in Studio Earn. These entries, corrections
+      and entry times stay separately on my drive until I delete them. Faya
+      uses them for progress displays and weekly reminders. It does not
+      upload them to Google or infer eligibility from Analytics. Disconnecting
+      the API leaves these manual records intact. I can request deletion
+      using the contact below.
+    </p>
+
     <h2>Storage and sharing</h2>
     <p>
       Refresh tokens stay in macOS Keychain. Access tokens are used in memory.
