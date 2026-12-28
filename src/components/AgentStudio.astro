@@ -1,0 +1,34 @@
+---
+const tools = [
+  ["codex", "OpenAI Codex"],
+  ["claude", "Claude Code"],
+  ["antigravity", "Google Antigravity"],
+];
+---
+
+<div class="agent-studio">
+  <svg
+    viewBox="0 0 440 300"
+    aria-hidden="true"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.5"
+    stroke-dasharray="5 7"
+  >
+    <path d="M105 50 Q220 50 220 150 T360 250 M220 150 Q90 150 90 238 M220 150 Q344 150 353 70" />
+  </svg>
+  <img
+    class="studio-avatar"
+    src="/images/pixel-character.png"
+    width="1247"
+    height="1261"
+    alt="David’s pixel avatar surrounded by his AI toolkit"
+  />
+  {tools.map(([icon, name]) => (
+    <span class={icon}>
+      <img src={`/images/ai/${icon}.svg`} width="32" height="32" alt="" />
+      {name}
+    </span>
+  ))}
+  <b aria-hidden="true">✦</b>
+</div>

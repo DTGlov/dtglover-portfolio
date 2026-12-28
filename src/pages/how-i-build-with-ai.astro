@@ -1,0 +1,228 @@
+---
+import Layout from "../layouts/Layout.astro";
+import AgentStudio from "../components/AgentStudio.astro";
+import { getProject } from "../data/projects";
+
+const toolkit = [
+  [
+    "openai",
+    "ChatGPT",
+    "Product planning",
+    "When I returned to Sika, I used ChatGPT to revisit the architecture and decide what to keep from the first version I built with Claude.",
+  ],
+  [
+    "openai",
+    "ImageGen",
+    "Visual exploration",
+    "I use image generation to compare visual directions before building the interface. I look at character, colour and silhouette, then judge the design in a working prototype.",
+  ],
+  [
+    "codex",
+    "OpenAI Codex",
+    "Agent coordination",
+    "For Faya, I split the work across two studio projects and one dashboard. I set the boundaries for each agent and reviewed how their changes worked together.",
+  ],
+  [
+    "claude",
+    "Claude Code",
+    "Code review",
+    "I use Claude Code to trace a feature through a codebase and question implementation choices. I check the proposed changes against the original requirement.",
+  ],
+  [
+    "antigravity",
+    "Google Antigravity",
+    "Prototyping",
+    "I use Antigravity to explore interactions in a working build. I pay attention to what happens when someone changes direction, makes a mistake or comes back later.",
+  ],
+  [
+    "codex",
+    "Codex + Playwright",
+    "Browser testing",
+    "On this site I asked Codex to check the screenshot viewer in Chrome. Escape needed to close the image, keep the case study open and return keyboard focus to the same screenshot.",
+  ],
+];
+const steps = [
+  {
+    label: "Define",
+    icon: "M17 17l5 5 M19 10.5a8 8 0 1 1-16 0 8 8 0 1 1 16 0 M8 11l2 2 4-5",
+    title: "Find the moment I lose track.",
+    decision:
+      "A Short and its related film can go live on different days. If I can’t link them when I schedule the Short, I have to remember to come back.",
+    task: "I asked Codex to walk through both release orders and identify when a reminder would actually be useful.",
+  },
+  {
+    label: "Design",
+    icon: "M4 20l5-1L22 6l-4-4L5 15z M15 5l4 4 M5 15l4 4 M13 21h9",
+    title: "Make the next action obvious.",
+    decision:
+      "I wanted a single cue in the dashboard. Opening it should tell me which Short needs attention and what to check on YouTube.",
+    task: "I had Codex build the interaction, then reviewed the wording and added a way to mark the link as complete.",
+  },
+  {
+    label: "Build",
+    icon: "M7 6l-6 6 6 6 M17 6l6 6-6 6 M14 3l-4 18",
+    title: "Give each agent a boundary.",
+    decision:
+      "I coordinated separate work across the two studio projects and Faya Portfolio. The studios own their release schedules. Portfolio owns the reminder.",
+    task: "I directed Codex to keep reminders independent of the analytics migration so a delayed report wouldn’t hold up a release task.",
+  },
+  {
+    label: "Verify",
+    icon: "M12 2l9 4v6q0 6-9 10-9-4-9-10V6z M8 12l3 3 5-6",
+    title: "Try to break the happy path.",
+    decision:
+      "What happens when a release moves? What if I’ve already linked the video? I set the acceptance criteria before calling the feature done.",
+    task: "I asked for checks on rescheduling, quiet hours and duplicate alerts. A completed task must stay quiet, even after a restart.",
+  },
+  {
+    label: "Release",
+    icon: "M3 11L21 3l-7 18-3-8z M11 13L21 3 M3 20l3-3",
+    title: "Keep the final decision with me.",
+    decision:
+      "The feature runs locally across both studios. I can close the dashboard and still get a macOS reminder. I check the link on YouTube myself.",
+    task: "I used Codex to add follow-ups for unfinished items. I decide when the work is complete and when to ship the next change.",
+  },
+];
+const examples = [
+  [
+    "faya-portfolio",
+    "Coordinate two studios",
+    "I keep each channel’s reporting periods separate so a missing day can’t masquerade as a drop in views.",
+  ],
+  [
+    "sika",
+    "Revive a paused product",
+    "I started Sika with Claude. When I came back with ChatGPT, I revisited the architecture and kept the web and iOS releases on separate timelines.",
+  ],
+  [
+    "galen",
+    "Design for context",
+    "I chose a person’s own readings as the baseline. A change should come with enough context to understand it.",
+  ],
+  [
+    "tripmor",
+    "Make privacy a default",
+    "I decided that a shared journal should remember the date of a visit without disclosing someone’s precise movements.",
+  ],
+];
+---
+
+<Layout
+  title="How I build with AI — David Glover"
+  description="David Glover on leading product design and engineering with AI agents, from defining a problem to testing and shipping a feature across two studios."
+  project="process"
+>
+  <article class="case-study ai-story" id="case-study">
+    <div class="case-inner">
+      <a class="back-link" href="/#about">
+        ← Back to About
+      </a>
+      <header class="ai-intro">
+        <div>
+          <p class="eyebrow">David Glover · Mobile Product Engineer</p>
+          <h1>
+            How I build <em>with AI.</em>
+          </h1>
+          <p>
+            I lead product and engineering on my personal projects. I decide
+            what to build, shape the experience and review the code agents
+            write. I’m responsible for what ships.
+          </p>
+        </div>
+        <AgentStudio />
+      </header>
+      <section class="ai-lab" aria-labelledby="workflow">
+        <p class="eyebrow">Inside Faya Portfolio · One feature in five steps</p>
+        <h2 id="workflow">A reminder for the moment a Short goes live.</h2>
+        <fieldset>
+          <legend>Explore the workflow</legend>
+          {steps.map((step, i) => (
+            <div class="ai-step">
+              <input
+                type="radio"
+                id={`stage-${i}`}
+                name="stage"
+                checked={i === 0}
+                aria-describedby={`story-${i}`}
+              />
+              <label for={`stage-${i}`}>
+                <svg
+                  width="26"
+                  height="26"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d={step.icon} />
+                </svg>
+                {step.label}
+              </label>
+              <div class="ai-detail" id={`story-${i}`}>
+                <h3>{step.title}</h3>
+                <div>
+                  <p>{step.decision}</p>
+                  <p>{step.task}</p>
+                </div>
+              </div>
+            </div>
+          ))}
+        </fieldset>
+      </section>
+      <section class="ai-tools" aria-labelledby="tools-heading">
+        <p class="eyebrow">My toolkit</p>
+        <h2 id="tools-heading">Which tool, and why?</h2>
+        <div>
+          {toolkit.map(([icon, name, task, copy]) => (
+            <article>
+              <img
+                src={`/images/ai/${icon}.svg`}
+                width="46"
+                height="46"
+                alt=""
+              />
+              <div>
+                <h3>{name}</h3>
+                <strong>{task}</strong>
+              </div>
+              <p>{copy}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+      <section class="ai-examples">
+        <p class="eyebrow">Personal projects</p>
+        <h2>Decisions behind the work.</h2>
+        <div>
+          {examples.map(([slug, heading, copy]) => {
+            const item = getProject(slug)!;
+            return (
+              <a
+                href={`/work/${slug}/`}
+                style={`--tint:${item.theme.pb};--tone:${item.theme.pi}`}
+              >
+                <strong>{item.name} ↗</strong>
+                <h3>{heading}</h3>
+                <p>{copy}</p>
+              </a>
+            );
+          })}
+        </div>
+      </section>
+      <aside class="ai-team">
+        <h2>How we work at Hubtel.</h2>
+        <p>
+          At Hubtel I own the mobile implementation of Pay Small Small. We now
+          use AI as part of our engineering process. The product is a team
+          effort.
+        </p>
+        <a class="back-link" href="/work/hubtel/">
+          Read the Hubtel case study →
+        </a>
+      </aside>
+    </div>
+  </article>
+</Layout>
