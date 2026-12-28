@@ -1,0 +1,82 @@
+---
+interface Props {
+  mood: number;
+}
+const { mood } = Astro.props;
+---
+
+<svg
+  viewBox="135 16 250 241"
+  fill="none"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path
+    fill="#ff7a36"
+    d="M173 232C128 200 150 149 174 125Q174 151 190 156C172 97 255 98 241 36Q300 57 294 118Q315 111 319 85C361 145 380 214 312 238Z"
+  />
+  <path
+    fill="#ffb53e"
+    d="M190 156C172 97 255 98 241 36Q280 76 246 112Q206 160 228 188ZM167 108Q151 93 175 72Q184 91 167 108Z"
+  />
+  <path
+    fill="#ffe69e"
+    d="M176 207Q162 160 228 139Q251 133 256 114Q262 139 284 146Q330 163 311 215L247 242Z"
+  />
+  <g transform="rotate(-8 236 184)" stroke="#112d35" stroke-width="6">
+    {mood === 0 && (
+      <path d="M201 178q8 10 17 0M253 178q8 10 17 0M231 190q5 5 10 0" />
+    )}
+    {mood === 1 && (
+      <path
+        d="M200 178q9-13 18 0M253 178q9-13 18 0M226 185h19q-9 21-19 0"
+        fill="#112d35"
+      />
+    )}
+    {mood >= 2 && <ellipse cx="210" cy="176" rx="3" ry="6" fill="#112d35" />}
+    {mood === 2 && <path d="M253 178q9-12 18 0M228 187q9 12 18 0" />}
+    {mood === 3 && (
+      <>
+        <ellipse cx="262" cy="176" rx="3" ry="6" fill="#112d35" />
+        <circle cx="236" cy="192" r="5" />
+      </>
+    )}
+    <path d="M195 189h8m65 0h8" stroke="#ff8063" stroke-width="7" />
+  </g>
+  <path
+    fill="#008764"
+    d="M158 221Q142 199 177 205Q243 220 317 204Q363 196 341 229Q361 256 305 248H184Q137 255 158 221Z"
+  />
+  <g fill="#ffb53e">
+    <rect
+      x="169"
+      y="193"
+      width="40"
+      height="27"
+      rx="14"
+      transform="rotate(13 189 205)"
+    />
+    <rect
+      x="269"
+      y="193"
+      width="40"
+      height="27"
+      rx="14"
+      transform="rotate(-13 289 205)"
+    />
+  </g>
+  {mood === 0 && (
+    <path
+      d="M316 57h15l-15 16h16M344 26h21l-21 23h22"
+      stroke="currentColor"
+      stroke-width="6"
+    />
+  )}
+  {mood === 3 && (
+    <path
+      d="M340 70q0-25 23-17t-9 32v6m0 12v1"
+      stroke="currentColor"
+      stroke-width="7"
+    />
+  )}
+</svg>

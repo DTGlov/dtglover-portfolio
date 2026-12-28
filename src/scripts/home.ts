@@ -126,7 +126,7 @@ let pushed = false;
 
 const focusable = () => panel ? $$<HTMLElement>('a[href],button:not([disabled]),[tabindex]:not([tabindex="-1"])', panel).filter((element) => element.offsetParent !== null) : [];
 const trapFocus = (event: KeyboardEvent) => {
-  if (!panel?.classList.contains("open")) return;
+  if (!panel?.classList.contains("open") || document.querySelector("#demo-viewer[open]")) return;
   if (event.key === "Escape") { event.preventDefault(); requestClose(); return; }
   if (event.key !== "Tab") return;
   const items = focusable();

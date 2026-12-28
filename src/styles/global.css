@@ -1932,3 +1932,125 @@ body.calm .message {
   .nav { gap: 14px; }
   .nav .nav-key { min-height: 44px; display: inline-flex; align-items: center; font-size: 14px; }
 }
+
+/* Faya Portfolio uses desktop captures in the shared project layouts. */
+.card.faya-portfolio {
+  grid-column: 1 / -1;
+  min-height: clamp(390px, 37vw, 510px);
+  justify-content: center;
+}
+.card.faya-portfolio .card-top,
+.card.faya-portfolio .card-meta {
+  width: 42%;
+}
+.card.faya-portfolio .card-shots {
+  width: 56%;
+  right: -2%;
+  bottom: auto;
+}
+.card.faya-portfolio .card-shots img,
+[data-project="faya-portfolio"] :is(.project-reel, .walk-frame.real) img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: auto;
+  border: 0;
+  border-radius: 14px;
+  outline: 1px solid rgb(0 0 0 / 10%);
+}
+[data-project="faya-portfolio"] .project-reel figure {
+  width: 96%;
+}
+[data-project="faya-portfolio"] .project-hero h1 {
+  font-size: clamp(48px, 7vw, 98px);
+}
+[data-project="faya-portfolio"] :is(.image-label, .walk-frame span) {
+  position: static;
+  display: inline-block;
+  transform: none;
+  margin-top: 18px;
+}
+[data-project="faya-portfolio"] :is(.walk-frame, .reel-frame) {
+  display: block;
+  cursor: zoom-in;
+  text-align: center;
+}
+html[data-theme="dark"] .card.faya-portfolio {
+  --bgc: #073138;
+  --ic: #e3fff0;
+  --ac: #72e5b1;
+}
+html[data-theme="dark"] .case-study[data-project="faya-portfolio"] {
+  --pb: #073138;
+  --pi: #e3fff0;
+  --pa: #72e5b1;
+}
+@media (max-width: 800px) {
+  .card.faya-portfolio {
+    justify-content: flex-start;
+    padding-bottom: 22px;
+  }
+  .card.faya-portfolio :is(.card-top, .card-meta, .card-shots) {
+    width: 100%;
+  }
+  .card.faya-portfolio .card-shots {
+    position: relative;
+    right: auto;
+    margin-top: 26px;
+  }
+}
+
+.project-ambient[data-ambient="analytics"] i {
+  top: calc(4% + var(--n) * 4.5%);
+  left: calc(1% + mod(var(--n) * 37, 89) * 1%);
+  width: clamp(52px, 6vw, 90px);
+  opacity: 1;
+  animation-duration: calc(16s + mod(var(--n), 5) * 1.7s);
+  animation-delay: calc(-8s - mod(var(--n) * 11, 17) * 1s);
+}
+.project-ambient[data-ambient="analytics"] svg {
+  width: 100%;
+  opacity: 0.58;
+}
+html:has(#demo-viewer[open]) {
+  overflow: hidden;
+}
+#demo-viewer {
+  margin: auto;
+  padding: 0;
+  width: fit-content;
+  max-width: 96vw;
+  max-height: 96dvh;
+  border: 0;
+  border-radius: 18px;
+  background: white;
+  color: #052f32;
+}
+#demo-viewer::backdrop {
+  background: rgb(2 20 25 / 82%);
+}
+#demo-viewer form {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  gap: 8px;
+  font-size: 16px;
+  font-weight: 650;
+}
+body #demo-viewer button {
+  border-radius: 99px;
+  background: #052f32;
+  color: white;
+  min-height: 44px;
+  padding: 0 16px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+#demo-viewer img {
+  display: block;
+  aspect-ratio: 8 / 5;
+  width: min(96vw, 1376px, calc((96dvh - 72px) * 1.6));
+  max-width: 96vw;
+  max-height: calc(96dvh - 72px);
+  object-fit: contain;
+}
