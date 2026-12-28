@@ -60,6 +60,22 @@ import Layout from "../layouts/Layout.astro";
       It never requests a list of subscribers or their identities. The same
       seven-day expiry and removal controls apply.
     </p>
+    <h3>Optional lifetime channel performance</h3>
+    <p>
+      With my approval for each channel, manual and scheduled catalogue
+      refreshes can read the channel creation date and cumulative view count
+      from the YouTube Data API. Faya uses the creation date to request one
+      channel-wide estimated watch time total from YouTube Analytics, from
+      creation through the last completed Pacific day. YouTube may still be
+      processing recent days. This aggregate query extends beyond the rolling
+      report windows and does not download a daily history.
+    </p>
+    <p>
+      Overview displays views and estimated watch hours separately for each
+      channel. Faya replaces the latest totals and check time in that
+      channel’s private local catalogue, under the same seven-day expiry and
+      removal controls. It does not keep the channel creation date.
+    </p>
     <h3>Optional lifetime views</h3>
     <p>
       After I separately accept this update for a channel, Faya can request
