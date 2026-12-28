@@ -176,6 +176,7 @@ const openPanel = async (card: HTMLAnchorElement) => {
   panel.style.setProperty("--panel-bg", styles.getPropertyValue("--bgc"));
   panel.style.setProperty("--panel-ink", styles.getPropertyValue("--ic"));
   Object.assign(panel.style, { top: `${rect.top}px`, left: `${rect.left}px`, width: `${rect.width}px`, height: `${rect.height}px` });
+  panel.setAttribute("aria-label", caseStudy.querySelector("h1")?.textContent?.trim() || "Project case study");
   panelScroll.replaceChildren(caseStudy);
   panelScroll.scrollTop = 0;
   panel.classList.add("open");
