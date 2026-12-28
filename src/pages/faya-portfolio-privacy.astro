@@ -9,7 +9,7 @@ import Layout from "../layouts/Layout.astro";
   <article>
     <a href="/faya-portfolio/">← Faya Portfolio</a>
     <h1>Privacy policy</h1>
-    <p>Effective 27 December 2026</p>
+    <p>Effective 28 December 2026</p>
     <p>
       David Glover operates Faya Portfolio as a private desktop application for
       his own channels, Faya Side Studios and Faya Breach. This policy covers
@@ -45,15 +45,24 @@ import Layout from "../layouts/Layout.astro";
     <p>
       The app retrieves still images from YouTube using the supplied links
       without sending Google credentials to the image host. It does not keep
-      the links, filenames, dimensions or per-video view counts in the
-      catalogue. It keeps the current release records, format labels and
+      the links, filenames or dimensions in the catalogue. It keeps the current release records, format labels and
       thumbnails separately for each channel on my local drive. These records
       are private and are not sent to this website. Faya does not download
       videos.
     </p>
+    <h3>Optional lifetime views</h3>
+    <p>
+      After I separately accept this update for a channel, Faya can request
+      YouTube’s current cumulative view count for each public film and Short
+      through the YouTube Data API during catalogue refreshes. I use this count
+      in the gallery, rankings, comparisons and release details. It is separate
+      from date-limited Analytics reports. Faya keeps only the latest count
+      with the local catalogue for that channel, never a history of counts.
+      It does not request counts for scheduled releases.
+    </p>
     <p>
       Each successful catalogue refresh replaces the previous copy and removes
-      unused images. Catalogue records expire after seven days. Cleanup runs
+      unused images. Catalogue records, including lifetime views, expire after seven days. Cleanup runs
       when the drive is connected and the catalogue next runs. I can remove
       the local catalogues with <code>scripts/api-catalogue clear all</code>
       without revoking analytics access. Re-enabling collection requires fresh
@@ -61,7 +70,7 @@ import Layout from "../layouts/Layout.astro";
     </p>
     <h2>Optional video performance and discovery reports</h2>
     <p>
-      These features are planned and remain off until I approve them for a specific channel.
+      These features require my approval for each channel.
       Enabling the YouTube Reporting API in Google Cloud does not start collection. For a one-time
       check, Faya may read analytics for one published film and one Short and list available
       report types and existing reporting jobs. It processes the responses in memory, displays
