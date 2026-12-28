@@ -7,6 +7,8 @@ interface Props {
   project: Project;
 }
 const { project } = Astro.props;
+const demo = project.slug === "faya-portfolio";
+const Frame = demo ? "a" : "div";
 const rich = project.case.kind === "rich" ? project.case : null;
 const prose = project.case.kind === "prose" ? project.case : null;
 ---
@@ -50,7 +52,12 @@ const prose = project.case.kind === "prose" ? project.case : null;
       >
         {project.screenshots.map((shot) => (
           <figure>
-            <div class:list={["reel-frame", { preview: shot.designPreview }]}>
+            <Frame
+              href={demo ? shot.src.src : undefined}
+              data-demo-shot={demo || undefined}
+              aria-haspopup={demo ? "dialog" : undefined}
+              class:list={["reel-frame", { preview: shot.designPreview }]}
+            >
               <Image
                 src={shot.src}
                 alt={shot.alt}
@@ -59,9 +66,13 @@ const prose = project.case.kind === "prose" ? project.case : null;
                 loading="lazy"
               />
               <span class="image-label">
-                {shot.designPreview ? "Design preview" : "In the app"}
+                {shot.designPreview
+                  ? "Design preview"
+                  : demo
+                    ? "Demo data · Full size"
+                    : "In the app"}
               </span>
-            </div>
+            </Frame>
             <figcaption>{shot.caption}</figcaption>
           </figure>
         ))}
@@ -113,7 +124,10 @@ const prose = project.case.kind === "prose" ? project.case : null;
                 <article class="walk-row">
                   <div class="walk-images">
                     {step.images.map((image) => (
-                      <div
+                      <Frame
+                        href={demo ? image.src.src : undefined}
+                        data-demo-shot={demo || undefined}
+                        aria-haspopup={demo ? "dialog" : undefined}
                         class:list={[
                           "walk-frame",
                           { real: !image.designPreview },
@@ -129,9 +143,11 @@ const prose = project.case.kind === "prose" ? project.case : null;
                         <span>
                           {image.designPreview
                             ? "Design preview"
-                            : "In the app"}
+                            : demo
+                              ? "Demo data · Full size"
+                              : "In the app"}
                         </span>
-                      </div>
+                      </Frame>
                     ))}
                   </div>
                   <div class="walk-copy">
@@ -157,7 +173,7 @@ const prose = project.case.kind === "prose" ? project.case : null;
           </section>
           <section class="case-block">
             <p class="eyebrow">How it’s built</p>
-            <h2>Mock first, then build.</h2>
+            <h2>{rich.buildHeading ?? "Mock first, then build."}</h2>
             <div class="built-grid">
               <div>
                 {rich.built.map((paragraph) => (

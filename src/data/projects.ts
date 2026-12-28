@@ -1,5 +1,8 @@
 import type { ImageMetadata } from "astro";
 
+import overview from "../assets/projects/faya-portfolio/overview.png";
+import intelligence from "../assets/projects/faya-portfolio/Intelligence.png";
+import growth from "../assets/projects/faya-portfolio/Growth.png";
 import galenAdd from "../assets/projects/galen/design-add-reading.png";
 import galenReport from "../assets/projects/galen/design-report.png";
 import galenToday from "../assets/projects/galen/design-today.png";
@@ -26,8 +29,8 @@ import tripmorWrapped from "../assets/projects/tripmor/design-wrapped.png";
 import tripmorSaved from "../assets/projects/tripmor/saved.png";
 import tripmorSplash from "../assets/projects/tripmor/splash.png";
 
-export type ProjectSlug = "hubtel" | "sika" | "galen" | "tripmor";
-export type Motif = "health" | "travel" | "fintech" | "savings";
+export type ProjectSlug = "faya-portfolio" | "hubtel" | "sika" | "galen" | "tripmor";
+export type Motif = "analytics" | "health" | "travel" | "fintech" | "savings";
 
 export interface Screenshot {
   src: ImageMetadata;
@@ -69,6 +72,7 @@ interface RichCase {
     text: string;
   }[];
   principles: { title: string; text: string }[];
+  buildHeading?: string;
   built: string[];
   stack: string[];
   status: { heading: string; text: string };
@@ -96,6 +100,22 @@ export interface Project {
   case: ProseCase | RichCase;
   next: { slug: ProjectSlug; label: string };
 }
+
+const overviewShot = {
+  src: overview,
+  alt: "Faya Portfolio demo showing separate view trends and film and Shorts breakdowns for both studios",
+  caption: "Two channels over the same 28 days",
+};
+const intelligenceShot = {
+  src: intelligence,
+  alt: "Weekly decision cards with previous and current reach, a suggested check and supporting evidence",
+  caption: "The reasoning behind a recommendation",
+};
+const growthShot = {
+  src: growth,
+  alt: "Separate subscriber milestones and monetization progress gauges for the two studios",
+  caption: "Growth against each studio’s own targets",
+};
 
 export const projects: Project[] = [
   {
@@ -404,6 +424,67 @@ export const projects: Project[] = [
       stack: ["SwiftUI", "SwiftData", "Supabase", "MapLibre", "Row-level security"],
       status: { heading: "Where it is now", text: "Tripmor is in development and not on the App Store yet. Next up is the pre-TestFlight checklist: moderation tools, legal pages and an accessibility pass." },
       disclaimer: "“Design preview” images are my interactive design mocks with invented demo data, not real trips or photos.",
+    },
+    next: { slug: "faya-portfolio", label: "Faya Portfolio" },
+  },
+  {
+    slug: "faya-portfolio",
+    name: "Faya Portfolio",
+    eyebrow: "Personal · Creator analytics",
+    cardBlurb: "I run two YouTube channels. I built one dashboard to decide what deserves my attention each week.",
+    cardSize: "wide",
+    cardTags: ["Full stack", "Analytics"],
+    statusLabel: "Private tool",
+    theme: { pb: "#ccf4df", pi: "#052f32", pa: "#00654e" },
+    motif: "analytics",
+    metaDescription: "How David Glover built a private analytics dashboard and decision engine for Faya Side Studios and Faya Breach with React, Python and the YouTube APIs.",
+    heroTitle: "Faya Portfolio",
+    heroLead: "A private dashboard that helps me decide when to revisit a film, check a Short or leave a release alone.",
+    summaryHeading: "Which channel needs me today?",
+    summary: [
+      "I run Faya Side Studios and Faya Breach. Each has its own YouTube audience, publishing calendar and weekly review. I kept switching accounts to answer a question neither dashboard could answer on its own.",
+      "I designed and built Faya Portfolio around one weekly review. I can compare both studios over the same dates, open an individual release and see what needs a decision before I start work on the next film.",
+    ],
+    facts: [
+      { label: "My role", value: "Design & engineering" },
+      { label: "Platform", value: "Local web app" },
+      { label: "Studios", value: "Side & Breach" },
+      { label: "Status", value: "In private use" },
+    ],
+    screenshots: [overviewShot, intelligenceShot, growthShot],
+    cardScreenshots: [overviewShot],
+    case: {
+      kind: "rich",
+      problem: {
+        heading: "A spike in views can hide three different stories.",
+        items: [
+          { title: "Which studio?", text: "A strong week at Side could mask a slowdown at Breach if I added the numbers together." },
+          { title: "Which format?", text: "A Short can take off while the film it promotes barely moves. I need to see how each format performed." },
+          { title: "Which days?", text: "A report can arrive today and still be missing the weekend. Comparing it with a full week could send me chasing a decline that never happened." },
+        ],
+        answer: "It keeps both channels visible, separates films from Shorts and checks coverage before recommending a change.",
+      },
+      walk: [
+        { images: [overviewShot], heading: "Trace a spike back to its source.", text: "I start with the two trend lines, zoom into the days that changed and check the split by format. Switching from views to watch hours tells me whether the extra reach came with more time spent watching." },
+        { images: [intelligenceShot], heading: "Give the recommendation a reason.", text: "The intelligence engine checks complete reporting periods for each studio. A weekly decision card shows the evidence, suggests a next step and sets a review point. If reach changes, I can investigate the format mix before touching a thumbnail. Sometimes the right call is to wait." },
+        { images: [growthShot], heading: "Set a different finish line for each studio.", text: "Each studio has its own subscriber target. I can change a milestone and see the distance left while the original observations stay fixed. Monetization progress sits alongside those personal goals." },
+      ],
+      principles: [
+        { title: "Make uncertainty visible.", text: "A measured zero and a missing reading mean different things. The interface preserves that distinction and shows how far the evidence actually goes." },
+        { title: "Close the loop.", text: "When a Short goes live, a reminder prompts me to check its related film on YouTube. Once I confirm the link, the reminders stop." },
+        { title: "Keep the editor in control.", text: "I can inspect the evidence behind a recommendation. Publishing, linking videos and changing artwork remain my decisions." },
+      ],
+      buildHeading: "The dashboard can sleep. The reviews still run.",
+      built: [
+        "I separated background work from the interface so I can close the dashboard without missing a scheduled check. Python handles validation and SQLite preserves revisions. A read-only FastAPI service gives the React interface a consistent view of the results.",
+        "I use TypeScript and Apache ECharts for interactive comparisons, and FullCalendar for the release schedule. I test the decision rules with synthetic data so I can reproduce missing days and corrections safely.",
+      ],
+      stack: ["React", "TypeScript", "Python", "FastAPI", "SQLite", "Apache ECharts", "FullCalendar", "YouTube Data API", "YouTube Analytics API"],
+      status: {
+        heading: "In use across both studios.",
+        text: "I use Faya Portfolio privately. I’ve validated daily analytics through the YouTube Analytics API and tested catalogue and thumbnail coverage with the YouTube Data API. I’m rolling out automatic updates in stages and checking each studio independently.",
+      },
+      disclaimer: "These screenshots show the working dashboard in demo mode. All channel figures are synthetic.",
     },
     next: { slug: "hubtel", label: "Hubtel" },
   },

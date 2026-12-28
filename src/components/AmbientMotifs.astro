@@ -1,4 +1,5 @@
 ---
+import FayaMascot from "./FayaMascot.astro";
 import type { Motif } from "../data/projects";
 interface Props {
   motif: Motif;
@@ -7,8 +8,10 @@ const { motif } = Astro.props;
 ---
 
 <div class="project-ambient" aria-hidden="true" data-ambient={motif}>
-  {Array.from({ length: 12 }, (_, index) => (
-    <i style={`--n:${index}`}></i>
+  {Array.from({ length: motif === "analytics" ? 24 : 12 }, (_, index) => (
+    <i style={`--n:${index}`}>
+      {motif === "analytics" && <FayaMascot mood={index % 4} />}
+    </i>
   ))}
   {motif === "health" && (
     <svg class="ecg" viewBox="0 0 1200 120" preserveAspectRatio="none">

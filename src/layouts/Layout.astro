@@ -71,6 +71,15 @@ const shareImage =
       <slot />
     </main>
     <Footer />
+    {(!project || project === "faya-portfolio") && (
+      <dialog id="demo-viewer" aria-label="Faya Portfolio demo screenshot">
+        <form method="dialog">
+          <span>Faya Portfolio · Demo data</span>
+          <button type="submit">Close ×</button>
+        </form>
+        <img alt="" />
+      </dialog>
+    )}
     <script>
       import "../scripts/site.ts";
     </script>

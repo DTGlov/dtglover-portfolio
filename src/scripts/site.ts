@@ -104,3 +104,22 @@ if (calm || reduceMotion.matches || !("IntersectionObserver" in window)) {
 }
 
 export const isCalm = () => calm;
+
+// Case studies can also be inserted by the home page panel.
+const viewer = document.querySelector<HTMLDialogElement>("#demo-viewer");
+if (viewer) {
+  const image = viewer.querySelector("img")!;
+  document.addEventListener("click", (event) => {
+    if (!(event.target instanceof Element) || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const link = event.target.closest<HTMLAnchorElement>("a[data-demo-shot]");
+    if (!link) return;
+    event.preventDefault();
+    link.focus({ preventScroll: true });
+    image.src = link.href;
+    image.alt = link.querySelector("img")?.alt ?? "";
+    viewer.showModal();
+  });
+  viewer.addEventListener("click", (event) => {
+    if (event.target === viewer) viewer.close();
+  });
+}
