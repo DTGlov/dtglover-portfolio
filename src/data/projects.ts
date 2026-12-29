@@ -16,6 +16,10 @@ import sikaGoals from "../assets/projects/sika/goals.png";
 import sikaRecurring from "../assets/projects/sika/recurring.png";
 import sikaSettings from "../assets/projects/sika/settings.png";
 import sikaTransactions from "../assets/projects/sika/transactions.png";
+import golden from "../assets/projects/swellbound/01-Golden-Horizon.png";
+import emerald from "../assets/projects/swellbound/02-Emerald-Shores.png";
+import starlight from "../assets/projects/swellbound/03-Starlight-Cove.png";
+import journal from "../assets/projects/swellbound/06-Coastal-Journal.png";
 import tripmorLog from "../assets/projects/tripmor/design-log.png";
 import tripmorNewStamp from "../assets/projects/tripmor/design-new-stamp.png";
 import tripmorPassport from "../assets/projects/tripmor/design-passport.png";
@@ -26,8 +30,8 @@ import tripmorWrapped from "../assets/projects/tripmor/design-wrapped.png";
 import tripmorSaved from "../assets/projects/tripmor/saved.png";
 import tripmorSplash from "../assets/projects/tripmor/splash.png";
 
-export type ProjectSlug = "hubtel" | "sika" | "galen" | "tripmor";
-export type Motif = "health" | "travel" | "fintech" | "savings";
+export type ProjectSlug = "hubtel" | "sika" | "galen" | "tripmor" | "swellbound";
+export type Motif = "health" | "travel" | "fintech" | "savings" | "ocean";
 
 export interface Screenshot {
   src: ImageMetadata;
@@ -80,7 +84,7 @@ export interface Project {
   name: string;
   eyebrow: string;
   cardBlurb: string;
-  cardSize: "wide" | "narrow";
+  cardSize: "wide" | "narrow" | "full";
   cardTags: string[];
   statusLabel: string;
   theme: { pb: string; pi: string; pa: string };
@@ -404,6 +408,72 @@ export const projects: Project[] = [
       stack: ["SwiftUI", "SwiftData", "Supabase", "MapLibre", "Row-level security"],
       status: { heading: "Where it is now", text: "Tripmor is in development and not on the App Store yet. Next up is the pre-TestFlight checklist: moderation tools, legal pages and an accessibility pass." },
       disclaimer: "“Design preview” images are my interactive design mocks with invented demo data, not real trips or photos.",
+    },
+    next: { slug: "swellbound", label: "Swellbound" },
+  },
+  {
+    slug: "swellbound",
+    name: "Swellbound",
+    eyebrow: "Personal · iOS game",
+    cardBlurb: "A one-touch jet ski ride across five coasts. Chase a clean backflip or follow the dolphins.",
+    cardSize: "full",
+    cardTags: ["In testing", "SpriteKit"],
+    statusLabel: "In testing",
+    theme: { pb: "#d9f3ee", pi: "#102540", pa: "#076962" },
+    motif: "ocean",
+    metaDescription: "How David Glover built Swellbound, a one-touch iPhone jet ski game with rolling waves, backflips and five illustrated coasts.",
+    heroTitle: "Swellbound",
+    heroLead: "I wanted the water to feel good under the ski even when you never touch the screen.",
+    summaryHeading: "One thumb, five coasts.",
+    summary: [
+      "The ski moves forward on its own. Tap to jump, hold to rotate and release to line up the landing with the next wave.",
+      "I designed two ways to enjoy the same water. In Journey, every ring and landing counts. In Free Ride, you can watch a dolphin surface or pause to save a postcard.",
+    ],
+    facts: [
+      { label: "Role", value: "Creator & game director" },
+      { label: "Platform", value: "iPhone" },
+      { label: "Technology", value: "Swift · SpriteKit · SwiftUI" },
+      { label: "Status", value: "In testing" },
+    ],
+    screenshots: [
+      { src: golden, alt: "A rider boosts toward gold rings after a backflip at sunset", caption: "Golden Horizon · Journey" },
+      { src: emerald, alt: "A jet ski jumps above a turtle in a turquoise lagoon", caption: "Emerald Shores · Free Ride" },
+      { src: starlight, alt: "A rider flips over glowing waves beneath the Milky Way", caption: "Starlight Cove · Free Ride" },
+      { src: journal, alt: "The sea turtle entry in the Coastal Journal", caption: "Coastal Journal · Wildlife" },
+    ],
+    cardScreenshots: [
+      { src: golden, alt: "A jet ski accelerating into a sunset", caption: "" },
+      { src: starlight, alt: "A backflip above a moonlit cove", caption: "" },
+    ],
+    case: {
+      kind: "prose",
+      sections: [
+        {
+          eyebrow: "The ride",
+          heading: "Giving the ski some weight.",
+          paragraphs: [
+            "The early ride was too bumpy. I stretched the swells, added calmer stretches and gave the rider more compression on landing. The spray and engine surge make a boost feel faster, while a small camera pullback gives you room to see the next jump.",
+            "SpriteKit draws the water from the same wave calculations that guide the ski. The simulation advances 120 times a second, independently of how often the screen redraws. That lets me replay the same jump while tuning the landing.",
+          ],
+        },
+        {
+          eyebrow: "Playtesting",
+          heading: "How forgiving should a landing be?",
+          paragraphs: [
+            "I compared 429 scripted jump sequences on each difficulty. On Hard, a small change to the angle and impact limits raised credited flips from 65 to 78. The same 91 landings still counted as severe.",
+            "I tested the ride on my iPhone 13. The playable tutorial lets you try the timing yourself before you start your first Journey.",
+          ],
+          cta: { label: "Player support", href: "https://swellbound.dayglow2342.chatgpt.site/" },
+        },
+        {
+          eyebrow: "Offline play",
+          heading: "A daily challenge without a login.",
+          paragraphs: [
+            "Daily Tide uses the date to pick a coast and a starting point. The course changes at midnight UTC, even offline. Records, unlocks and postcards stay on the device.",
+          ],
+          cta: { label: "Privacy policy", href: "https://swellbound.dayglow2342.chatgpt.site/privacy" },
+        },
+      ],
     },
     next: { slug: "hubtel", label: "Hubtel" },
   },

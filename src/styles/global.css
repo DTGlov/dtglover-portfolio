@@ -1932,3 +1932,85 @@ body.calm .message {
   .nav { gap: 14px; }
   .nav .nav-key { min-height: 44px; display: inline-flex; align-items: center; font-size: 14px; }
 }
+
+/* Swellbound uses landscape gameplay captures. */
+.card.full {
+  grid-column: 1 / -1;
+  min-height: 420px;
+  display: grid;
+  grid-template-columns: 42% 1fr;
+  gap: 24px;
+  align-content: center;
+}
+.card.full .card-meta {
+  grid-column: 1;
+}
+.card.full .card-shots {
+  position: relative;
+  grid-area: 1 / 2 / 3 / 3;
+  right: auto;
+  bottom: auto;
+  align-self: center;
+  padding-bottom: 16%;
+}
+.card.full .card-shots img {
+  width: 86%;
+  aspect-ratio: auto;
+  border-radius: clamp(15px, 2vw, 28px);
+}
+.card.full .card-shots img:nth-child(2) {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  margin: 0;
+  width: 68%;
+}
+[data-project="swellbound"] .project-hero h1 {
+  font-size: clamp(2.5rem, 6.6vw, 5.6rem);
+}
+[data-project="swellbound"] .project-reel figure {
+  width: 92%;
+}
+[data-project="swellbound"] .project-reel img {
+  width: 100%;
+  height: auto;
+  border-radius: 20px;
+  border-width: 4px;
+}
+[data-project="swellbound"] .image-label {
+  display: none;
+}
+html[data-theme="dark"] .card.swellbound {
+  --bgc: #102942;
+  --ic: #fff9e5;
+  --ac: #55ded5;
+}
+html[data-theme="dark"] .case-study[data-project="swellbound"] {
+  --pb: #102942;
+  --pi: #fff9e5;
+  --pa: #55ded5;
+}
+@media (max-width: 820px) {
+  .card.full {
+    display: flex;
+    gap: 20px;
+  }
+  .card.full .card-shots {
+    width: 100%;
+  }
+  .card.full .card-meta {
+    order: 1;
+    margin: 0;
+  }
+  .card.full h3 {
+    font-size: clamp(1.95rem, 9vw, 3rem);
+  }
+}
+body[data-page-project="swellbound"] {
+  --page-bg: #d9f3ee;
+  --ink: #102540;
+}
+html[data-theme="dark"] body[data-page-project="swellbound"] {
+  --page-bg: #102942;
+  --ink: #fff9e5;
+}
