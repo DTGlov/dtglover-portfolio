@@ -38,8 +38,20 @@ const { project } = Astro.props;
       <Image
         src={shot.src}
         alt=""
-        width={project.slug === "faya-portfolio" ? shot.src.width : 168}
-        height={project.slug === "faya-portfolio" ? shot.src.height : 355}
+        width={
+          project.slug === "faya-portfolio"
+            ? shot.src.width
+            : project.cardSize === "full"
+              ? 1080
+              : 168
+        }
+        height={
+          project.slug === "faya-portfolio"
+            ? shot.src.height
+            : project.cardSize === "full"
+              ? 497
+              : 355
+        }
         loading="lazy"
       />
     ))}
