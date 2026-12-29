@@ -1,5 +1,9 @@
 ---
 import Logo from "./Logo.astro";
+interface Props {
+  personalContact: boolean;
+}
+const { personalContact } = Astro.props;
 const home = Astro.url.pathname === "/";
 ---
 
@@ -19,9 +23,15 @@ const home = Astro.url.pathname === "/";
       >
         YouTube
       </a>
-      <a class="nav-key" href="https://www.linkedin.com/in/dtglover/">
-        LinkedIn ↗
-      </a>
+      {personalContact ? (
+        <a class="nav-key" href="#contact">
+          Contact
+        </a>
+      ) : (
+        <a class="nav-key" href="https://www.linkedin.com/in/dtglover/">
+          LinkedIn ↗
+        </a>
+      )}
     </nav>
     <button
       class="theme-toggle"

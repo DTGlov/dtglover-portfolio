@@ -126,7 +126,7 @@ let pushed = false;
 
 const focusable = () => panel ? $$<HTMLElement>('a[href],button:not([disabled]),[tabindex]:not([tabindex="-1"])', panel).filter((element) => element.offsetParent !== null) : [];
 const trapFocus = (event: KeyboardEvent) => {
-  if (!panel?.classList.contains("open")) return;
+  if (!panel?.classList.contains("open") || document.querySelector("#demo-viewer[open]")) return;
   if (event.key === "Escape") { event.preventDefault(); requestClose(); return; }
   if (event.key !== "Tab") return;
   const items = focusable();
@@ -176,6 +176,7 @@ const openPanel = async (card: HTMLAnchorElement) => {
   panel.style.setProperty("--panel-bg", styles.getPropertyValue("--bgc"));
   panel.style.setProperty("--panel-ink", styles.getPropertyValue("--ic"));
   Object.assign(panel.style, { top: `${rect.top}px`, left: `${rect.left}px`, width: `${rect.width}px`, height: `${rect.height}px` });
+  panel.setAttribute("aria-label", caseStudy.querySelector("h1")?.textContent?.trim() || "Project case study");
   panelScroll.replaceChildren(caseStudy);
   panelScroll.scrollTop = 0;
   panel.classList.add("open");

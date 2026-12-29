@@ -20,7 +20,10 @@ const { project } = Astro.props;
   <span class="blob b2" aria-hidden="true"></span>
   <span class="shine" aria-hidden="true"></span>
   <div class="card-top">
-    <span class="eyebrow">{project.eyebrow}</span>
+    <span class="eyebrow">
+      {project.eyebrow}
+      {project.slug !== "hubtel" && <span class="ai-note">AI-assisted</span>}
+    </span>
     <h3>{project.name}</h3>
     <p>{project.cardBlurb}</p>
   </div>
@@ -35,8 +38,20 @@ const { project } = Astro.props;
       <Image
         src={shot.src}
         alt=""
-        width={project.cardSize === "full" ? 1080 : 168}
-        height={project.cardSize === "full" ? 497 : 355}
+        width={
+          project.slug === "faya-portfolio"
+            ? shot.src.width
+            : project.cardSize === "full"
+              ? 1080
+              : 168
+        }
+        height={
+          project.slug === "faya-portfolio"
+            ? shot.src.height
+            : project.cardSize === "full"
+              ? 497
+              : 355
+        }
         loading="lazy"
       />
     ))}

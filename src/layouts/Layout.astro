@@ -1,5 +1,6 @@
 ---
 import "../styles/global.css";
+import "../styles/ai.css";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 interface Props {
@@ -16,6 +17,7 @@ const {
 } = Astro.props;
 const shareImage =
   image && (Astro.site ? new URL(image, Astro.site).href : image);
+const personalContact = !/^\/faya-portfolio(?:-privacy)?\/?$/.test(Astro.url.pathname);
 ---
 
 <!doctype html>
@@ -66,11 +68,20 @@ const shareImage =
     <div id="cursor-dot" aria-hidden="true">
       <span>View</span>
     </div>
-    <Header />
+    <Header {personalContact} />
     <main id="main">
       <slot />
     </main>
-    <Footer />
+    <Footer {personalContact} />
+    {(!project || project === "faya-portfolio") && (
+      <dialog id="demo-viewer" aria-label="Faya Portfolio demo screenshot">
+        <form method="dialog">
+          <span>Faya Portfolio · Demo data</span>
+          <button type="submit">Close ×</button>
+        </form>
+        <img alt="" />
+      </dialog>
+    )}
     <script>
       import "../scripts/site.ts";
     </script>

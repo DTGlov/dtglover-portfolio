@@ -1,0 +1,274 @@
+---
+import Layout from "../layouts/Layout.astro";
+---
+
+<Layout
+  title="Faya Portfolio — Privacy policy"
+  description="What Faya Portfolio reads from YouTube, where the data stays and how to withdraw access."
+>
+  <article>
+    <a href="/faya-portfolio/">← Faya Portfolio</a>
+    <h1>Privacy policy</h1>
+    <p>Effective 28 December 2026</p>
+    <p>
+      David Glover operates Faya Portfolio as a private desktop application for
+      his own channels, Faya Side Studios and Faya Breach. This policy covers
+      the YouTube connection and these public information pages.
+    </p>
+    <h2>What the app reads</h2>
+    <p>
+      Faya Portfolio uses YouTube API Services. After I authorize a channel, the
+      app uses read-only YouTube access to verify its channel ID and read-only
+      YouTube Analytics access to retrieve daily views, estimated watch minutes
+      and subscribers gained. I use these figures to review channel performance.
+      The app records the requested dates, missing dates and check time
+      separately for each channel.
+    </p>
+    <h2>Optional release catalogue</h2>
+    <p>
+      After I accept this update and enable the catalogue for a channel, Faya
+      can refresh it on request and during the existing daily and weekend
+      checks, even when the dashboard is closed. I use it to browse releases,
+      plan the calendar and review reminders to check related videos on Shorts.
+      It makes no changes on YouTube.
+    </p>
+    <p>
+      Faya reads the uploads playlist, entry positions, channel and video IDs,
+      privacy status and scheduled times. It excludes unlisted videos and
+      private drafts before requesting titles, publication dates, thumbnail
+      links and format evidence. For eligible videos, this evidence can
+      include duration, upload filename and video dimensions. For published
+      videos it can also request views by content type from YouTube Analytics
+      to identify Shorts and standard videos. Faya distinguishes studio labels
+      from YouTube classifications.
+    </p>
+    <p>
+      The app retrieves still images from YouTube using the supplied links
+      without sending Google credentials to the image host. It does not keep
+      the links, filenames or dimensions in the catalogue. It keeps the current release records, format labels and
+      thumbnails separately for each channel on my local drive. These records
+      are private and are not sent to this website. Faya does not download
+      videos.
+    </p>
+    <h3>Optional channel subscriber total</h3>
+    <p>
+      With my approval for each channel, Faya requests the current subscriber
+      count from the YouTube Data API during manual and scheduled catalogue
+      refreshes. Overview shows this count separately from subscribers gained
+      during a selected period. YouTube may round the count. Faya keeps only
+      the latest total and check time in each channel’s private local catalogue.
+      It never requests a list of subscribers or their identities. The same
+      seven-day expiry and removal controls apply.
+    </p>
+    <h3>Optional lifetime channel performance</h3>
+    <p>
+      With my approval for each channel, manual and scheduled catalogue
+      refreshes can read the channel creation date and cumulative view count
+      from the YouTube Data API. Faya uses the creation date to request one
+      channel-wide estimated watch time total from YouTube Analytics, from
+      creation through the last completed Pacific day. YouTube may still be
+      processing recent days. This aggregate query extends beyond the rolling
+      report windows and does not download a daily history.
+    </p>
+    <p>
+      Overview displays views and estimated watch hours separately for each
+      channel. Faya replaces the latest totals and check time in that
+      channel’s private local catalogue, under the same seven-day expiry and
+      removal controls. It does not keep the channel creation date.
+    </p>
+    <h3>Optional lifetime views</h3>
+    <p>
+      After I separately accept this update for a channel, Faya can request
+      YouTube’s current cumulative view count for each public film and Short
+      through the YouTube Data API during catalogue refreshes. I use this count
+      in the gallery, rankings, comparisons and release details. It is separate
+      from date-limited Analytics reports. Faya keeps only the latest count
+      with the local catalogue for that channel, never a history of counts.
+      It does not request counts for scheduled releases.
+    </p>
+    <h3>Optional lifetime performance for films and Shorts</h3>
+    <p>
+      With my approval for each channel, Faya can use public film and Short
+      IDs to request estimated minutes watched and subscribers gained on each
+      video’s watch page from YouTube Analytics during manual and scheduled
+      catalogue refreshes. Episodes displays these totals in hours and
+      subscribers for ranking, comparison and release details. Faya does
+      not request subscriber identities.
+    </p>
+    <p>
+      This query extends beyond the 56-day reporting window. It uses the
+      channel creation date in memory and requests totals through the last
+      completed Pacific day. Recent days may still be processing. Faya keeps
+      only the latest totals per video in that channel’s private local
+      catalogue, with the same seven-day expiry and removal controls. It
+      does not download a lifetime history of daily readings.
+    </p>
+    <p>
+      Each successful catalogue refresh replaces the previous copy and removes
+      unused images. Catalogue records, including lifetime views, expire after seven days. Cleanup runs
+      when the drive is connected and the catalogue next runs. I can remove
+      the local catalogues with <code>scripts/api-catalogue clear all</code>
+      without revoking analytics access. Re-enabling collection requires fresh
+      approval. Disconnecting both channels also removes the catalogues.
+    </p>
+    <h2>Optional video performance and discovery reports</h2>
+    <p>
+      These features require my approval for each channel.
+      Enabling the YouTube Reporting API in Google Cloud does not start collection. For a one-time
+      check, Faya may read analytics for one published film and one Short and list available
+      report types and existing reporting jobs. It processes the responses in memory, displays
+      coverage and validation results, then discards the responses. This check does not create a job.
+    </p>
+    <p>
+      I use these reports to compare releases, see where viewers stop watching and learn how they
+      find my videos. For selected uploads, Faya may read video IDs, duration, reporting dates,
+      views, engaged views, watch time, average view duration and percentage viewed, audience
+      retention, subscribers gained and lost, likes, comments and shares. It may also read traffic
+      sources, search terms, views from Shorts links, countries and aggregated age and gender
+      groups. I do not use these reports to identify individual viewers. Comparisons may cover
+      up to 56 completed days in Pacific time.
+    </p>
+
+    <h2>Optional thumbnail reach reports</h2>
+    <p>
+      Faya will ask separately before creating a recurring report on Google’s servers. I use these
+      reports to review thumbnail impressions and click-through rates. Google may supply files
+      covering the whole channel, including past dates and corrections, even if I select one
+      video. These files may contain reporting dates, channel and video IDs, traffic sources and
+      referral details, operating systems and device types. Faya processes the files locally and
+      does not change any video, thumbnail or publishing setting.
+    </p>
+    <p>
+      Recurring collection requires separate approval. If enabled, Faya will keep the latest
+      approved analytics and reach reports separately for each channel on my local drive. They
+      expire after seven days and are removed at the next cleanup with the drive connected.
+      I can request local deletion or cancellation of a Faya-created job using the contact below.
+      Deleting local files does not stop a job on Google’s servers. A remote job can continue
+      while my Mac is offline. Faya will ask for confirmation before stopping a job it created
+      and will leave other jobs alone.
+    </p>
+
+    <h2>Optional public channel watchlists</h2>
+    <p>
+      With my approval, Faya uses the existing read-only connection to check
+      public reference channels I select for each studio. It looks up handles,
+      channel IDs, names, visible subscriber counts and upload playlists. For
+      up to five recent public uploads per channel it can read IDs, titles,
+      publication dates, views, likes and comment counts. It does not read
+      comments, private competitor analytics or viewer identities.
+    </p>
+    <p>
+      Faya checks the list when enabled and during existing catalogue runs
+      around the weekly review, retrying incomplete checks on later runs.
+      It displays channels separately. Each studio keeps its latest public
+      results on my drive for up to seven days. The next connected cleanup
+      removes expired results. My chosen handles stay until I remove them.
+    </p>
+    <h2>Community access check</h2>
+    <p>
+      With separate approval, Faya can make one read-only request per studio
+      to see whether Google permits access to the YouTube Posts API. It
+      requests only the response type. It keeps the check time and outcome
+      locally without collecting post text, images, statistics or identities.
+      This does not enable recurring post collection or publishing.
+      I can remove both the watchlist and the access check for a studio with
+      <code>scripts/api-watch clear side</code> or
+      <code>scripts/api-watch clear breach</code>. Clearing the catalogue
+      or disconnecting both studios also removes these settings and results.
+    </p>
+    <h2>Local reviews and Earn readings</h2>
+    <p>
+      I use current reports to review weekly performance. Faya records local
+      decisions and the first observed title or image change for an active
+      test with the release in the expiring catalogue. It does not save extra
+      copies of earlier titles or images. Weekly completion markers contain
+      no channel metrics.
+    </p>
+    <p>
+      I can manually enter the reporting date, qualified watch hours and
+      qualified Shorts views shown in Studio Earn. These entries, corrections
+      and entry times stay separately on my drive until I delete them. Faya
+      uses them for progress displays and weekly reminders. It does not
+      upload them to Google or infer eligibility from Analytics. Disconnecting
+      the API leaves these manual records intact. I can request deletion
+      using the contact below.
+    </p>
+
+    <h2>Storage and sharing</h2>
+    <p>
+      Refresh tokens stay in macOS Keychain. Access tokens are used in memory.
+      The app keeps one rolling report per channel on my local drive covering
+      the previous 28 completed Pacific days. A successful sync replaces that
+      report. Reports expire after seven days and the app removes expired
+      reports when the next sync runs with the drive available.
+    </p>
+    <p>
+      Google handles sign-in, authorization and API requests. I do not sell,
+      advertise against, or share channel data with other people or services.
+      These pages do not receive the reports or credentials. My use and transfer
+      of information received from Google APIs adheres to the{" "}
+      <a href="https://developers.google.com/terms/api-services-user-data-policy">
+        Google API Services User Data Policy
+      </a>
+      , including its Limited Use requirements.
+    </p>
+    <h2>Browser and website data</h2>
+    <p>
+      The website stores the preferred colour theme locally. Vercel processes
+      ordinary requests, including IP addresses and browser information, to
+      serve these pages. Google may use cookies during sign-in. See the{" "}
+      <a href="https://policies.google.com/privacy">Google Privacy Policy</a>{" "}
+      and{" "}
+      <a href="https://vercel.com/legal/privacy-policy">
+        Vercel Privacy Policy
+      </a>
+      .
+    </p>
+    <h2>Withdrawal and deletion</h2>
+    <p>
+      Access can be withdrawn in{" "}
+      <a href="https://security.google.com/settings/security/permissions">
+        Google Account permissions
+      </a>
+      . With the drive connected, I can also run{" "}
+      <code>scripts/api-sync disconnect all</code> from the app folder to delete
+      both local reports and Keychain grants and request revocation. Revoking
+      project access can affect both channels. Sync removes the affected report
+      and saved grant when Google reports an invalid grant. Deleting local
+      data does not delete videos or other information on YouTube. To delete
+      content on YouTube, use YouTube’s own controls.
+    </p>
+    <p>
+      For privacy or deletion requests, contact David at{" "}
+      <a href="mailto:fayasidestudios@gmail.com">fayasidestudios@gmail.com</a>.
+      By using the app, the operator agrees to the YouTube Terms of Service
+      linked in the desktop consent notice.
+    </p>
+  </article>
+</Layout>
+<style>
+  article {
+    width: min(700px, 89%);
+    margin: clamp(4rem, 9vw, 8rem) auto;
+    overflow-wrap: anywhere;
+  }
+  h1 {
+    font-size: clamp(2.6rem, 8vw, 5rem);
+    margin: 2rem 0 1rem;
+  }
+  h2 {
+    font-size: clamp(1.6rem, 4vw, 2rem);
+    margin: 2.5rem 0 1rem;
+  }
+  p {
+    margin: 1rem 0;
+  }
+  a {
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  code {
+    font-size: 1rem;
+  }
+</style>
