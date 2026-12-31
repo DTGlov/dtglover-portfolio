@@ -115,6 +115,7 @@ if (viewer) {
     if (!link) return;
     event.preventDefault();
     link.focus({ preventScroll: true });
+    viewer.querySelector("#demo-title")!.textContent = `${link.dataset.demoShot} · Demo data`;
     image.src = link.href;
     image.alt = link.querySelector("img")?.alt ?? "";
     viewer.showModal();

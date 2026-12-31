@@ -21,7 +21,7 @@ The repository configures Prettier for `.astro` files. With the Astro and Pretti
 ## Structure
 
 - `src/pages/index.astro`: homepage
-- `src/pages/work/[slug].astro`: shared route for the four project case studies
+- `src/pages/work/[slug].astro`: shared route for the project case studies
 - `src/data/projects.ts`: typed project content, themes, screenshots, and case-study data
 - `src/components/`: shared navigation, project cards, and case-study UI
 - `src/scripts/`: progressive enhancement for preferences, motion, and the expanding project dialog
@@ -29,7 +29,7 @@ The repository configures Prettier for `.astro` files. With the Astro and Pretti
 - `src/assets/projects/`: project screenshots supplied by David
 - `public/images/`: symbolic pixel character
 
-Hubtel, Sika, Galen Pulse, and Tripmor use scrollable, responsive screenshot reels. Design-preview images are labelled separately from real app screenshots. Hubtel screenshots containing personal information were excluded. No private source code or credentials from Hubtel or Sika are included.
+Selected work uses scrollable, responsive screenshot reels. Faya Vault uses macOS screenshots with synthetic data from the app’s isolated previews and offline guide. Design-preview images are labelled separately from real app screenshots. Hubtel screenshots containing personal information were excluded. No private source code or credentials from Hubtel or Sika are included.
 
 Contact uses a mailto link. No database, contact-form service, analytics, or external font requests. Social links open normally. A custom domain and canonical URL can be configured when hosting is selected.
 

@@ -74,10 +74,10 @@ const personalContact = !/^\/faya-portfolio(?:-privacy)?\/?$/.test(Astro.url.pat
       <slot />
     </main>
     <Footer {personalContact} />
-    {(!project || project === "faya-portfolio") && (
-      <dialog id="demo-viewer" aria-label="Faya Portfolio demo screenshot">
+    {(!project || project === "faya-portfolio" || project === "faya-vault") && (
+      <dialog id="demo-viewer" aria-labelledby="demo-title">
         <form method="dialog">
-          <span>Faya Portfolio · Demo data</span>
+          <span id="demo-title">Demo data</span>
           <button type="submit">Close ×</button>
         </form>
         <img alt="" />
