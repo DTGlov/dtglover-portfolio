@@ -20,7 +20,9 @@ const prose = project.case.kind === "prose" ? project.case : null;
   data-motif={project.motif}
   style={`--light-pb:${project.theme.pb};--light-pi:${project.theme.pi};--light-pa:${project.theme.pa}`}
 >
-  <AmbientMotifs motif={project.motif} />
+  {project.motif === "ocean"
+    ? <tidal-ocean aria-hidden="true"><canvas></canvas></tidal-ocean>
+    : <AmbientMotifs motif={project.motif} />}
   <div class="case-inner">
     <a class="back-link" href="/#work">
       ← Back to selected work
@@ -32,7 +34,7 @@ const prose = project.case.kind === "prose" ? project.case : null;
         <p class="project-lead">{project.heroLead}</p>
         <div class="project-actions">
           <a class="project-button" href="#case-sections">
-            Read the case study ↓
+            {project.motif === "ocean" ? "Explore the game ↓" : "Read the case study ↓"}
           </a>
           {project.slug === "sika" && (
             <a
@@ -44,6 +46,14 @@ const prose = project.case.kind === "prose" ? project.case : null;
           )}
           <span class="project-status">{project.statusLabel}</span>
         </div>
+        {project.motif === "ocean" && (
+          <div class="coast-controls" role="group" aria-label="Background scenery" hidden>
+            <button type="button" aria-label="Previous coast">←</button>
+            <span><small></small><b></b></span>
+            <button type="button" aria-label="Next coast">→</button>
+            <button type="button" aria-label="Pause scenery"></button>
+          </div>
+        )}
       </div>
       <div
         class="project-reel"
