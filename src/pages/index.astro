@@ -1,338 +1,399 @@
 ---
 import { Image } from "astro:assets";
-import AgentStudio from "../components/AgentStudio.astro";
 import Layout from "../layouts/Layout.astro";
-import FayaSideFeature from "../components/FayaSideFeature.astro";
-import FayaBreachFeature from "../components/FayaBreachFeature.astro";
-import ProjectCard from "../components/ProjectCard.astro";
 import { projects } from "../data/projects";
-import galenSplash from "../assets/projects/galen/splash.png";
-import sikaHome from "../assets/projects/sika/settings.png";
-import tripmorSplash from "../assets/projects/tripmor/splash.png";
+const steps = [
+  [
+    "Define",
+    "When does the link get missed?",
+    "Sometimes the Short goes live first. I asked Codex to trace both release orders and find the moment a reminder would help.",
+  ],
+  [
+    "Design",
+    "One cue in the dashboard.",
+    "I wanted to know which Short needed attention at a glance. I reviewed the wording and added a way to mark the link complete.",
+  ],
+  [
+    "Build",
+    "Give each tool one job.",
+    "The studios own their release schedules. Faya Portfolio handles reminders. I kept that work separate so a late analytics report couldn’t delay an alert.",
+  ],
+  [
+    "Verify",
+    "What if a release moves?",
+    "I asked Codex to check rescheduling, quiet hours and duplicate alerts. A finished task should stay quiet even after a restart.",
+  ],
+  [
+    "Release",
+    "Close the loop.",
+    "The reminder runs locally on my Mac, even when the dashboard is closed. I check the link on YouTube myself before marking it complete.",
+  ],
+];
+
+const entries = [
+  {
+    slug: "hubtel",
+    label: "Payments",
+    group: "Apps",
+    copy: "My work on Pay Small Small, accounts and repayments.",
+    color: "#85d7c6",
+    frames: [1, 0],
+  },
+  {
+    slug: "tidal-fiasco",
+    label: "iOS game",
+    group: "Apps",
+    copy: "Race your ghost or cruise the coast in a one-touch jet ski game.",
+    color: "#ffb353",
+    frames: [0],
+  },
+  {
+    slug: "sika",
+    label: "Finance",
+    group: "Apps",
+    copy: "See how a purchase fits into your plans.",
+    color: "#f9cb66",
+    frames: [0, 3],
+  },
+  {
+    slug: "galen",
+    label: "Health",
+    group: "Apps",
+    copy: "Follow blood pressure and weight trends at home.",
+    color: "#75cdba",
+    frames: [0, 2],
+  },
+  {
+    slug: "tripmor",
+    label: "Travel",
+    group: "Apps",
+    copy: "Turn a trip with friends into a shared journal.",
+    color: "#eda689",
+    frames: [0, 1],
+  },
+  {
+    slug: "faya-breach",
+    label: "Documentaries",
+    group: "Films",
+    copy: "Illustrated documentaries about cybercrime and heists.",
+    color: "#ea6e42",
+    frames: [],
+    name: "Faya Breach",
+  },
+  {
+    slug: "faya-side",
+    label: "Folklore",
+    group: "Films",
+    copy: "Folklore from around the world, told through illustration.",
+    color: "#a28bd5",
+    frames: [],
+    name: "Faya Side Studios",
+  },
+  {
+    slug: "faya-portfolio",
+    label: "Analytics",
+    group: "Tools",
+    copy: "Decide what needs attention across two YouTube channels.",
+    color: "#85cab1",
+    frames: [0],
+  },
+  {
+    slug: "faya-vault",
+    label: "Archiving",
+    group: "Tools",
+    copy: "Archive films overnight on a limited data plan.",
+    color: "#fbc193",
+    frames: [1],
+  },
+].map((entry) => {
+  const project = projects.find((p) => p.slug === entry.slug);
+  if (!project && !entry.name)
+    throw new Error(`Missing project: ${entry.slug}`);
+  return {
+    ...entry,
+    name: project?.name ?? entry.name,
+    href: project ? `/work/${project.slug}/` : `/${entry.slug}/`,
+    shots: project ? entry.frames.map((i) => project.screenshots[i]) : [],
+    theme: project?.theme,
+  };
+});
+const initial = "tidal-fiasco";
 ---
 
 <Layout>
-  <div class="wrap">
-    <section class="home-hero" aria-labelledby="intro-heading">
+  <div class="studio">
+    <div class="intro">
       <div>
-        <p class="pill-chip reveal">
-          <span class="live-dot"></span>Mobile product engineer · Accra
-        </p>
-        <h1 id="intro-heading" class="reveal">
-          <span>Apps</span> <span>with</span> <span>a</span>
-          <br />
-          <em>point</em> <em>of</em> <em>view.</em>
+        <small>Mobile product engineer · Accra, Ghana</small>
+        <h1>
+          Apps, films <em>& tools.</em>
         </h1>
-        <p class="home-lead reveal">
-          I’m David. I build mobile products at{" "}
-          <a href="https://hubtel.com">Hubtel</a>, and my own apps with AI
-          agents across finance, health, travel, games, creator analytics and
-          archiving. I also make <a href="/faya-breach/">Faya Breach</a>, an illustrated
-          documentary series about cybercrime and heists, and{" "}
-          <a href="/faya-side/">Faya Side Studios</a>, my folklore channel.
-        </p>
-        <div class="cta-row reveal">
-          <a class="btn" href="#work">
-            See today’s work →
-          </a>
-          <a class="btn ghost" href="#about">
-            About me
-          </a>
-        </div>
       </div>
-      <div class="hero-phones" id="hero-phones">
-        <div class="toast" id="hero-toast" role="status" aria-live="polite">
-          <i></i>
-          <div>
-            <strong></strong>
-            <span></span>
-          </div>
-        </div>
-        <div class="phone a" data-depth="22">
-          <Image
-            src={galenSplash}
-            alt="Galen Pulse splash screen"
-            width={galenSplash.width}
-            height={galenSplash.height}
-            loading="eager"
-            fetchpriority="high"
-          />
-        </div>
-        <div class="phone b" data-depth="42">
-          <Image
-            src={sikaHome}
-            alt="Sika iOS home screen"
-            width={sikaHome.width}
-            height={sikaHome.height}
-            loading="eager"
-            fetchpriority="high"
-          />
-        </div>
-        <div class="phone c" data-depth="26">
-          <Image
-            src={tripmorSplash}
-            alt="Tripmor splash screen"
-            width={tripmorSplash.width}
-            height={tripmorSplash.height}
-            loading="eager"
-            fetchpriority="high"
-          />
-        </div>
-      </div>
-    </section>
-
-    <section
-      id="work"
-      class="home-section work-section"
-      aria-labelledby="work-heading"
-    >
-      <div class="section-heading">
-        <div>
-          <p class="eyebrow reveal" id="today-date">
-            Today · Selected work
-          </p>
-          <h2 class="reveal" id="work-heading">
-            Selected work.
-          </h2>
-        </div>
-        <p class="reveal">
-          One professional product and six of my own. Open a card to step into
-          that app’s world.
-        </p>
-      </div>
-      <div class="cards">
-        {projects.map((project) => (
-          <ProjectCard project={project} />
+      <p>
+        I’m David. I build mobile products at Hubtel, make illustrated films and
+        write software to run my studios.
+      </p>
+    </div>
+    <div id="work" class="bar">
+      <b id="count">Selected work / 2 of {entries.length}</b>
+      <div class="tabs" role="group" aria-label="Filter projects">
+        {["All", "Apps", "Films", "Tools"].map((label) => (
+          <button aria-pressed={label === "All"}>{label}</button>
         ))}
       </div>
-    </section>
-  </div>
-  <FayaBreachFeature />
-  <FayaSideFeature />
-  <div class="wrap">
-    <section id="about" class="home-section" aria-labelledby="about-heading">
-      <h2 class="section-title reveal" id="about-heading">
-        An engineer’s mindset.
-        <br />A builder’s curiosity.
-      </h2>
-      <div class="bento">
-        <div class="bento-card me reveal">
-          <img
-            src="/images/pixel-character.png"
-            alt="Pixel avatar representing David"
-            width="1247"
-            height="1261"
-            loading="lazy"
-            id="avatar-parallax"
-          />
-          <h3>David Glover</h3>
-          <p>Mobile Product Engineer · AI-native product builder</p>
-        </div>
-        <div class="bento-card about-copy reveal">
-          <p>
-            I’m David Tawiah Glover. At Hubtel I work on the experiences people
-            use to access their accounts, manage payments and use Pay Small
-            Small. My team now uses AI in our engineering work too.
-          </p>
-          <p>
-            I started in frontend and full-stack development. Today Flutter is
-            at the heart of my professional work, while my own projects take me
-            into web, native iOS, macOS and new ways of building with AI.
-          </p>
-          <p>
-            I created Faya Breach to tell the human stories behind cybercrime. I
-            turn court records, interviews and reporting into illustrated films,
-            one scene at a time.
-          </p>
-        </div>
-        <div class="bento-card clock reveal">
-          <span class="eyebrow">Accra, Ghana</span>
-          <div id="clock-time">9:41</div>
-          <span class="eyebrow" id="clock-date">
-            GMT
-          </span>
-        </div>
-        <div class="bento-card stack reveal">
-          <span class="eyebrow">Stack</span>
-          <div class="chips">
-            <span>Flutter</span>
-            <span>SwiftUI</span>
-            <span>Next.js</span>
-            <span>Supabase</span>
-          </div>
-        </div>
-        <a
-          class="bento-card ai-feature reveal"
-          data-project-card
-          href="/how-i-build-with-ai/"
-          aria-label="How I build with AI"
-        >
-          <div>
-            <span class="eyebrow">
-              Product &amp; engineering · Personal work
-            </span>
-            <h3>How I build with AI.</h3>
-            <p>
-              I set the direction, give agents specific jobs and test what comes
-              back. See how I turned an easy-to-miss YouTube task into a feature
-              I use across two channels.
-            </p>
-            <span class="ai-link">Explore my process →</span>
-          </div>
-          <AgentStudio />
-        </a>
-        <div class="bento-card now reveal">
-          <span class="eyebrow">Now building</span>
-          <ul>
-            <li style="--c:#b8891a">
-              Sika for iOS<span>In development</span>
-            </li>
-            <li style="--c:#0e9f90">
-              Galen Pulse<span>In development</span>
-            </li>
-            <li style="--c:#a8412f">
-              Tripmor<span>In development</span>
-            </li>
-          </ul>
-        </div>
+      <div class="arrows">
+        <button class="arrow" aria-label="Previous project">
+          ←
+        </button>
+        <button class="arrow" aria-label="Next project">
+          →
+        </button>
       </div>
-    </section>
-
-    <section id="how" class="home-section" aria-labelledby="process-heading">
-      <div class="two-column">
-        <div>
-          <h2 class="section-title reveal" id="process-heading">
-            Human judgment.
-            <br />
-            AI in the loop.
-          </h2>
-          <p class="process-lead reveal">
-            I use ChatGPT for planning, ImageGen for visual ideas and tools like
-            Codex, Claude Code and Google Antigravity for engineering.
-            <a href="/how-i-build-with-ai/">See how I direct the work →</a>
-          </p>
-          <div class="settings reveal">
-            <button
-              class="switch"
-              role="switch"
-              aria-checked="false"
-              id="calm-switch"
+    </div>
+    <div class="desk">
+      <div class="preview" aria-live="polite">
+        {entries.map(
+          ({ slug, shots, href, theme, color, name, label, copy }) => (
+            <a
+              class="stage"
+              href={href}
+              hidden={slug !== initial}
+              data-project-card={theme ? true : undefined}
+              style={`--c:${color};--ac:${theme?.pa ?? color};--bgc:${theme?.pb};--ic:${theme?.pi}`}
             >
-              <i></i>Calm mode
-            </button>
-            <button
-              class="switch"
-              role="switch"
-              aria-checked="true"
-              id="cursor-switch"
-            >
-              <i></i>Custom cursor
-            </button>
-          </div>
-        </div>
-        <div
-          class="chat reveal"
-          id="process-chat"
-          aria-label="Conversation about my process"
-        >
-          <div class="chat-head">
-            <div>
-              <img
-                src="/images/pixel-character.png"
-                alt=""
-                width="1247"
-                height="1261"
-                loading="lazy"
-              />
-            </div>
-            <span class="eyebrow">David</span>
-          </div>
-          <div class="message incoming" data-message>
-            What are we building?
-          </div>
-          <div class="message outgoing" data-message>
-            Start with the person using it and the problem worth solving.
-          </div>
-          <div class="message outgoing" data-message>
-            Then I set the architecture, split the work and direct agents
-            through it.
-          </div>
-          <div class="message incoming" data-message>
-            So the AI writes it, you ship it?
-          </div>
-          <div class="message outgoing" data-message>
-            I question the result. Working code is the beginning.
-          </div>
-          <div class="typing" id="typing">
-            <i></i>
-            <i></i>
-            <i></i>
-          </div>
-          <button class="replay" id="replay-chat">
-            ↻ Replay
-          </button>
-        </div>
+              <div
+                class:list={[
+                  "art",
+                  {
+                    handset: shots.length === 2,
+                    film: !theme,
+                    game: slug === initial,
+                  },
+                ]}
+              >
+                {theme && (
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 800 440"
+                    preserveAspectRatio="xMidYMid slice"
+                  >
+                    {slug === initial ? (
+                      <>
+                        <circle cx="640" cy="150" r="108" fill="#fff1ad" />
+                        {["#0caaa0", "#147982", "#143d52"].map((fill, j) => (
+                          <path
+                            class="wave"
+                            style={`animation-delay:-${j * 2}s`}
+                            fill={fill}
+                            d={`M-100 ${258 + j * 53} q90 -65 180 0 t180 0 t180 0 t180 0 t180 0 t180 0 v250h-1080Z`}
+                          />
+                        ))}
+                      </>
+                    ) : slug === "galen" ? (
+                      <path
+                        d="M0 210H64l20 -58 35 144 41 -200 28 114H610l28 -70 30 140 36 -190 34 120H800"
+                        fill="none"
+                        stroke="#fff"
+                        stroke-width="6"
+                      />
+                    ) : slug === "tripmor" ? (
+                      <>
+                        <path
+                          d="M-10 330Q90 -60 220 130T610 240T850 70"
+                          fill="none"
+                          stroke="#723224"
+                          stroke-width="4"
+                        />
+                        <circle cx="110" cy="118" r="16" fill="#a8412f" />
+                      </>
+                    ) : (
+                      Array.from({ length: 14 }, (_, j) => (
+                        <circle
+                          cx={slug === "sika" ? 680 : 120}
+                          cy="220"
+                          r={35 + j * 28}
+                          fill="none"
+                          stroke="#ffffff80"
+                          stroke-width="3"
+                        />
+                      ))
+                    )}
+                  </svg>
+                )}
+                {theme ? (
+                  shots.map((shot) => (
+                    <Image
+                      src={shot.src}
+                      alt={shot.alt}
+                      width={Math.min(
+                        shot.src.width,
+                        shots.length === 2 ? 448 : 1420,
+                      )}
+                      loading={slug === initial ? "eager" : "lazy"}
+                    />
+                  ))
+                ) : (
+                  <img
+                    src={`/og/${slug}.jpg`}
+                    width="1200"
+                    height="630"
+                    alt={name}
+                    loading="lazy"
+                  />
+                )}
+                {theme && (
+                  <small>
+                    {slug === "hubtel" ? "Hubtel · Team project" : label}
+                  </small>
+                )}
+              </div>
+              <div class="caption">
+                <div>
+                  <b>{name}</b>
+                  <p>{copy}</p>
+                </div>
+                <i aria-hidden="true">↗</i>
+              </div>
+            </a>
+          ),
+        )}
       </div>
-    </section>
-
-    <section class="home-section" aria-labelledby="experience-heading">
-      <div class="two-column">
-        <h2 class="section-title reveal" id="experience-heading">
-          Along the way.
+      <div id="list">
+        {entries.map(({ slug, href, color, name, label, group }) => (
+          <a
+            class="row"
+            href={href}
+            data-group={group}
+            style={`--c:${color}`}
+            aria-current={slug === initial ? "true" : "false"}
+          >
+            <b>{name}</b>
+            <span>{label}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+    <section id="about" class="split">
+      <div class="portrait">
+        <small>Accra / GH</small>
+        <time></time>
+        <img
+          width="1247"
+          height="1261"
+          loading="lazy"
+          src="/images/pixel-character.png"
+          alt="David at his laptop in pixel art"
+        />
+      </div>
+      <div>
+        <small>01 / About</small>
+        <h2>
+          Hi, I’m <em>David.</em>
         </h2>
-        <div
-          class="notifications reveal"
-          id="notifications"
-          tabindex="0"
-          role="button"
-          aria-expanded="false"
-          aria-label="Experience as notifications. Hover, focus or press Enter to expand."
-        >
-          <div class="notification">
-            <span class="notification-icon" style="--c:#1f9d6b">
-              H
-            </span>
-            <div>
-              <strong>Hubtel</strong>
-              <span>Mobile Product Engineer</span>
-            </div>
-            <time>2022 — now</time>
+        <p>
+          I’m David Tawiah Glover. At Hubtel I work on the parts of the app
+          people use to access their accounts, make payments and manage Pay
+          Small Small.
+        </p>
+        <p>
+          After hours, I trade code for storyboards. For Faya Breach, I piece
+          together court records, interviews and reporting to tell the human
+          stories behind cybercrime.
+        </p>
+        <div class="skills">
+          <span>Flutter</span>
+          <span>SwiftUI</span>
+          <span>Next.js</span>
+          <span>Supabase</span>
+        </div>
+      </div>
+    </section>
+    <section class="workflow" id="how">
+      <div class="split">
+        <div>
+          <small>02 / Process</small>
+          <h2>
+            How I build <em>with AI.</em>
+          </h2>
+          <p>
+            How do I remember to link a YouTube Short to its film when they
+            launch on different days?
+          </p>
+          <a href="/how-i-build-with-ai/">Read the full story ↗</a>
+        </div>
+        <div>
+          <div class="steps" role="group" aria-label="Process steps">
+            {steps.map(([label], i) => (
+              <button aria-pressed={i === 0}>{label}</button>
+            ))}
           </div>
-          <div class="notification">
-            <span class="notification-icon" style="--c:#4a37c9">
-              T
-            </span>
-            <div>
-              <strong>TheSidneySpace</strong>
-              <span>Co-founder · Head of Growth</span>
-            </div>
-            <time>2025 — now</time>
-          </div>
-          <div class="notification">
-            <span class="notification-icon" style="--c:#0a84ff">
-              E
-            </span>
-            <div>
-              <strong>Enyata</strong>
-              <span>Full Stack Intern → Frontend Engineer</span>
-            </div>
-            <time>2021 — 2022</time>
-          </div>
-          <div class="notification">
-            <span class="notification-icon" style="--c:#8e8e93">
-              I
-            </span>
-            <div>
-              <strong>Independent</strong>
-              <span>Freelance Full Stack Developer</span>
-            </div>
-            <time>2020 — 2022</time>
+          <div id="story" aria-live="polite">
+            {steps.map(([, title, copy], i) => (
+              <article class="phase" hidden={i !== 0}>
+                <small>Faya Portfolio</small>
+                <i>0{i + 1}</i>
+                <h3>{title}</h3>
+                <p>{copy}</p>
+              </article>
+            ))}
           </div>
         </div>
       </div>
     </section>
+    <section id="experience" class="split">
+      <div>
+        <small>03 / Experience</small>
+        <h2>
+          Along <em>the way.</em>
+        </h2>
+      </div>
+      <div>
+        <div class="job">
+          <b>Hubtel</b>
+          <span>Mobile Product Engineer</span>
+          <time>2022 — now</time>
+        </div>
+        <div class="job">
+          <b>Enyata</b>
+          <span>Full Stack Intern → Frontend Engineer</span>
+          <time>2021 — 2022</time>
+        </div>
+        <div class="job">
+          <b>Independent</b>
+          <span>Freelance Full Stack Developer</span>
+          <time>2020 — 2022</time>
+        </div>
+      </div>
+    </section>
+    <section class="contact" id="hello">
+      <small>04 / Get in touch</small>
+      <h2>
+        <a href="mailto:hello@dtglover.dev">
+          hello<em>@dtglover.dev</em> ↗
+        </a>
+      </h2>
+      <a href="https://www.linkedin.com/in/dtglover/">Find me on LinkedIn ↗</a>
+    </section>
+    <div class="prefs">
+      <button
+        class="switch"
+        role="switch"
+        aria-checked="false"
+        id="calm-switch"
+      >
+        <i></i>Calm mode
+      </button>
+      <button
+        class="switch"
+        role="switch"
+        aria-checked="true"
+        id="cursor-switch"
+      >
+        <i></i>Custom cursor
+      </button>
+      <a href="#main">Back to top ↑</a>
+    </div>
   </div>
-
   <div
     class="project-panel"
     id="project-panel"
@@ -350,3 +411,731 @@ import tripmorSplash from "../assets/projects/tripmor/splash.png";
     import "../scripts/home.ts";
   </script>
 </Layout>
+
+<style>
+  h1,
+  h2,
+  p {
+    margin: 0;
+  }
+  h1 {
+    font-size: clamp(50px, 6.65vw, 98px);
+    line-height: 0.99;
+    letter-spacing: -0.075em;
+    font-weight: 650;
+  }
+  em {
+    font: italic 1.08em Georgia;
+    color: var(--hot);
+    letter-spacing: -0.065em;
+  }
+  .intro {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 22px;
+    margin: 50px 0 40px;
+  }
+  .intro p {
+    max-width: 360px;
+    line-height: 1.55;
+    font-size: 18px;
+  }
+  .bar {
+    margin-bottom: 16px;
+  }
+  .bar b,
+  small {
+    font-size: 12px;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    font-weight: 680;
+  }
+  .desk {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr;
+    gap: 30px;
+  }
+  .stage {
+    position: sticky;
+    top: 15px;
+    align-self: start;
+  }
+  .art {
+    position: relative;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    border-radius: 26px;
+    isolation: isolate;
+  }
+  .art img {
+    position: absolute;
+    width: 86%;
+    height: auto;
+    transform: translate(var(--x, 0), var(--y, 0)) rotate(-5deg);
+    border-radius: 15px;
+    box-shadow: 0 24px 38px -12px #15232680;
+    transition: transform 0.35s;
+  }
+  .art.handset img {
+    width: auto;
+    height: 85%;
+    border: 5px solid #171719;
+    border-radius: 24px;
+  }
+  .art.handset img + img {
+    margin-left: 29%;
+    transform: rotate(10deg) translateY(7%);
+    z-index: -1;
+  }
+
+  .art.film img {
+    width: 100%;
+    height: 100%;
+  }
+  .game img {
+    border: 7px solid #10151a;
+    border-radius: 32px;
+  }
+  .art small {
+    position: absolute;
+    left: 16px;
+    top: 16px;
+    background: white;
+    color: #232423;
+    border-radius: 22px;
+    padding: 8px 14px;
+  }
+  .caption {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 16px 0;
+  }
+  .caption b {
+    font-size: 32px;
+    line-height: 1.1;
+    letter-spacing: -0.05em;
+  }
+  .caption p {
+    margin-top: 7px;
+    line-height: 1.45;
+  }
+  .caption i {
+    font: 24px Geist;
+  }
+  .row {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    border-radius: 14px;
+    min-height: 56px;
+    text-align: left;
+  }
+  .row span {
+    margin-left: auto;
+    font-size: 14px;
+    opacity: 0.8;
+  }
+  .row:before {
+    content: "";
+    width: 14px;
+    height: 14px;
+    background: var(--c);
+    border-radius: 5px;
+    transform: rotate(-10deg);
+  }
+  @media (max-width: 850px) {
+    .intro {
+      display: block;
+      margin: 28px 0;
+    }
+    .intro p {
+      margin-top: 16px;
+      max-width: 560px;
+    }
+    .desk {
+      grid-template-columns: 1fr;
+      gap: 4px;
+    }
+    .stage {
+      position: relative;
+      top: auto;
+    }
+    .stage .art {
+      touch-action: pan-y pinch-zoom;
+    }
+    .bar b {
+      display: none;
+    }
+    .tabs {
+      width: 100%;
+    }
+    .tabs button {
+      flex: 1;
+      padding: 0 5px;
+      font-size: 14px;
+    }
+    .caption b {
+      font-size: 26px;
+    }
+    .intro p {
+      font-size: 16px;
+    }
+    .game img {
+      border-radius: 18px;
+      border-width: 4px;
+    }
+    .row {
+      padding: 8px;
+    }
+    .row span {
+      font-size: 13px;
+    }
+    .art.handset img {
+      border-radius: 16px;
+      border-width: 3px;
+    }
+  }
+
+  .intro p {
+    max-width: 315px;
+  }
+
+  .intro small {
+    display: block;
+    margin: 0 0 12px 4px;
+  }
+  .intro small:before {
+    content: "";
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    border-radius: 100%;
+    background: #299875;
+    margin-right: 10px;
+  }
+
+  .art {
+    background: linear-gradient(150deg, #fff5, transparent 70%), var(--c);
+  }
+  .stage .art {
+    height: clamp(310px, 31vw, 440px);
+  }
+  .art img {
+    z-index: 1;
+  }
+  .art.handset img + img {
+    z-index: 0;
+  }
+  .art small {
+    z-index: 3;
+  }
+  .art svg {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    inset: 0;
+    transform: translate(calc(-1 * var(--x, 0px)), calc(-1 * var(--y, 0px)))
+      scale(1.06);
+    transition: 0.4s;
+  }
+  .art.film img {
+    object-fit: contain;
+    background: #141310;
+    transform: none;
+  }
+  .art.game {
+    background: linear-gradient(#f1a476, #ffe3a0 64%, #57c8b6 65%);
+  }
+  .game img {
+    width: 81%;
+    transform: translate(var(--x, 0), var(--y, 0)) rotate(-6deg);
+  }
+  .art img:first-of-type,
+  .phase {
+    animation: enter 0.38s ease-out;
+  }
+  .art path {
+    stroke-dasharray: 12 8;
+    animation: trace 9s linear infinite;
+  }
+  .art .wave {
+    stroke-dasharray: none;
+    animation: swell 6s ease-in-out infinite alternate;
+  }
+  @keyframes trace {
+    to {
+      stroke-dashoffset: -200;
+    }
+  }
+  @keyframes swell {
+    to {
+      transform: translate(-100px, 10px);
+    }
+  }
+  @keyframes enter {
+    from {
+      opacity: 0.1;
+      translate: 0 14px;
+    }
+  }
+  .caption i,
+  .arrow {
+    background: var(--paper);
+    border-radius: 50%;
+    height: 46px;
+    min-width: 46px;
+    display: grid;
+    place-items: center;
+    font-style: normal;
+  }
+  .row {
+    border-bottom: 1px solid var(--line);
+    border-radius: 0;
+    min-height: 56px;
+  }
+  .row[aria-current="true"],
+  .row:hover {
+    border-radius: 14px;
+    background: #202520;
+    color: white;
+  }
+  .row[aria-current="true"]:before {
+    transform: rotate(45deg);
+  }
+  .row:before {
+    transition: 0.3s;
+  }
+  .row b {
+    font-size: 18px;
+    letter-spacing: -0.04em;
+  }
+  .row[aria-current="true"]:after {
+    content: "↗";
+  }
+  .tabs {
+    margin-left: auto;
+  }
+  .arrows {
+    display: flex;
+    gap: 5px;
+  }
+  .arrows button {
+    font: 22px Geist;
+    padding: 0;
+  }
+  .desk {
+    gap: 34px;
+  }
+  section {
+    margin-top: 90px;
+    border-top: 1px solid var(--line);
+    padding-top: 26px;
+  }
+  .split {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    align-items: center;
+    gap: 7%;
+  }
+  h2 {
+    font-size: clamp(46px, 5.5vw, 82px);
+    font-weight: 600;
+    letter-spacing: -0.07em;
+    line-height: 1.02;
+    margin: 20px 0;
+  }
+  section p {
+    font-size: clamp(17px, 1.5vw, 22px);
+    line-height: 1.5;
+    max-width: 54ch;
+    margin-bottom: 20px;
+  }
+  .portrait {
+    height: 395px;
+    border-radius: 34px;
+    background: linear-gradient(#a6d8e9, #ffe6ba);
+    position: relative;
+    overflow: hidden;
+    color: #202520;
+    display: grid;
+    place-items: center;
+  }
+  .portrait:before {
+    content: "";
+    width: 275px;
+    height: 275px;
+    background: #ffcb58;
+    border-radius: 50%;
+    position: absolute;
+    box-shadow:
+      0 0 0 20px #fff3,
+      0 0 0 40px #fff2;
+  }
+  .portrait img {
+    width: 72%;
+    height: 75%;
+    object-fit: contain;
+    position: absolute;
+    bottom: 3%;
+    transform: translate(var(--x, 0), var(--y, 0));
+    transition: 0.3s;
+  }
+  .portrait time,
+  .portrait small {
+    position: absolute;
+    top: 24px;
+    left: 24px;
+  }
+  .portrait time {
+    left: auto;
+    right: 24px;
+  }
+  .skills {
+    display: flex;
+    gap: 7px;
+    flex-wrap: wrap;
+  }
+  .skills span {
+    background: var(--paper);
+    padding: 8px 14px;
+    border-radius: 30px;
+  }
+  .workflow {
+    background: #202520;
+    color: #faf6eb;
+    border-radius: 36px;
+    padding: clamp(22px, 4vw, 60px);
+    --hot: #ff995d;
+  }
+  .workflow .split {
+    gap: 4%;
+    grid-template-columns: 1fr 1fr;
+  }
+  .steps {
+    display: flex;
+    gap: 5px;
+    margin: 30px 0 22px;
+    flex-wrap: wrap;
+  }
+  .steps button {
+    border: 1px solid #fff4;
+  }
+  .steps button[aria-pressed="true"],
+  .steps button:hover {
+    background: #ffb077;
+    color: #231e18;
+  }
+  .phase {
+    background: #faf6eb;
+    color: #222822;
+    border-radius: 24px;
+    padding: 30px;
+    min-height: 300px;
+    position: relative;
+  }
+  .phase h3 {
+    font-size: 32px;
+    line-height: 1.1;
+    letter-spacing: -0.05em;
+    margin: 28px 0 14px;
+  }
+  .phase p {
+    font-size: 18px;
+  }
+  .phase small {
+    color: #a33e18;
+  }
+  .phase i {
+    position: absolute;
+    top: 12px;
+    right: 18px;
+    font: italic 42px Georgia;
+    color: #b45527;
+  }
+  .workflow a {
+    border-bottom: 1px solid;
+  }
+  .job {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr auto;
+    gap: 12px;
+    border-bottom: 1px solid var(--line);
+    padding: 20px 0;
+    align-items: center;
+  }
+  .job b {
+    letter-spacing: -0.04em;
+    font-size: 20px;
+  }
+  .job time {
+    font-size: 15px;
+  }
+  .job:hover b {
+    color: var(--hot);
+  }
+  .contact {
+    padding: 45px 0;
+  }
+  .contact a:hover {
+    color: var(--hot);
+  }
+  @media (max-width: 1000px) {
+    .split,
+    .workflow .split {
+      grid-template-columns: 1fr;
+      gap: 26px;
+    }
+    .portrait {
+      height: 320px;
+    }
+    .intro {
+      display: block;
+    }
+    .intro p {
+      max-width: 55ch;
+      margin-top: 18px;
+    }
+    .job {
+      grid-template-columns: 1fr auto;
+    }
+    .job span {
+      grid-row: 2;
+      grid-column: 1/-1;
+    }
+    .row span {
+      display: none;
+    }
+  }
+  @media (max-width: 850px) {
+    .intro {
+      margin: 28px 0;
+    }
+    .stage .art {
+      height: clamp(205px, 50vw, 380px);
+    }
+    .row span {
+      display: block;
+    }
+    .bar {
+      gap: 6px;
+    }
+    .tabs {
+      width: auto;
+      flex: 1;
+    }
+    .row b {
+      font-size: 16px;
+    }
+    .row {
+      min-height: 46px;
+    }
+    .desk {
+      gap: 0;
+    }
+    .arrow {
+      min-width: 42px;
+      height: 44px;
+    }
+    .intro h1 {
+      font-size: clamp(38px, 9.8vw, 72px);
+    }
+    section {
+      margin-top: 50px;
+    }
+    .intro small {
+      font-size: 11px;
+    }
+    .steps button {
+      font-size: 15px;
+      padding: 0 10px;
+    }
+    .phase {
+      padding: 21px;
+    }
+    .phase h3 {
+      font-size: 26px;
+    }
+    .phase i {
+      font-size: 32px;
+    }
+    .contact h2 {
+      font-size: 9vw;
+    }
+    .caption {
+      margin: 12px 0;
+    }
+    .art small {
+      font-size: 10px;
+      top: 8px;
+      left: 8px;
+    }
+    .art.game img {
+      width: 84%;
+    }
+  }
+
+  .studio {
+    max-width: 1250px;
+    width: 92%;
+    margin: auto;
+    --hot: #ce4114;
+    --paper: #fff;
+    font-size: 16px;
+    line-height: 1.4;
+  }
+  :global(body:has(.studio)) {
+    background:
+      radial-gradient(
+          ellipse 64% 580px at 0 0,
+          var(--wash, #ffb35361),
+          transparent
+        )
+        no-repeat,
+      #f8f6ed;
+  }
+  :global(html[data-theme="dark"] body:has(.studio)) {
+    background: var(--bg);
+  }
+  :global(html[data-theme="dark"]) .studio {
+    --hot: #ff936a;
+    --paper: #2a2926;
+  }
+  :global(html[data-theme="dark"]) .row[aria-current="true"] {
+    background: #fff;
+    color: #222;
+  }
+  .bar,
+  .tabs,
+  .prefs {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .bar,
+  .prefs {
+    justify-content: space-between;
+  }
+  .prefs {
+    flex-wrap: wrap;
+    padding: 25px 0;
+  }
+  .tabs {
+    gap: 2px;
+    background: var(--paper);
+    padding: 4px;
+    border-radius: 50px;
+  }
+  button:not(.switch) {
+    border: none;
+    color: inherit;
+    background: none;
+    min-height: 44px;
+    border-radius: 40px;
+    padding: 0 16px;
+  }
+  .tabs button[aria-pressed="true"],
+  .tabs button:hover,
+  .arrow:hover {
+    background: var(--ink);
+    color: var(--bg);
+  }
+  button.arrow {
+    padding: 0;
+    background: var(--paper);
+  }
+  .steps button:not(.switch) {
+    border: 1px solid #fff4;
+  }
+  .steps button[aria-pressed="true"],
+  .steps button:hover {
+    background: #ffb077;
+    color: #231e18;
+  }
+  [hidden] {
+    display: none !important;
+  }
+  .stage {
+    display: block;
+  }
+  .preview {
+    min-width: 0;
+  }
+  .stage:hover i {
+    background: var(--hot);
+    color: var(--paper);
+  }
+  .intro p,
+  .caption p {
+    color: inherit;
+  }
+  .intro h1 {
+    font-weight: 650;
+  }
+  .portrait time {
+    font-variant-numeric: tabular-nums;
+  }
+  .phase h3 {
+    margin-top: 28px;
+  }
+  @media (max-width: 850px) {
+    .tabs button:not(.switch) {
+      padding: 0 5px;
+    }
+    .steps button:not(.switch) {
+      padding: 0 10px;
+    }
+    .bar {
+      gap: 6px;
+    }
+    .studio {
+      width: 91%;
+    }
+    .tabs {
+      min-width: 0;
+    }
+    .row span {
+      font-size: 13px;
+    }
+  }
+  @media (max-width: 380px) {
+    .tabs button:not(.switch) {
+      padding: 0 3px;
+    }
+    .arrows {
+      gap: 0;
+    }
+    .row {
+      padding-inline: 6px;
+      gap: 7px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .studio * {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+  .studio .art img {
+    max-width: none;
+  }
+  .art.handset img:first-of-type {
+    margin-right: 23%;
+  }
+  :global(.calm) .studio * {
+    animation: none !important;
+    transition: none !important;
+  }
+  :global(.calm) .studio :is(.art, .portrait) {
+    --x: 0px !important;
+    --y: 0px !important;
+  }
+  :global(html[data-theme="dark"]) .stage {
+    --bgc: var(--bg) !important;
+    --ic: var(--ink) !important;
+  }
+</style>

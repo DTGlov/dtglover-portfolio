@@ -10,21 +10,28 @@ const home = Astro.url.pathname === "/";
 <header class="top wrap">
   <Logo />
   <div class="header-actions">
-    <nav class="nav" aria-label="Primary navigation">
+    <nav
+      class:list={["nav", { studioNav: home }]}
+      aria-label="Primary navigation"
+    >
       <a href={home ? "#work" : "/#work"}>Work</a>
       <a href={home ? "#about" : "/#about"}>About</a>
       <a href={home ? "#how" : "/#how"}>Process</a>
-      <a
-        class="nav-key nav-youtube"
-        href="/faya-breach/"
-        aria-current={
-          Astro.url.pathname.startsWith("/faya-breach") ? "page" : undefined
-        }
-      >
-        YouTube
-      </a>
+      {home ? (
+        <a href="#experience">Experience</a>
+      ) : (
+        <a
+          class="nav-key nav-youtube"
+          href="/faya-breach/"
+          aria-current={
+            Astro.url.pathname.startsWith("/faya-breach") ? "page" : undefined
+          }
+        >
+          YouTube
+        </a>
+      )}
       {personalContact ? (
-        <a class="nav-key" href="#contact">
+        <a class="nav-key" href={home ? "#hello" : "#contact"}>
           Contact
         </a>
       ) : (
@@ -50,3 +57,32 @@ const home = Astro.url.pathname === "/";
     </button>
   </div>
 </header>
+<style>
+  @media (max-width: 850px) {
+    .top:has(.studioNav) {
+      height: auto;
+      display: flex;
+      flex-wrap: wrap;
+      padding-block: 14px;
+      gap: 12px;
+    }
+    .header-actions:has(.studioNav) {
+      display: contents;
+    }
+    .studioNav {
+      display: flex;
+      order: 3;
+      width: 100%;
+      justify-content: space-around;
+      gap: 0;
+    }
+    .studioNav a:not(.nav-key) {
+      display: block;
+      font-size: 15px;
+      padding: 12px 5px;
+    }
+    .studioNav .nav-key {
+      display: none;
+    }
+  }
+</style>
