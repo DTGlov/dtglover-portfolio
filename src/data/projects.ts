@@ -33,7 +33,7 @@ import tripmorWrapped from "../assets/projects/tripmor/design-wrapped.png";
 import tripmorSaved from "../assets/projects/tripmor/saved.png";
 import tripmorSplash from "../assets/projects/tripmor/splash.png";
 
-export type ProjectSlug = "faya-portfolio" | "hubtel" | "sika" | "galen" | "tripmor" | "swellbound";
+export type ProjectSlug = "faya-portfolio" | "hubtel" | "sika" | "galen" | "tripmor" | "tidal-fiasco";
 export type Motif = "analytics" | "health" | "travel" | "fintech" | "savings" | "ocean";
 
 export interface Screenshot {
@@ -490,25 +490,25 @@ export const projects: Project[] = [
       },
       disclaimer: "These screenshots show the working dashboard in demo mode. All channel figures are synthetic.",
     },
-    next: { slug: "swellbound", label: "Swellbound" },
+    next: { slug: "tidal-fiasco", label: "Tidal Fiasco" },
   },
   {
-    slug: "swellbound",
-    name: "Swellbound",
+    slug: "tidal-fiasco",
+    name: "Tidal Fiasco",
     eyebrow: "Personal · iOS game",
-    cardBlurb: "A one-touch jet ski ride across five coasts. Chase a clean backflip or follow the dolphins.",
+    cardBlurb: "A one-touch jet ski game across five coasts. Land a backflip to shake the Coast Guard or cruise with dolphins in Free Ride.",
     cardSize: "full",
     cardTags: ["In testing", "SpriteKit"],
     statusLabel: "In testing",
     theme: { pb: "#d9f3ee", pi: "#102540", pa: "#076962" },
     motif: "ocean",
-    metaDescription: "How David Glover built Swellbound, a one-touch iPhone jet ski game with rolling waves, backflips and five illustrated coasts.",
-    heroTitle: "Swellbound",
+    metaDescription: "How David Glover built Tidal Fiasco, a one-touch iPhone jet ski game with rolling waves, Coast Guard chases and five illustrated coasts.",
+    heroTitle: "Tidal Fiasco",
     heroLead: "I wanted the water to feel good under the ski even when you never touch the screen.",
     summaryHeading: "One thumb, five coasts.",
     summary: [
       "The ski moves forward on its own. Tap to jump, hold to rotate and release to line up the landing with the next wave.",
-      "I designed two ways to enjoy the same water. In Journey, every ring and landing counts. In Free Ride, you can watch a dolphin surface or pause to save a postcard.",
+      "In Journey, clipping an obstacle lets the Coast Guard close in. A clean backflip can give you room to escape. In Free Ride, you can watch a dolphin surface or pause to save a postcard.",
     ],
     facts: [
       { label: "Role", value: "Creator & game director" },
@@ -550,7 +550,7 @@ export const projects: Project[] = [
           eyebrow: "Offline play",
           heading: "A daily challenge without a login.",
           paragraphs: [
-            "Daily Tide uses the date to pick a coast and a starting point. The course changes at midnight UTC, even offline. Records, unlocks and postcards stay on the device.",
+            "Daily Tide uses the date to pick a coast and a starting point. The course changes at midnight UTC, even offline. Players can design up to three riders in the Marina. Their riders, records, unlocks and postcards stay on the device.",
           ],
           cta: { label: "Privacy policy", href: "https://swellbound.dayglow2342.chatgpt.site/privacy" },
         },
