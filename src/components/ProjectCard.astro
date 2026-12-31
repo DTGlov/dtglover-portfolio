@@ -39,14 +39,14 @@ const { project } = Astro.props;
         src={shot.src}
         alt=""
         width={
-          project.slug === "faya-portfolio"
+          project.slug === "faya-portfolio" || project.slug === "faya-vault"
             ? shot.src.width
             : project.cardSize === "full"
               ? 1080
               : 168
         }
         height={
-          project.slug === "faya-portfolio"
+          project.slug === "faya-portfolio" || project.slug === "faya-vault"
             ? shot.src.height
             : project.cardSize === "full"
               ? 497

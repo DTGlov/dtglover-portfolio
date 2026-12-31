@@ -7,7 +7,7 @@ interface Props {
   project: Project;
 }
 const { project } = Astro.props;
-const demo = project.slug === "faya-portfolio";
+const demo = project.slug === "faya-portfolio" || project.slug === "faya-vault";
 const Frame = demo ? "a" : "div";
 const rich = project.case.kind === "rich" ? project.case : null;
 const prose = project.case.kind === "prose" ? project.case : null;
@@ -64,7 +64,7 @@ const prose = project.case.kind === "prose" ? project.case : null;
           <figure>
             <Frame
               href={demo ? shot.src.src : undefined}
-              data-demo-shot={demo || undefined}
+              data-demo-shot={demo ? project.name : undefined}
               aria-haspopup={demo ? "dialog" : undefined}
               class:list={["reel-frame", { preview: shot.designPreview }]}
             >
@@ -136,7 +136,7 @@ const prose = project.case.kind === "prose" ? project.case : null;
                     {step.images.map((image) => (
                       <Frame
                         href={demo ? image.src.src : undefined}
-                        data-demo-shot={demo || undefined}
+                        data-demo-shot={demo ? project.name : undefined}
                         aria-haspopup={demo ? "dialog" : undefined}
                         class:list={[
                           "walk-frame",

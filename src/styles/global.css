@@ -1933,7 +1933,7 @@ body.calm .message {
   .nav .nav-key { min-height: 44px; display: inline-flex; align-items: center; font-size: 14px; }
 }
 
-/* Faya Portfolio uses desktop captures in the shared project layouts. */
+/* Desktop captures in the shared project layouts. */
 .card.faya-portfolio {
   grid-column: 1 / -1;
   min-height: clamp(390px, 37vw, 510px);
@@ -1949,7 +1949,7 @@ body.calm .message {
   bottom: auto;
 }
 .card.faya-portfolio .card-shots img,
-[data-project="faya-portfolio"] :is(.project-reel, .walk-frame.real) img {
+:is([data-project="faya-portfolio"], [data-project="faya-vault"]) :is(.project-reel, .walk-frame.real) img {
   width: 100%;
   height: auto;
   aspect-ratio: auto;
@@ -1957,19 +1957,19 @@ body.calm .message {
   border-radius: 14px;
   outline: 1px solid rgb(0 0 0 / 10%);
 }
-[data-project="faya-portfolio"] .project-reel figure {
+:is([data-project="faya-portfolio"], [data-project="faya-vault"]) .project-reel figure {
   width: 96%;
 }
 [data-project="faya-portfolio"] .project-hero h1 {
   font-size: clamp(48px, 7vw, 98px);
 }
-[data-project="faya-portfolio"] :is(.image-label, .walk-frame span) {
+:is([data-project="faya-portfolio"], [data-project="faya-vault"]) :is(.image-label, .walk-frame span) {
   position: static;
   display: inline-block;
   transform: none;
   margin-top: 18px;
 }
-[data-project="faya-portfolio"] :is(.walk-frame, .reel-frame) {
+:is([data-project="faya-portfolio"], [data-project="faya-vault"]) :is(.walk-frame, .reel-frame) {
   display: block;
   cursor: zoom-in;
   text-align: center;
@@ -2048,9 +2048,9 @@ body #demo-viewer button {
 }
 #demo-viewer img {
   display: block;
-  aspect-ratio: 8 / 5;
-  width: min(96vw, 1376px, calc((96dvh - 72px) * 1.6));
-  max-width: 96vw;
+  width: auto;
+  height: auto;
+  max-width: min(96vw, 1376px);
   max-height: calc(96dvh - 72px);
   object-fit: contain;
 }
@@ -2135,4 +2135,73 @@ body[data-page-project="tidal-fiasco"] {
 html[data-theme="dark"] body[data-page-project="tidal-fiasco"] {
   --page-bg: #102942;
   --ink: #fff9e5;
+}
+
+/* Vault uses a single desktop screenshot in the full-width card. */
+.card.faya-vault .card-shots {
+  padding-bottom: 0;
+}
+.card.faya-vault .card-shots img {
+  width: 100%;
+  border: 0;
+  border-radius: 14px;
+}
+@media (min-width: 821px) {
+  .card.faya-vault {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 5fr);
+    gap: 12px 6%;
+    padding: clamp(32px, 4vw, 60px);
+  }
+  .card.faya-vault .card-top {
+    align-self: end;
+  }
+  .card.faya-vault .card-meta {
+    align-self: start;
+    max-width: 340px;
+  }
+}
+body[data-page-project="faya-vault"] {
+  --page-bg: #ffebce;
+  --ink: #191b21;
+}
+html[data-theme="dark"] .card.faya-vault,
+html[data-theme="dark"] .case-study[data-project="faya-vault"],
+html[data-theme="dark"] body[data-page-project="faya-vault"] {
+  --bgc: #1c2330;
+  --ic: #fff2db;
+  --ac: #ffb339;
+  --pb: var(--bgc);
+  --pi: var(--ic);
+  --pa: var(--ac);
+  --page-bg: var(--bgc);
+  --ink: var(--ic);
+}
+.project-ambient[data-ambient="archive"] i {
+  border: 2px solid var(--pa);
+  border-radius: 6px;
+  height: 36px;
+  opacity: 0.13;
+}
+.project-ambient[data-ambient="archive"] i::before {
+  content: "";
+  position: absolute;
+  top: -9px;
+  left: 1px;
+  width: 45%;
+  height: 7px;
+  border: 2px solid var(--pa);
+  border-bottom: 0;
+  border-radius: 5px 5px 0 0;
+}
+[data-project="faya-vault"] .project-hero > *,
+[data-project="faya-vault"] .walk-row > * {
+  min-width: 0;
+}
+[data-project="faya-vault"] .walk-frame {
+  width: 100%;
+  min-width: 0;
+}
+[data-project="faya-vault"] .walk-images {
+  padding: 0;
+  overflow: visible;
 }

@@ -3,6 +3,12 @@ import type { ImageMetadata } from "astro";
 import overview from "../assets/projects/faya-portfolio/overview.png";
 import intelligence from "../assets/projects/faya-portfolio/Intelligence.png";
 import growth from "../assets/projects/faya-portfolio/Growth.png";
+import vaultScheduled from "../assets/projects/faya-vault/scheduled.png";
+import vaultLive from "../assets/projects/faya-vault/live.png";
+import vaultData from "../assets/projects/faya-vault/data.png";
+import vaultGallery from "../assets/projects/faya-vault/gallery.png";
+import vaultDetail from "../assets/projects/faya-vault/detail.png";
+import vaultReview from "../assets/projects/faya-vault/review.png";
 import galenAdd from "../assets/projects/galen/design-add-reading.png";
 import galenReport from "../assets/projects/galen/design-report.png";
 import galenToday from "../assets/projects/galen/design-today.png";
@@ -33,8 +39,8 @@ import tripmorWrapped from "../assets/projects/tripmor/design-wrapped.png";
 import tripmorSaved from "../assets/projects/tripmor/saved.png";
 import tripmorSplash from "../assets/projects/tripmor/splash.png";
 
-export type ProjectSlug = "faya-portfolio" | "hubtel" | "sika" | "galen" | "tripmor" | "tidal-fiasco";
-export type Motif = "analytics" | "health" | "travel" | "fintech" | "savings" | "ocean";
+export type ProjectSlug = "faya-portfolio" | "hubtel" | "sika" | "galen" | "tripmor" | "tidal-fiasco" | "faya-vault";
+export type Motif = "analytics" | "health" | "travel" | "fintech" | "savings" | "ocean" | "archive";
 
 export interface Screenshot {
   src: ImageMetadata;
@@ -120,6 +126,15 @@ const growthShot = {
   alt: "Separate subscriber milestones and monetization progress gauges for the two studios",
   caption: "Growth against each studio’s own targets",
 };
+
+const vaultScreens = {
+  scheduled: { src: vaultScheduled, alt: "Faya Vault on macOS with First Light scheduled for midnight and a daily data allowance", caption: "Waiting for midnight" },
+  live: { src: vaultLive, alt: "Transfer dashboard with the upload speed graph, remaining allowance and two queued episodes", caption: "An upload in progress" },
+  data: { src: vaultData, alt: "Monthly bar chart of Drive requests with a daily breakdown", caption: "Data usage by day" },
+  gallery: { src: vaultGallery, alt: "Offline library with illustrated covers for episodes, recordings and scripts", caption: "Browsing the archive" },
+  detail: { src: vaultDetail, alt: "One scene selected for restore from a three-file episode", caption: "Restoring one scene" },
+  review: { src: vaultReview, alt: "Space review keeping three files protected until their restores are verified", caption: "Reviewing local copies" },
+} satisfies Record<string, Screenshot>;
 
 export const projects: Project[] = [
   {
@@ -586,6 +601,66 @@ export const projects: Project[] = [
           cta: { label: "Privacy policy", href: "https://swellbound.dayglow2342.chatgpt.site/privacy" },
         },
       ],
+    },
+    next: { slug: "faya-vault", label: "Faya Vault" },
+  },
+  {
+    slug: "faya-vault",
+    name: "Faya Vault",
+    eyebrow: "Personal · Archiving",
+    cardBlurb: "A Mac app I built to archive my films to Google Drive overnight, one episode at a time.",
+    cardSize: "full",
+    cardTags: ["macOS", "SwiftUI"],
+    statusLabel: "In personal use",
+    theme: { pb: "#ffebce", pi: "#191b21", pa: "#984100" },
+    motif: "archive",
+    metaDescription: "How David Glover built Faya Vault, a native macOS app for scheduled Google Drive uploads, file verification and selective restores on a limited data plan.",
+    heroTitle: "Faya Vault",
+    heroLead: "My footage was filling up an external drive. I had space on Google Drive and a few hours of affordable data each night.",
+    summaryHeading: "What happens at 4:30 a.m.?",
+    summary: [
+      "I wanted to archive 180 GB of production files for Faya Side Studios. My overnight data window runs from midnight to 4:30 in Ghana. An episode could easily take more than one night.",
+      "I built Vault so I could pick a folder once, close the window and go to bed. With the Mac awake and Vault running, the queue can stop when the window closes and pick up where it left off the next night.",
+    ],
+    facts: [
+      { label: "Role", value: "Product design & engineering" },
+      { label: "Platform", value: "macOS" },
+      { label: "Technology", value: "SwiftUI · Google Drive API" },
+      { label: "Status", value: "In personal use" },
+    ],
+    screenshots: [vaultScreens.scheduled, vaultScreens.gallery, vaultScreens.data],
+    cardScreenshots: [vaultScreens.scheduled],
+    case: {
+      kind: "rich",
+      problem: {
+        heading: "An archive has to survive a bad night.",
+        items: [
+          { title: "Power cuts", text: "When the power goes out halfway through a file, starting over costs another night of data." },
+          { title: "A fixed allowance", text: "An upload can run past the end of a bundle. Even a failed attempt can use up part of it." },
+          { title: "One missing scene", text: "If I need a single shot for a new edit, downloading the entire episode wastes time and data." },
+        ],
+        answer: "It saves progress as Drive confirms each block, tracks the data spent on attempts and keeps a searchable catalogue of verified files on my Mac.",
+      },
+      walk: [
+        { images: [vaultScreens.live], heading: "Give each episode a turn", text: "I can move an urgent episode to the front of the waiting list without interrupting the current upload. In continuous mode, the next one starts after verification if there’s still time and data." },
+        { images: [vaultScreens.data], heading: "Leave room for retries", text: "I set a daily allowance and hold some back. The chart shows what Vault counted across Drive accounts, including retries. I can compare that estimate with my provider’s figures." },
+        { images: [vaultScreens.detail], heading: "Bring back a single scene", text: "I can browse the catalogue offline, even with the original disk unplugged. Once connected, I select the files I need and Vault checks the restored copies against the upload receipt." },
+        { images: [vaultScreens.review], heading: "Decide what can leave the disk", text: "The default review estimates space after a verified restore. For replaceable footage, I can choose a separate upload-only review. Vault rechecks the files and asks me to confirm the exact paths before moving anything to Trash." },
+      ],
+      principles: [
+        { title: "Count attempts, show progress", text: "The meter counts data spent on transfer attempts. The progress bar advances only when Drive confirms the bytes." },
+        { title: "Keep the original in my hands", text: "Nightly access is opt-in and read-only. A saved upload permission can never authorise removing a local file." },
+        { title: "Finish the checks first", text: "Vault compares file sizes and SHA-256 checksums. A folder gets its receipt only once every batch has verified." },
+        { title: "Keep a way back", text: "An encrypted export lets me recover the catalogue on another Mac. The media stays on Drive, and sign-in details stay out of the backup." },
+      ],
+      buildHeading: "From one test file to a nightly queue.",
+      built: [
+        "I worked with Codex in small releases, starting with local copies and restores. I tested interrupted transfers with simulated network failures before trusting the queue with my own work.",
+        "The SwiftUI app streams large files in 4 MiB blocks. SQLite holds the file list and verification receipts. Keychain protects credentials and resumable session details. After an interruption, Vault asks Drive how much it received before sending another block.",
+      ],
+      stack: ["Swift", "SwiftUI", "Google Drive API", "SQLite", "Keychain", "CryptoKit"],
+      status: { heading: "On my Mac", text: "I use Faya Vault 3.0 for my own productions. I’ve frozen the feature set to focus on reliability and documentation." },
+      disclaimer: "These screenshots show the app running with sample files and simulated transfer data.",
     },
     next: { slug: "hubtel", label: "Hubtel" },
   },

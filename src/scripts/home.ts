@@ -53,6 +53,7 @@ const toastItems = [
   ["#b8891a", "Sika", "Web app is live. iOS is in development."],
   ["#0e9f90", "Galen Pulse", "Runs entirely on your device."],
   ["#a8412f", "Tripmor", "Dates, never times."],
+  ["#ffb339", "Faya Vault", "Overnight archiving on my Mac."],
 ];
 let toastIndex = 0;
 const showToast = () => {
