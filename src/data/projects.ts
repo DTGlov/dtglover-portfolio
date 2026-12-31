@@ -496,16 +496,16 @@ export const projects: Project[] = [
     slug: "tidal-fiasco",
     name: "Tidal Fiasco",
     eyebrow: "Personal · iOS game",
-    cardBlurb: "A one-touch jet ski game across five coasts. Land a backflip to shake the Coast Guard or cruise with dolphins in Free Ride.",
+    cardBlurb: "A one-touch jet ski game for iPhone. Outrun three Coast Guard officers, race your ghost or cruise with dolphins. Five free coasts and three more in the Premium preview.",
     cardSize: "full",
     cardTags: ["In testing", "SpriteKit"],
     statusLabel: "In testing",
     theme: { pb: "#d9f3ee", pi: "#102540", pa: "#076962" },
     motif: "ocean",
-    metaDescription: "How David Glover built Tidal Fiasco, a one-touch iPhone jet ski game with rolling waves, Coast Guard chases and five illustrated coasts.",
+    metaDescription: "How David Glover built Tidal Fiasco, a one-touch iPhone jet ski game with Coast Guard pursuits, personal rivals, five free coasts and three more in the Premium preview.",
     heroTitle: "Tidal Fiasco",
-    heroLead: "I wanted the water to feel good under the ski even when you never touch the screen.",
-    summaryHeading: "One thumb, five coasts.",
+    heroLead: "Outrun the Coast Guard. Race your best ride. Or take your thumb off the screen and follow the dolphins.",
+    summaryHeading: "One thumb, eight coasts.",
     summary: [
       "The ski moves forward on its own. Tap to jump, hold to rotate and release to line up the landing with the next wave.",
       "In Journey, clipping an obstacle lets the Coast Guard close in. A clean backflip can give you room to escape. In Free Ride, you can watch a dolphin surface or pause to save a postcard.",
@@ -529,6 +529,37 @@ export const projects: Project[] = [
     case: {
       kind: "prose",
       sections: [
+        {
+          id: "free-play",
+          eyebrow: "Free",
+          heading: "From sunset to starlight.",
+          paragraphs: [
+            "Start at Golden Horizon. Each set of Journey goals opens another stretch of water, through Emerald Shores, Tempest Reach and Silver Tide to Starlight Cove.",
+          ],
+          items: [
+            { title: "Learn the water", text: "Try the tutorial, then practise ten tricks in Trick School. Chain clean landings for combos and boost across three difficulty settings." },
+            { title: "Lose the patrol", text: "Hit an obstacle and Briggs closes in. Raise your wanted level and Vega and Holt can join the chase." },
+            { title: "Race yourself", text: "Race your last or best ride as a ghost for distance, or aim for more rings or style points. Share a replay of the moment you win." },
+            { title: "Make it yours", text: "Save three rider designs in the Marina. Earn XP across 30 levels and five mastery tracks with daily missions and weekly challenges." },
+            { title: "Take a detour", text: "Try Storm Sprint or Hidden Grotto. In hazard-free Free Ride, spot turtles and dolphins for the Coastal Journal and save postcards." },
+          ],
+        },
+        {
+          id: "premium-play",
+          eyebrow: "Premium preview",
+          heading: "Three wilder coasts.",
+          paragraphs: [
+            "Premium starts at Aurora Fjord. Beat Northern Lights to reach Ember Caldera, then clear Eruption to light up Neon Harbour. Night Chain is waiting there.",
+          ],
+          items: [
+            { title: "Earn the next run", text: "Complete the coast challenges to unlock Hydroflight. Take to the air, then thread your way through Mega Yacht Runs." },
+            { title: "Stay ahead", text: "Outrun a wall of water in Tsunami Escape, navigate Polar Expedition and shake off the patrol in Midnight Pursuit." },
+            { title: "Find the finale", text: "Put your combos to work in Stunt Championship, then solve constellation puzzles in Ocean Mysteries." },
+            { title: "Watch the deep", text: "Look for the dorsal fin of an orca or the splash of a breaching humpback." },
+            { title: "Meet the crew", text: "Ride as Sora, Rook or Echo and pair exclusive outfits with new jet skis." },
+          ],
+          callout: "I’m testing Premium as a one-time unlock with simulated purchases. It isn’t on sale yet.",
+        },
         {
           eyebrow: "The ride",
           heading: "Giving the ski some weight.",

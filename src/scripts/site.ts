@@ -123,3 +123,18 @@ if (viewer) {
     if (event.target === viewer) viewer.close();
   });
 }
+
+// The case study can also be mounted and removed inside the work panel.
+customElements.define("tidal-ocean", class extends HTMLElement {
+  cleanup?: () => void;
+
+  async connectedCallback() {
+    const { mountOcean } = await import("./tidal-ocean");
+    if (this.isConnected && !this.cleanup) this.cleanup = mountOcean(this);
+  }
+
+  disconnectedCallback() {
+    this.cleanup?.();
+    this.cleanup = undefined;
+  }
+});
