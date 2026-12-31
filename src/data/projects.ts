@@ -590,7 +590,7 @@ export const projects: Project[] = [
             "I compared 429 scripted jump sequences on each difficulty. On Hard, a small change to the angle and impact limits raised credited flips from 65 to 78. The same 91 landings still counted as severe.",
             "I tested the ride on my iPhone 13. The playable tutorial lets you try the timing yourself before you start your first Journey.",
           ],
-          cta: { label: "Player support", href: "https://swellbound.dayglow2342.chatgpt.site/" },
+          cta: { label: "Player support", href: "/tidal-fiasco/support/" },
         },
         {
           eyebrow: "Offline play",
@@ -598,7 +598,7 @@ export const projects: Project[] = [
           paragraphs: [
             "Daily Tide uses the date to pick a coast and a starting point. The course changes at midnight UTC, even offline. Players can design up to three riders in the Marina. Their riders, records, unlocks and postcards stay on the device.",
           ],
-          cta: { label: "Privacy policy", href: "https://swellbound.dayglow2342.chatgpt.site/privacy" },
+          cta: { label: "Privacy policy", href: "/tidal-fiasco/privacy/" },
         },
       ],
     },

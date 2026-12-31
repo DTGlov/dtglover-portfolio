@@ -1,0 +1,272 @@
+---
+import { Image } from "astro:assets";
+import icon from "../assets/projects/swellbound/icon.png";
+import golden from "../assets/projects/swellbound/01-Golden-Horizon.png";
+import cove from "../assets/projects/swellbound/03-Starlight-Cove.png";
+
+interface Props {
+  page: "privacy" | "support";
+}
+const privacy = Astro.props.page === "privacy";
+const title = privacy ? "Privacy policy" : "Player support";
+const description = privacy
+  ? "How Tidal Fiasco handles your information."
+  : "Need help with your ride? Send a question or report a problem.";
+const supportURL = "/tidal-fiasco/support/";
+const privacyURL = "/tidal-fiasco/privacy/";
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>{title} · Tidal Fiasco</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href={icon.src} />
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="/work/tidal-fiasco/">
+        <Image src={icon} width={44} height={44} alt="" />
+        Tidal Fiasco
+      </a>
+      <nav aria-label="Player information">
+        <a href={supportURL} aria-current={!privacy ? "page" : undefined}>
+          Support
+        </a>
+        <a href={privacyURL} aria-current={privacy ? "page" : undefined}>
+          Privacy
+        </a>
+      </nav>
+    </header>
+    <div class:list={["sea", { privacy }]}>
+      <Image
+        src={privacy ? cove : golden}
+        alt=""
+        widths={[640, 1280, 1920]}
+        sizes="100vw"
+        loading="eager"
+      />
+    </div>
+    <main>
+      <div class="intro">
+        <h1>{title}</h1>
+        <p>{description}</p>
+        <a
+          class="mail"
+          href={`mailto:hello@dtglover.dev?subject=Tidal%20Fiasco%20${Astro.props.page}`}
+        >
+          hello@dtglover.dev
+        </a>
+        {privacy && <p class="date">Updated December 31, 2026</p>}
+      </div>
+      <div class="copy">
+        <slot />
+      </div>
+    </main>
+    <footer>
+      <span>© David Glover</span>
+      <a href={privacy ? supportURL : privacyURL}>
+        {privacy ? "Player support" : "Privacy policy"}
+      </a>
+    </footer>
+  </body>
+</html>
+<style is:global>
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    margin: 0;
+    background: #fffdf7;
+    color: #102540;
+    font:
+      1.0625rem/1.6 "Avenir Next",
+      system-ui,
+      sans-serif;
+  }
+  header,
+  main,
+  footer {
+    width: min(88%, 72rem);
+    margin: auto;
+  }
+  header,
+  footer,
+  nav,
+  .brand,
+  .mail {
+    display: flex;
+    align-items: center;
+  }
+  header,
+  footer {
+    justify-content: space-between;
+    padding: 1rem 0;
+  }
+  a {
+    color: inherit;
+    text-underline-offset: 0.28em;
+  }
+  a:focus-visible,
+  summary:focus-visible {
+    outline: 3px solid #147881;
+    outline-offset: 4px;
+  }
+  .brand,
+  h1 {
+    font-weight: 900;
+    font-style: italic;
+    letter-spacing: -0.055em;
+    line-height: 1.06;
+  }
+  .brand {
+    gap: 0.58rem;
+    font-size: 1.75rem;
+    text-decoration: none;
+  }
+  .brand img {
+    border-radius: 24%;
+  }
+  nav {
+    gap: clamp(0.9rem, 3vw, 2.5rem);
+    font-weight: 700;
+  }
+  nav a {
+    text-decoration: none;
+    padding: 0.55rem 0;
+  }
+  nav [aria-current],
+  nav a:hover {
+    text-decoration: underline 3px #f19543;
+  }
+  .sea {
+    height: clamp(11rem, 23vw, 25rem);
+    overflow: hidden;
+  }
+  .sea img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 61%;
+  }
+  .sea.privacy img {
+    object-position: 50% 48%;
+  }
+  main {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 6fr);
+    gap: 7%;
+    padding: clamp(2rem, 5vw, 5rem) 0;
+  }
+  h1 {
+    font-size: clamp(2.35rem, 4.3vw, 3.7rem);
+    margin: 0;
+  }
+  h2 {
+    font-size: 1.45rem;
+    line-height: 1.28;
+    letter-spacing: -0.035em;
+    margin: 0 0 1rem;
+  }
+  p {
+    color: #385065;
+    margin: 0 0 1.35rem;
+  }
+  .intro p {
+    max-width: 32ch;
+    margin-top: 1rem;
+  }
+  .mail {
+    width: fit-content;
+    max-width: 100%;
+    gap: 0.6rem;
+    background: #ffda71;
+    border-radius: 2rem;
+    padding: 0.85rem 1.3rem;
+    text-decoration: none;
+    font-weight: 750;
+    overflow-wrap: anywhere;
+  }
+  .mail:hover {
+    background: #ffc841;
+  }
+  .date,
+  footer {
+    font-size: 0.92rem;
+  }
+  details,
+  footer {
+    border-top: 1px solid #ccdad9;
+  }
+  summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    font-size: 1.12rem;
+    font-weight: 700;
+    padding: 1.08rem 0;
+    cursor: pointer;
+    line-height: 1.4;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary::after {
+    content: "";
+    width: 1rem;
+    flex: none;
+    height: 1rem;
+    background:
+      linear-gradient(#067073 0 0) center/100% 2px no-repeat,
+      linear-gradient(#067073 0 0) center/2px 100% no-repeat;
+  }
+  details[open] summary::after {
+    background-size:
+      100% 2px,
+      0 0;
+  }
+  summary:hover {
+    color: #067073;
+  }
+  section + section {
+    margin-top: 2rem;
+  }
+  footer {
+    padding: 1.6rem 0 2.5rem;
+  }
+  @media (max-width: 800px) {
+    main {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+    .intro p {
+      max-width: none;
+    }
+    .brand {
+      font-size: 1.26rem;
+      gap: 0.35rem;
+    }
+    .brand img {
+      width: 33px;
+      height: 33px;
+    }
+    nav {
+      font-size: 0.92rem;
+    }
+    header {
+      width: 92%;
+    }
+    .sea {
+      height: 26vw;
+    }
+  }
+  @media (max-width: 360px) {
+    .brand img {
+      display: none;
+    }
+  }
+</style>
